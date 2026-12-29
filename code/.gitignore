@@ -1,0 +1,5 @@
+build/
+bigtrain*.3dsx
+bigtrain*.elf
+bigtrain*.smdh
+*.cia

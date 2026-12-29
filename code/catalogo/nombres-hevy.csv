@@ -1,0 +1,208 @@
+﻿codigo;nombre_hevy;seguro;fuente
+BA01;Bench Press (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA02;Incline Bench Press (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA03;Decline Bench Press (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA04;Bench Press - Close Grip (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA05;Floor Press (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA06;Standing Military Press (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA07;Seated Overhead Press (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA08;Push Press;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA09;Upright Row (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA10;Shrug (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA11;Bent Over Row (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA12;T Bar Row;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA13;Deadlift (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA14;Sumo Deadlift;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA15;Romanian Deadlift (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA16;Deadlift (Trap bar);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA17;Good Morning (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA18;Squat (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA19;Front Squat;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA20;Box Squat (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA21;Zercher Squat;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA22;Lunge (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA23;Hip Thrust (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA24;Standing Calf Raise (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA25;Bicep Curl (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA26;EZ Bar Biceps Curl;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA27;Preacher Curl (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA28;Reverse Curl (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA29;Skullcrusher (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA30;Seated Wrist Curl (Barbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA31;Power Clean;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA32;Snatch;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+BA33;Clean and Jerk;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA01;Bench Press (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA02;Incline Bench Press (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA03;Decline Bench Press (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA04;Chest Fly (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA05;Incline Chest Fly (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA06;Pullover (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA07;Seated Overhead Press (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA08;Overhead Press (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA09;Arnold Press (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA10;Lateral Raise (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA11;Front Raise (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA12;Rear Delt Reverse Fly (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA13;Shrug (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA14;Dumbbell Row;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA15;Bent Over Row (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA16;Chest Supported Incline Row (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA17;Renegade Row (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA18;Bicep Curl (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA19;Seated Incline Curl (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA20;Hammer Curl (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA21;Cross Body Hammer Curl;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA22;Concentration Curl;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA23;Preacher Curl (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA24;Zottman Curl (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA25;Triceps Extension (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA26;Skullcrusher (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA27;Triceps Kickback (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA28;Squat (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA29;Goblet Squat;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA30;Bulgarian Split Squat (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA31;Lunge (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA32;Dumbbell Step Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA33;Deadlift (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA34;Standing Calf Raise (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA35;Side Bend (Dumbbell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MA36;Farmers Walk;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+KD01;Kettlebell Swing;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+KD02;Kettlebell Turkish Get Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+KD03;Kettlebell Clean;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+KD04;Kettlebell Snatch;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+KD05;Kettlebell Halo;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+KD06;Thruster (Kettlebell);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+KD07;Plate Front Raise;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+KD08;Plate Squeeze (Svend Press);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP01;Chest Press (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP02;Butterfly (Pec Deck);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP03;Rear Delt Reverse Fly (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP04;Seated Shoulder Press (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP05;Lateral Raise (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP06;Seated Row (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP07;Pullover (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP08;Leg Extension (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP09;Seated Leg Curl (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP10;Lying Leg Curl (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP11;Standing Leg Curls;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP12;Hip Abduction (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP13;Hip Adduction (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP14;Glute Kickback (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP15;Standing Calf Raise (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP16;Seated Calf Raise;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP17;Bicep Curl (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP18;Triceps Extension (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP19;Seated Dip Machine;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP20;Crunch (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP21;Torso Rotation;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MD01;Leg Press (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MD02;Hack Squat (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MD03;Hip Thrust (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MD04;Calf Press (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MD05;Iso-Lateral Chest Press (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MD06;Incline Chest Press (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MD07;Decline Bench Press (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MD08;Shoulder Press (Machine Plates);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MD09;Iso-Lateral Low Row;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MD10;Iso-Lateral High Row (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+SM01;Bench Press (Smith Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+SM02;Incline Bench Press (Smith Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+SM03;Overhead Press (Smith Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+SM04;Squat (Smith Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+SM05;Standing Calf Raise (Smith);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO01;Lat Pulldown (Machine);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO02;Lat Pulldown - Close Grip (Cable);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO03;Reverse Grip Lat Pulldown (Cable);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO04;Single Arm Lat Pulldown;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO05;Straight Arm Lat Pulldown (Cable);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO06;Seated Cable Row - Bar Grip;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO07;Single Arm Cable Row;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO08;Cable Fly Crossovers;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO09;Low Cable Fly Crossovers;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO10;Face Pull;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO11;Single Arm Lateral Raise (Cable);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO12;Front Raise (Cable);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO13;Triceps Pushdown;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO14;Triceps Rope Pushdown;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO15;Overhead Triceps Extension (Cable);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO16;Bicep Curl (Cable);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO17;Hammer Curl (Cable);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO18;Cable Crunch;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO19;Cable Twist (Up to down);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO20;Standing Cable Glute Kickbacks;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+PO21;Cable Pull Through;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO01;Push Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO02;Kneeling Push Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO03;Incline Push Ups;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO04;Decline Push Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO05;Push Up - Close Grip;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO06;Bench Dip;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO07;Squat (Bodyweight);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO08;Walking Lunge;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO09;Wall Sit;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO10;Glute Bridge;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO11;Single Leg Glute Bridge;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO12;Standing Calf Raise;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO13;Back Extension (Hyperextension);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO14;Superman;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO15;Plank;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO16;Side Plank;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO17;Crunch;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO18;Reverse Crunch;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO19;Bicycle Crunch;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO20;Sit Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO21;Lying Leg Raise;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO22;Russian Twist (Bodyweight);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO23;Dead Bug;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO24;Ab Wheel;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO25;Mountain Climber;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO26;Burpee;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO27;Box Jump;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CO28;Jump Rope;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA01;Pull Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA02;Chin Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA03;Wide Pull Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA04;Pull Up (Band);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA05;Pull Up (Weighted);si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA06;Negative Pull Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA07;Scapular Pull Ups;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA08;Inverted Row;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA09;Muscle Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA10;Dead Hang;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA11;Triceps Dip;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA12;Chest Dip;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA13;Ring Dips;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA14;Diamond Push Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA15;Pike Pushup;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA16;One Arm Push Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA17;Handstand Push Up;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA18;Handstand Hold;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA19;L-Sit Hold;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA20;Front Lever Hold;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA21;Dragon Flag;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA22;Hanging Leg Raise;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA23;Knee Raise Parallel Bars;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA24;Toes to Bar;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA25;Pistol Squat;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+CA26;Nordic Hamstrings Curls;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json
+MP22;;no;No está en la biblioteca de Hevy
+CO29;;no;No está en la biblioteca de Hevy
+CO30;;no;No está en la biblioteca de Hevy
+CA27;;no;No está en la biblioteca de Hevy
+CA28;;no;No está en la biblioteca de Hevy
+CA29;;no;No está en la biblioteca de Hevy
+CA30;;no;No está en la biblioteca de Hevy
+CA31;;no;No está en la biblioteca de Hevy
+CA32;;no;No está en la biblioteca de Hevy
+CA33;;no;No está en la biblioteca de Hevy
+CA34;;no;No está en la biblioteca de Hevy
+CA35;;no;No está en la biblioteca de Hevy
+CA36;;no;No está en la biblioteca de Hevy
+CA37;;no;No está en la biblioteca de Hevy
+CA38;;no;No está en la biblioteca de Hevy
+CA39;;no;No está en la biblioteca de Hevy
+CA40;;no;No está en la biblioteca de Hevy
+CA41;;no;No está en la biblioteca de Hevy
+CA42;Hanging Knee Raise;si;https://github.com/Jaron-S/workout-analyzer/blob/main/data/hevy-exercises.json

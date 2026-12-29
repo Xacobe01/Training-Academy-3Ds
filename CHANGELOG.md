@@ -5,15 +5,21 @@
 
 # What changed
 
-## 1.0 · in preparation
+## 1.0 · December 2026
 
-- New name: Training Academy 3DS.
-- Calisthenics days: every minute on the minute, ladders and circuits.
-- Weekly cards to share with your coach, opened on the phone with a code.
-- Two minigames: Plate tower and Blind hold.
+- New name: Training Academy 3DS. The title screen and the HOME menu picture are new too.
+- Calisthenics days built from blocks: EMOM, timed circuits and ladders, with three sample days.
+- Export takes the place of Sync: weekly cards, workouts, diary or everything, with a code to open them on your phone. Weight and notes only if you tick them.
+- Extras in the diary, for exercises done through the day, with six new mobility drawings.
+- Two minigames: Plate tower and Blind hold. Both are in Party too.
+- When the rest ends during a minigame, a whistle blows and the app takes you back to your set.
+- Play again without going back to the menu, and a livelier Turbo rope.
+- Finishing a workout asks first, with a 5-second countdown.
+- Erase your workouts or start from scratch, always with a backup first.
 - 30 more animated exercises, a new one (hanging knee raise) and dozens of drawings corrected.
 - A second view, in perspective, for the 42 calisthenics exercises.
-- New picture for the HOME menu.
+- Main menu buttons and lists that react when you touch them.
+- The app starts with sample routines: Push, Pull and Legs.
 
 ## 0.9 · December 2026
 

@@ -25,7 +25,7 @@
 </p>
 
 > [!NOTE]
-> La versión 1.0 está en camino. Trae los días de calistenia, las tarjetas de la semana, 30 animaciones más, la vista en perspectiva, Torre de discos y Pausa a ciegas. Lo demás ya funciona. Las grabaciones llevan entrenos inventados.
+> Esta es la versión 1.0. Todo lo que ves aquí está grabado en la app, con entrenos inventados.
 
 <h2><img src="assets/es/h-train.png" height="46" alt="Entrena"></h2>
 
@@ -35,11 +35,12 @@
 - **Descansa sin mirar el reloj.** El descanso empieza solo y te avisa cuando toca.
 - **Carga bien.** Dibuja los discos de cada lado de la barra, los pines de la máquina o la pareja de mancuernas.
 - **Tus rutinas.** Hasta 12, hechas en la consola con un catálogo de 207 ejercicios. Cada uno tiene su ficha: cómo se hace, qué trabaja y qué evitar.
+- **Días de calistenia.** EMOM, circuitos por tiempo y escaleras, con el reloj al mando.
 - **Entrenad juntos.** Hasta 6 perfiles, y SELECT pasa el turno en mitad del entreno.
 
 <p align="center">
   <img src="assets/es/routines.gif" width="49%" alt="Crear una rutina con el catálogo de ejercicios">
-  <img src="assets/es/party.gif" width="49%" alt="Fiesta: tira y afloja entre dos personas">
+  <img src="assets/es/emom.gif" width="49%" alt="Un día de calistenia: un EMOM con el reloj grande">
 </p>
 
 <h2><img src="assets/es/h-strength.png" height="46" alt="Tu fuerza"></h2>
@@ -57,17 +58,17 @@ Tu primer mes vale 100. Los demás se comparan con él, así que un solo número
 
 <h2><img src="assets/es/h-games.png" height="46" alt="Minijuegos"></h2>
 
-Pulsa X mientras descansas y la app elige un juego que cabe en el tiempo que queda. Cuando acaba el descanso, el juego se corta. Primero, las series.
+Pulsa X mientras descansas y la app elige un juego que cabe en el tiempo que queda. Cuando acaba el descanso suena un silbato, el juego se corta y vuelves a tu serie.
 
 <p align="center">
   <img src="assets/es/g-pullups.gif" width="32%" alt="A la barra">
   <img src="assets/es/g-pushups.gif" width="32%" alt="Flexiones al compás">
-  <img src="assets/es/g-zone.gif" width="32%" alt="En la zona">
+  <img src="assets/es/g-tower.gif" width="32%" alt="Torre de discos">
 </p>
 <p align="center">
   <img src="assets/es/g-plates.gif" width="32%" alt="Carga la barra">
   <img src="assets/es/g-crazy.gif" width="32%" alt="Circuito loco">
-  <img src="assets/es/character.gif" width="32%" alt="Vestir a tu personaje">
+  <img src="assets/es/g-blind.gif" width="32%" alt="Pausa a ciegas">
 </p>
 
 <h2><img src="assets/es/h-features.png" height="46" alt="Todo lo que hace"></h2>
@@ -78,6 +79,7 @@ Pulsa X mientras descansas y la app elige un juego que cabe en el tiempo que que
 - Los ejercicios de aguantar, como la plancha, llevan cronómetro y unos segundos para colocarte. Si van por lados, te avisa para cambiar.
 - Los de peso corporal se siguen por repeticiones. Con goma, apuntas los kilos que te quita.
 - Si te equivocas, vuelve a cualquier serie para corregirla o borrarla.
+- Para finalizar, una ventana te pregunta antes, con 5 segundos de cuenta atrás. Si no contestas, el entreno sigue.
 - Un reloj del entreno que sigue aunque cierres la app, y un resumen al final con medalla, puntos y cada ejercicio comparado con la vez anterior.
 
 ### Pesos, barras y máquinas
@@ -90,6 +92,7 @@ Pulsa X mientras descansas y la app elige un juego que cabe en el tiempo que que
 ### El descanso y el entrenador
 
 - El descanso empieza solo después de cada serie. Son 90 segundos de partida, y se cambian de 15 en 15.
+- Si estás jugando cuando acaba el descanso, el juego se cierra y «¡De vuelta a entrenar!» llena las dos pantallas.
 - Cierra la tapa y la consola se duerme para ahorrar batería. El tiempo sigue contando.
 - El entrenador tiene más de 200 frases: consejos, datos curiosos y comentarios sobre los días que llevas sin aparecer.
 
@@ -101,15 +104,23 @@ Pulsa X mientras descansas y la app elige un juego que cabe en el tiempo que que
 
 - 207 ejercicios, 176 con animación. Filtra por pesas, máquina, corporal o calistenia, elige un músculo o busca por el nombre.
 - Cada ficha explica cómo se hace, qué músculos trabaja y el fallo típico que hay que evitar.
-- Los 42 de calistenia tienen una segunda vista, en perspectiva.
+- Los 42 de calistenia tienen una segunda vista, en perspectiva. En la ficha, X cambia de una a otra.
 - Hasta 12 rutinas de 12 ejercicios cada una. Pon las series, las repeticiones y el peso, todas iguales o una a una. Mientras la haces, la app enseña los músculos que cubre y cuánto vas a tardar.
 - Las rutinas se copian, se ordenan y se borran. Lo que ya has entrenado no se borra nunca.
 
 ### Días de calistenia
 
-- **EMOM:** una serie al empezar cada minuto. El reloj ocupa la pantalla. Las repeticiones se apuntan solas, y solo pulsas un botón si no llegas.
-- **Escalera:** una repetición, dos, tres y vuelta a empezar.
-- **Circuito:** todas las vueltas que puedas antes de que se acabe el tiempo.
+<img align="right" src="assets/es/circuit.gif" width="46%" alt="Un circuito por tiempo: pulsa A en cada vuelta">
+
+Un día de calistenia se monta con bloques. Mezcla estos con series normales y aguantes:
+
+- **EMOM:** una serie al empezar cada minuto, con 1 a 4 ejercicios que se turnan. El reloj ocupa la pantalla. Las repeticiones se apuntan solas, y solo pulsas un botón si no llegas.
+- **Circuito por tiempo:** todas las vueltas que puedas en 1 a 60 minutos, con hasta 4 ejercicios. Pulsa A en cada vuelta.
+- **Escalera:** una repetición, dos, tres y vuelta a empezar, con 15 segundos entre peldaños.
+
+Puedes parar el reloj, corregir cada bloque al acabar y ver en el resumen cómo salió cada uno. Si en un EMOM no llegas dos veces seguidas, la app te ofrece quitar una repetición. Hay tres días de ejemplo para empezar.
+
+<br clear="both">
 
 ### Tu progreso
 
@@ -117,11 +128,35 @@ Pulsa X mientras descansas y la app elige un juego que cabe en el tiempo que que
 - **Cada ejercicio:** un gráfico con tu historial, tu mejor serie y tu máximo estimado a una repetición.
 - **Calendario:** los días que has entrenado, qué hiciste en cada uno, el peso total levantado y tu racha de semanas.
 - **Diario:** 11 preguntas rápidas al día, como peso, pasos, agua, recuperación, dieta y notas.
-- **Tarjetas de la semana:** un resumen de tus últimos 7 días y una tarjeta por cada día que entrenaste. Apunta al código de la pantalla y mándaselas a tu entrenador desde el móvil.
+
+### Durante el día
+
+<img align="right" src="assets/es/extras.gif" width="46%" alt="La pestaña Extras del diario: un toque apunta un ejercicio">
+
+Diez flexiones antes de la ducha también cuentan. El diario tiene una pestaña de **Extras** para lo que haces fuera del gimnasio:
+
+- Flexiones, sentadillas, caminar, plancha y movilidad suave de cuello, hombros, espalda, cadera y tobillos. O cualquier otro del catálogo.
+- Un toque y queda sumado. Se puede deshacer o corregir.
+- Sale en tu progreso y en las tarjetas de la semana, aparte de tus entrenos. Nunca cambia tus récords ni tu número de fuerza.
+
+<br clear="both">
+
+### Exportar
+
+<img align="right" src="assets/es/export.gif" width="46%" alt="Tarjetas de la semana y el código para abrirlas en el móvil">
+
+Elige qué te llevas, apunta con la cámara del móvil al código de la pantalla y descárgalo por tu propia wifi.
+
+- **Tarjetas de la semana:** imágenes para mandar por chat. Un resumen de tus últimos 7 días y una tarjeta por cada día que entrenaste.
+- **Entrenos:** con el formato de la app Hevy, en otro archivo pensado para meterlo en Hevy, o con músculo y tipo para una hoja de cálculo. Meterlo en Hevy todavía no se ha comprobado.
+- **Diario,** o **todo** a la vez.
+- **Privado de partida:** tu peso y tus notas se quedan en la consola si no los marcas, cada vez.
+
+<br clear="both">
 
 ### 16 minijuegos
 
-<img align="right" src="assets/tower.gif" width="46%" alt="Minijuego Torre de discos">
+<img align="right" src="assets/es/party.gif" width="46%" alt="Fiesta: tira y afloja entre dos personas">
 
 - **A la barra:** suelta a la altura justa antes de quedarte sin agarre.
 - **Flexiones al compás:** abajo y arriba, al ritmo de la música.
@@ -145,8 +180,14 @@ Pulsa X mientras descansas y la app elige un juego que cabe en el tiempo que que
 Y dan para más:
 
 - **Examen físico:** cinco pruebas de 20 segundos y una nota en kilos.
-- **Fiesta:** de 2 a 6 personas con una consola, en tira y afloja o por relevos.
+- **Fiesta:** Tira y afloja y Pausa a ciegas para dos a la vez, y Relevos y Torre de discos de 2 a 6 personas por turnos. Todo en una sola consola.
+- **Otra vez:** repite un juego al momento, sin volver al menú.
+
+<img align="right" src="assets/es/character.gif" width="30%" alt="Vestir a tu personaje">
+
 - **Tu personaje:** pelo, barba, ropa y complementos. Los mejores se abren con medallas.
+
+<br clear="both">
 
 ### Ajustes, música y perfiles
 
@@ -154,6 +195,8 @@ Y dan para más:
 - Elige cuánto suman los botones + y -, y el idioma.
 - Hasta 6 perfiles, cada uno con sus rutinas, su historial, sus récords y su personaje.
 - Funciona con botones o con el lápiz.
+- **Borrar y volver a empezar:** borra solo tus entrenos o todo. Hay que mantener pulsado el botón, y la app hace antes una copia.
+- **Cardio** tiene su pestaña, con «Próximamente». Todavía no hace nada.
 
 
 <h2><img src="assets/es/h-install.png" height="46" alt="Instalar"></h2>
@@ -162,7 +205,7 @@ Necesitas una 3DS o 2DS que ya pueda abrir homebrew. Si la tuya no puede, empiez
 
 | | En el menú HOME | Desde Homebrew Launcher |
 | --- | --- | --- |
-| **Archivo** | `bigtrain.cia` | `bigtrain.3dsx` |
+| **Archivo** | `bigtrain-1.0.cia` | `bigtrain.3dsx` |
 | **Cópialo en** | la carpeta `cias` de la tarjeta SD | la carpeta `3ds` de la tarjeta SD |
 | **Después** | instálalo con FBI | abre Homebrew Launcher y elígelo |
 
@@ -172,7 +215,7 @@ Las dos formas leen los mismos entrenos. Paso a paso, y qué hacer si no suena: 
 
 Todo se queda en tu tarjeta SD, en archivos que se abren con Excel, Numbers o Google Sheets. Sin cuenta y sin internet.
 
-- **En el móvil:** abre Sincronizar, escribe la dirección que sale en pantalla y descarga tus archivos por tu propia wifi.
+- **En el móvil:** abre Exportar, elige qué te llevas y apunta con la cámara al código. El móvil solo ve lo que has elegido, y se corta al salir de esa pantalla. Mientras se ve el código, cualquiera en esa wifi puede abrirlo.
 - **Copias seguras:** la app guarda una copia entera en un archivo aparte, y te ofrece recuperarla si la reinstalas.
 
 > [!WARNING]
@@ -194,7 +237,7 @@ Cuenta qué echas de menos, qué te estorba o qué juego inventarías. Hace falt
 
 ### El código
 
-Estará en la carpeta [`code`](code/README.es.md) desde la versión 1.0. El mapa de lo que va en cada sitio ya está allí.
+Todo el de la versión 1.0 está en la carpeta [`code`](code/README.es.md), con un mapa de lo que hay en cada sitio y cómo compilarlo.
 
 <h2><img src="assets/es/h-help.png" height="46" alt="Conviene saber"></h2>
 

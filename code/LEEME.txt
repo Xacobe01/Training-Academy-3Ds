@@ -1,0 +1,107 @@
+TRAINING ACADEMY 3DS (versión 1.0)
+App de gimnasio para Nintendo 3DS. English: README.txt
+
+INSTALAR
+1. Necesitas una 3DS o 2DS que ya pueda ejecutar homebrew (guía: https://3ds.hacks.guide).
+2. Elige una de las dos formas; las dos leen los mismos datos:
+   - bigtrain-1.0.cia: cópialo a la SD e instálalo con FBI. La app sale en el menú HOME.
+   - bigtrain.3dsx: cópialo dentro de la carpeta "3ds" que ya tiene la SD y ábrelo desde Homebrew Launcher.
+3. Nunca borres ni reemplaces la carpeta 3ds/bigtrain: ahí están tus entrenos.
+
+TUS ARCHIVOS (en la SD, carpeta 3ds/bigtrain; se crean al abrir la app por primera vez)
+- rutina.txt    Tus rutinas y ejercicios. Se cambian en la app o en el ordenador; el archivo explica el formato.
+- series.csv    Todas las series. Se abre con Excel, Numbers o Google Sheets.
+- maquinas.txt  Cómo se carga cada máquina y qué pesos tiene. Vale para todos los perfiles. Se cambia en la
+                app (START en la serie de una máquina) o en el ordenador; el archivo explica el formato.
+- diario.csv    El diario.
+- tiempos.csv   Cuánto dura cada entreno.
+- bloques.csv   Cómo salió cada bloque de los días de calistenia.
+- extras.csv    Los ejercicios hechos durante el día, desde la pestaña Extras del diario.
+- ajustes.txt   Los ajustes, con el volumen, el idioma y el descanso.
+- copias        Copias de antes de cada cambio importante y una de cada mes (las tres últimas).
+
+ACTUALIZAR O REINSTALAR
+Instala la versión nueva encima: los datos no se tocan. No borres la carpeta 3ds/bigtrain: ahí están.
+La app guarda además una copia de todo, de todos los perfiles, en "Training Academy/datos.zip", en la raíz de la tarjeta.
+Si algún día abres la app sin datos y esa copia está, te ofrece recuperarla. Guarda ese archivo también fuera
+de la tarjeta de vez en cuando.
+En Ajustes puedes hacer la copia al momento y recuperar una anterior.
+
+Si la consola se apaga sin salir de la app, los .csv pueden traer líneas repetidas: vale la última. Se
+ordenan solos la próxima vez que salgas con START.
+Los .csv se pueden cambiar en el ordenador y devolver a la SD, separados por punto y coma, comas o tabuladores.
+Si la app no entiende alguna línea, avisa y guarda antes el archivo entero en series-original.csv (o
+diario-original.csv, tiempos-original.csv). Esas copias no las borra ni las cambia nunca.
+En series.csv, las columnas "pin" son los discos: los tres pines en Prime, un lado de la barra en la
+primera, y en las máquinas de discos la barra de abajo y la de arriba, también de un lado.
+Detrás van el código del catálogo, los segundos, lo que hizo el otro lado, si los kilos son de dos mancuernas o de una,
+y lo que pesaba la barra. En mancuernas, los kilos son la suma de las dos.
+Si cambias el nombre de un ejercicio en rutina.txt, su historial se queda con el nombre antiguo.
+Si cambias el nombre de una rutina, sus días pasan al nombre nuevo. Un entreno que quitas conserva el suyo
+en el calendario.
+
+RUTINAS
+La app trae rutinas de ejemplo: cámbialas o quítalas. En "Elige entreno", abajo del todo, "Crear o cambiar rutinas". Caben 12, con ejercicios de un catálogo de 207. Cada uno
+tiene su ficha: cómo se hace, qué trabaja y qué evitar. Durante el entreno, la ficha se abre con R en el mapa y con "?"
+en la serie. Quitar una rutina o un ejercicio no borra lo que ya hiciste.
+
+SERIE Y DESCANSO
+Los ejercicios de aguantar tienen cronómetro: cinco segundos para colocarte y se para con cualquier botón. Si van por
+lados, después cambias de lado. Los segundos se pueden corregir antes de apuntarlos.
+Al apuntar una serie empieza el descanso. Son 90 segundos, y se cambian con -15 y +15 en esa pantalla. Al
+cerrar la tapa, la consola se duerme como con cualquier juego: el tiempo sigue contando, pero no avisa
+hasta que la abres.
+
+CALISTENIA
+Un día de calistenia se monta con bloques: EMOM, circuito por tiempo o escalera. Al acabar cada uno se apunta lo hecho,
+y se puede corregir.
+
+DURANTE EL DÍA
+En el Diario, la pestaña "Extras" es para lo que haces suelto: flexiones, caminar, movilidad... Cada toque suma, y se puede
+deshacer o corregir. Cuenta en Progreso y en la tarjeta de la semana, pero no en los récords ni en "Tu fuerza".
+
+FINALIZAR
+Con X en el mapa sale una pregunta con cinco segundos de cuenta atrás. Si no contestas, el entreno sigue.
+
+BORRAR Y VOLVER ATRÁS
+En Ajustes, "Borrar datos". Hay que mantener pulsado, y antes finalizar el entreno que esté en marcha.
+- Borrar los entrenos: las series y los tiempos del perfil abierto. Se quedan sus rutinas, su diario y los ajustes.
+- Empezar de cero: todo, de todos los perfiles. La app queda como nueva.
+Antes de borrar guarda una copia; si no puede, no borra nada. Para volver atrás: Ajustes, Recuperar.
+
+EXPORTAR
+Elige qué te llevas: las tarjetas de la semana (imágenes para mandar por chat), los entrenos, el diario o todo. Con la
+consola y el móvil en la misma wifi, apunta con la cámara al código que sale arriba o escribe la dirección. X abre la
+ayuda. Al salir de esa pantalla se corta.
+El móvil solo ve lo elegido. Tu peso y tus notas no salen si no marcas sus casillas, que empiezan siempre apagadas.
+Mientras el código está en pantalla, cualquiera en esa wifi puede abrirlo.
+Los entrenos salen en tres archivos: con el formato de Hevy, uno pensado para meterlo en Hevy (que solo admite el de la
+app Strong) y uno con músculo y tipo, para una hoja de cálculo. Meterlo en Hevy todavía no se ha comprobado.
+"Todo" lleva también la copia exacta de tus archivos.
+
+TU FUERZA
+En Progreso, X abre tu fuerza mes a mes. El primer mes vale 100 y los demás se comparan con él, contando solo los
+ejercicios que ya habías hecho antes. Con Y se ve por músculos. Los ejercicios de aguantar no entran en la cuenta.
+
+MINIJUEGOS
+Desde Inicio, o con X mientras descansas entre serie y serie: sale uno que cabe en el descanso, y
+con izquierda y derecha se cambia. Al acabar el descanso suena el aviso, el juego se corta y toca serie.
+START para. El examen (X en Minijuegos) son pruebas de 20 segundos y da la nota en kilos.
+Con Y vistes a tu personaje: las medallas abren premios. Se guarda en personaje.csv, por perfil.
+La Fiesta (última casilla) es para varias personas en una consola: Tira y afloja y Pausa a ciegas, dos a la vez;
+Relevos y Torre de discos, de 2 a 6 por turnos. No guarda nada.
+Los récords son de cada perfil: juegos.csv. Las preguntas que ya han salido, en preguntas.csv.
+
+MÚSICA
+Cada parte de la app tiene su tema.
+El volumen se cambia en Ajustes. Si no suena nada, falta el archivo 3ds/dspfirm.cdc: se crea una vez en
+la consola, en el menú de Luma3DS (L + abajo + SELECT), Miscellaneous options, Dump DSP firmware.
+
+PERFILES
+En el inicio, SELECT abre los perfiles (hasta 6). El primero guarda sus archivos en 3ds/bigtrain
+y los demás en 3ds/bigtrain/perfil2, perfil3... con la misma forma. Un perfil nuevo empieza con una
+copia de la rutina del primero. Si entrenáis juntos, SELECT pasa el turno dentro del entreno y cada
+uno sigue donde lo dejó. Quitar un perfil no borra su carpeta.
+
+CRÉDITOS
+La letra es Fredoka, con licencia SIL Open Font. Los dibujos son propios. La música también es propia.

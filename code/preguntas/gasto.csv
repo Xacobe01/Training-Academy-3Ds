@@ -1,0 +1,44 @@
+tipo;codigo_compendio;valor;es;en
+actividad;07030;1,0;Dormir;Sleeping
+actividad;07020;1,0;Ver la tele en el sofá;Watching TV on the sofa
+actividad;05070;1,8;Planchar;Ironing
+actividad;05041;2,0;Fregar los platos;Washing the dishes
+actividad;02101;2,3;Estirar suave;Gentle stretching
+actividad;02175;2,3;Yoga;Yoga
+actividad;15180;2,5;Jugar a los dardos;Playing darts
+actividad;05043;3,0;Pasar la aspiradora;Vacuuming
+actividad;15092;3,8;Jugar a los bolos;Bowling
+actividad;02054;3,5;Pesas, de 8 a 15 repeticiones;Weights, 8 to 15 reps
+actividad;02022;3,8;Flexiones y zancadas, ritmo medio;Push-ups and lunges, medium pace
+actividad;15660;4,0;Ping-pong;Table tennis
+actividad;17200;4,8;Andar a paso ligero;Brisk walking
+actividad;02052;5,0;Sentadillas y peso muerto;Squats and deadlifts
+actividad;02048;5,0;Elíptica, ritmo medio;Elliptical, medium pace
+actividad;05056;5,3;Subir la compra por la escalera;Carrying groceries upstairs
+actividad;02120;5,3;Gimnasia en el agua;Water aerobics
+actividad;01019;5,8;Bici de paseo;Gentle bike ride
+actividad;05120;5,8;Mover muebles;Moving furniture
+actividad;18240;5,8;Nadar a crol tranquilo;Easy front crawl
+actividad;15700;6,3;Saltar en la cama elástica;Trampolining
+actividad;15675;6,8;Tenis;Tennis
+actividad;17131;6,8;Subir escaleras;Climbing stairs
+actividad;15610;7,0;Fútbol con amigos;Football with friends
+actividad;17012;7,8;Senderismo con mochila;Hiking with a backpack
+actividad;15552;8,3;Comba, despacio;Skipping rope, slow
+actividad;03075;8,5;Bailar flamenco;Dancing flamenco
+actividad;15534;8,8;Escalar en bloque;Bouldering
+actividad;17134;9,3;Subir escaleras deprisa;Climbing stairs fast
+actividad;12050;9,3;Correr a 10 km/h;Running at 10 km/h
+actividad;02058;9,8;Balanceos con kettlebell;Kettlebell swings
+actividad;15433;11,3;Judo;Judo
+actividad;15551;11,8;Comba, ritmo normal;Skipping rope, normal pace
+actividad;12090;12,0;Correr a 13 km/h;Running at 13 km/h
+actividad;15100;12,3;Boxear en un ring;Boxing in a ring
+actividad;18270;13,8;Nadar a mariposa;Butterfly stroke
+actividad;02074;14,0;Remo a tope;Rowing flat out
+organo;;440;El corazón;The heart
+organo;;440;Los riñones;The kidneys
+organo;;240;El cerebro;The brain
+organo;;200;El hígado;The liver
+organo;;13;El músculo;Muscle
+organo;;4,5;La grasa;Fat

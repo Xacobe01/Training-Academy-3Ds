@@ -12,7 +12,7 @@
 
 You need Luma3DS and FBI. [The guide for your console](https://3ds.hacks.guide) sets up both.
 
-1. Put the SD card in your computer and copy `bigtrain.cia` into the `cias` folder. Create the folder if it isn't there.
+1. Put the SD card in your computer and copy `bigtrain-1.0.cia` into the `cias` folder. Create the folder if it isn't there.
 2. Put the card back in the console and open FBI. Go to SD, then `cias`, choose the file and select **Install CIA**.
 3. Go to the HOME menu and open Training Academy 3DS.
 

@@ -1,0 +1,1572 @@
+﻿clave;archivo;es;en;letra;ancho
+LUNES;main.c;Lunes;Monday;16;
+MARTES;main.c;Martes;Tuesday;16;
+MIERCOLES;main.c;Miércoles;Wednesday;16;
+JUEVES;main.c;Jueves;Thursday;16;
+VIERNES;main.c;Viernes;Friday;16;45
+SABADO;main.c;Sábado;Saturday;16;
+DOMINGO;main.c;Domingo;Sunday;16;52
+LUN;main.c;LUN;MON;16;
+MAR;main.c;MAR;TUE;16;28
+MIE;main.c;MIÉ;WED;16;
+JUE;main.c;JUE;THU;16;
+VIE;main.c;VIE;FRI;16;20
+SAB;main.c;SÁB;SAT;16;24
+DOM;main.c;DOM;SUN;16;29
+ENE;main.c;ENE;JAN;16;
+FEB;main.c;FEB;FEB;16;23
+ABR;main.c;ABR;APR;16;25
+MAY;main.c;MAY;MAY;16;28
+JUN;main.c;JUN;JUN;16;25
+JUL;main.c;JUL;JUL;16;23
+AGO;main.c;AGO;AUG;16;27
+SEP;main.c;SEP;SEP;16;22
+OCT;main.c;OCT;OCT;16;26
+NOV;main.c;NOV;NOV;16;28
+DIC;main.c;DIC;DEC;16;
+ENERO;main.c;Enero;January;16;
+FEBRERO;main.c;Febrero;February;16;
+MARZO;main.c;Marzo;March;16;38
+ABRIL;main.c;Abril;April;16;29
+MAYO;main.c;Mayo;May;16;32
+JUNIO;main.c;Junio;June;16;32
+JULIO;main.c;Julio;July;16;29
+AGOSTO;main.c;Agosto;August;16;41
+SEPTIEMBRE;main.c;Septiembre;September;16;67
+OCTUBRE;main.c;Octubre;October;16;
+NOVIEMBRE;main.c;Noviembre;November;16;64
+DICIEMBRE;main.c;Diciembre;December;16;60
+NO_SE_HA_GUARDADO_REVISA_LA;main.c;NO SE HA GUARDADO: revisa la tarjeta SD;NOT SAVED: check the SD card;16;250
+HOY;main.c;HOY;TODAY;16;
+AYER;main.c;AYER;YEST.;16;
+DICE_DECID_QUIEN_VA_PRIMERO_LOS;main.c;Decid quién va primero. Los demás, a contar.;Decide who goes first. The rest of you, count.;16;
+DICE_VIENES_CON_ALGUIEN_ANADE_SU;main.c;¿Vienes con alguien? Añade su perfil.;Training with someone? Add their profile.;16;
+DICE_LLEVATE_TUS_NUMEROS_AL_MOVIL;main.c;Llévate tus números al móvil. Presume con moderación.;Take your numbers to your phone. Brag responsibly.;16;
+DICE_SIN_WIFI_NO_HAY_PRESUMIR_LAS;main.c;Sin wifi no hay presumir. Las pesas funcionan igual.;No Wi-Fi, no bragging. The weights still work.;16;
+DICE_RECORDS_EN_UN_DIA_CASI_SE_ME;main.c;%d récords en un día. Casi se me escapa una sonrisa.;%d records in one day. I nearly smiled.;16;
+DICE_POR_AQUI_LO_DEJASTE_SIGUE;main.c;Por aquí lo dejaste. Sigue.;This is where you stopped. Carry on.;16;
+DICE_EJERCICIOS_EMPIEZA_POR_EL;main.c;%d ejercicios. Empieza por el primero y no mires los demás.;%d exercises. Start with the first and don't look at the rest.;16;
+DICE_TE_DOY_LA_BIENVENIDA_A_LA;main.c;Te doy la bienvenida a la academia, %s. Aquí se viene a sudar.;Welcome to the academy, %s. We come here to sweat.;16;
+DICE_TE_QUEDA_UNA_SERIE_UNA_NO_ME;main.c;Te queda una serie, %s. Una. No me seas.;One set left, %s. One. Don't you dare.;16;
+DICE_TE_QUEDAN_SERIES_NO_SE_VAN_A;main.c;Te quedan %d series, %s. No se van a hacer solas.;%d sets left, %s. They won't do themselves.;16;
+DICE_POR_HOY_HAS_CUMPLIDO;main.c;Por hoy has cumplido, %s. Descansar también es entrenar.;You've done your bit today, %s. Rest is training too.;16;
+DICE_DIAS_SIN_VERTE_LAS_PESAS;main.c;%d días sin verte, %s. Las pesas preguntaban por ti.;%d days without you, %s. The weights were asking.;16;
+DICE_AYER_CUMPLISTE_HOY_NO_LO;main.c;Ayer cumpliste, %s. Hoy no lo estropees.;You showed up yesterday, %s. Don't ruin it today.;16;
+DICE_BUENOS_DIAS_EL_CAFE_ANTES_LAS;main.c;Buenos días, %s. El café, antes. Las excusas, nunca.;Good morning, %s. Coffee first. Excuses never.;16;
+DICE_BUENAS_TARDES_A_VER_QUE_TRAES;main.c;Buenas tardes, %s. A ver qué traes hoy.;Good afternoon, %s. Let's see what you've got.;16;
+DICE_BUENAS_NOCHES_UNA_SESION;main.c;Buenas noches, %s. Una sesión corta también cuenta.;Good evening, %s. A short session counts too.;16;
+NO_TENGO_EL_SIGNO_BORRALO;main.c;No tengo el signo %.*s\nBórralo para guardar.;I don't have the symbol %.*s\nDelete it to save.;16;
+PESOS_O_CADA;main.c;10 15 20 30    o    cada 2,5;10 15 20 30    or    every 2.5;13;
+CANCELAR;main.c;Cancelar;Cancel;16;53
+GUARDAR;main.c;Guardar;Save;16;49
+NO_ENTIENDO_ESOS_PESOS;main.c;No entiendo esos pesos;Can't read weights;16;137
+NOMBRE;main.c;Nombre;Name;13;38
+NOTAS_DEL_DIA;main.c;Notas del día;Today's notes;13;
+LITROS;main.c;Litros;Litres;13;28
+PASOS;main.c;Pasos;Steps;13;28
+KILOS;main.c;Kilos;Kilos;13;23
+NO_ENTIENDO_ESE_NUMERO;main.c;No entiendo ese número;Can't read that number;16;142
+ANADE_OTRO_PERFIL_EN_EL;main.c;Añade otro perfil en el inicio;Add another profile first;16;167
+TURNO_DE;main.c;Turno de %.47s;%.47s's turn;16;93
+SIN_SERIES_NO_SE_HA_GUARDADO;main.c;Sin series: no se ha guardado;No sets: nothing saved;16;170
+FALTA_EL_PESO;main.c;Falta el peso;Weight missing;16;
+FALTAN_LAS_REPETICIONES;main.c;Faltan las repeticiones;Reps missing;16;132
+RECORD_PERSONAL;main.c;¡Récord personal!;Personal record!;16;102
+SERIE_GUARDADA;main.c;Serie guardada;Set saved;16;89
+SERIE_CORREGIDA;main.c;Serie corregida;Set updated;16;89
+EJERCICIO_GUARDADO;main.c;Ejercicio guardado;Exercise saved;16;109
+BRONCE;main.c;Bronce;Bronze;16;
+PLATA;main.c;Plata;Silver;16;
+ORO;main.c;Oro;Gold;16;
+LUEGO;main.c;luego %s;then %s;13;44
+TOPE;main.c;¡Tope!;Max!;13;30
+PIN_3_DURO_AL_INICIO;main.c;Pin 3 · duro al inicio;Pin 3 · hard at start;16;116
+PIN_1_DURO_EN_MEDIO;main.c;Pin 1 · duro en medio;Pin 1 · hard midway;16;121
+PIN_2_DURO_AL_FINAL;main.c;Pin 2 · duro al final;Pin 2 · hard at end;16;112
+VACIO;main.c;Vacío;Empty;16;
+CONSEJO;main.c;Consejo;Tip;16;46
+SABIAS_QUE;main.c;¿Sabías que...?;Did you know?;16;85
+DESCANSA_LUEGO_TOCA;main.c;Descansa. Luego toca;Rest. Up next;16;127
+SERIE_DE;main.c;Serie %d de %d;Set %d of %d;28;171
+REP;main.c;%d rep;%d rep;16;42
+REPS;main.c;%d reps;%d reps;16;48
+REPS_V2;main.c;%d-%d reps;%d-%d reps;16;73
+COMO_ES_TU_MAQUINA;main.c;Cómo es tu máquina;Your machine;20;162
+AUN_NO_TIENE_FICHA;main.c;Aún no tiene ficha.;Not set up yet.;16;109
+VALE_PARA_TODOS_LOS_PERFILES;main.c;Vale para todos los perfiles;Same for every profile;13;132
+LOS_PESOS_QUE_TIENE;main.c;Los pesos que tiene:;Its weights:;16;117
+PESOS_CERCANOS_AL_QUE_LLEVAS;main.c;Pesos cercanos al que llevas:;Weights close to yours:;16;170
+TAMBIEN_CADA_UNO_MAS_KG;main.c;También cada uno más %s kg.  ;Each one plus %s kg too.  ;16;183
+VACIA_PESA_KG;main.c;Vacía pesa %s kg.;Empty: %s kg.;16;105
+SERIE_DE_V2;main.c;Serie %d de %d · %s;Set %d of %d · %s;16;121
+ULTIMA;main.c;Última: %s;Last: %s;16;65
+PRIMERA_VEZ;main.c;Primera vez;First time;16;71
+LA_BARRA_YA_PESA_KG;main.c;La barra ya pesa %s kg;The bar alone is %s kg;16;137
+BARRA_SIN_DISCOS;main.c;Barra sin discos;Bar, no plates;16;93
+POR_LADO;main.c;Por lado: %s;Per side: %s;16;75
+FALTAN;main.c; (faltan %s); (%s short);16;69
+POR_LADO_ABAJO_Y_ARRIBA;main.c;Por lado: abajo %s y arriba %s;Per side: low %s, high %s;16;181
+POR_LADO_KG;main.c;Por lado: %s kg;Per side: %s kg;16;92
+KG_EN_LA_MAQUINA;main.c;%s kg en la máquina;%s kg on machine;16;121
+PON_EL_PESO;main.c;Pon el peso;Add weight;16;67
+LO_QUE_TE_QUITA_LA_GOMA;main.c;Lo que te quita la goma;What the band lifts;16;137
+PESO_CORPORAL;main.c;Peso corporal;Bodyweight;28;157
+EN_TU_RUTINA;main.c;En tu rutina;In your plan;16;
+ULTIMA_VEZ;main.c;Última vez;Last time;16;64
+BUSCA_UN_PESO;main.c;Busca un peso;Find a weight;16;84
+QUE_TE_CUESTE;main.c;que te cueste;that's hard;16;78
+PARA_EN;main.c;Para en %s;Stop at %s;16;66
+DE_5;main.c;%d de 5;%d of 5;16;48
+SI;main.c;Sí;Yes;16;
+NO;main.c;No;No;16;17
+DESCANSO;main.c;Descanso;Rest;16;56
+ENTRENO;main.c;Entreno;Workout;16;
+LISTO_PARA_SUDAR;main.c;¿Listo para sudar?;Ready to sweat?;16;109
+HOY_NO_HAY_EXCUSAS;main.c;Hoy no hay excusas;No excuses today;16;115
+UNA_SERIE_MAS;main.c;Una serie más;One more set;16;83
+YO_NO_ME_RIO_TU_TAMPOCO;main.c;Yo no me río. Tú tampoco.;I don't laugh. Neither do you.;16;
+EL_HIERRO_TE_ESPERA;main.c;El hierro te espera;The iron awaits;16;108
+EMPEZAR;main.c;¡Empezar!;Start!;20;81
+SEMANA_PASADA;main.c;Semana pasada;Last week;16;92
+EL;main.c;El %d %s;%d %s;16;56
+EJERCICIO;main.c;Ejercicio;Exercise;13;41
+TU_MAXIMO;main.c;Tu máximo;Your best;13;53
+SIN_MARCA;main.c;sin marca;no mark;16;58
+NUEVO;main.c;nuevo;new;16;35
+SERIES_LA_ULTIMA_VEZ_TARDASTE;main.c;%d series · la última vez tardaste %s;%d sets · last time it took %s;16;219
+SERIE;main.c;Serie %d;Set %d;16;52
+DE_TU_RUTINA;main.c;de tu rutina;from your plan;13;
+APUNTAR;main.c;Apuntar;Log;28;93
+SEGUIR;main.c;Seguir;Resume;28;
+EMPECEMOS;main.c;¡Empecemos!;Let's go!;28;147
+EMPEZAR_V2;main.c;Empezar;Start;13;42
+ENTRENOS;main.c;Entrenos;Workouts;13;
+CORRE_EL_TIEMPO;main.c;Corre el tiempo;Time is running;16;92
+COLOCATE_QUE_VAMOS;main.c;Colócate, que vamos;Get in position;16;121
+CALENDARIO;main.c;Calendario;Calendar;16;64
+SERIE_V2;main.c;%d serie · %s;%d set · %s;16;79
+SERIES;main.c;%d series · %s;%d sets · %s;16;85
+Y_MAS;main.c;y %d más;+%d more;13;
+DIA_DE_DESCANSO;main.c;Día de descanso;Rest day;16;94
+HOY_AUN_NO_HAS_ENTRENADO;main.c;Hoy aún no has entrenado;No workout yet today;16;153
+SIN_ENTRENO;main.c;Sin entreno;No workout;16;
+DIARIO_DE;main.c;Diario %d de %d;Diary %d of %d;16;99
+CARDIO;main.c; · Cardio; · Cardio;16;49
+VOLUMEN;main.c;Volumen;Volume;16;52
+TIEMPO;main.c;Tiempo;Time;16;44
+PESO_MEDIO;main.c;Peso medio;Avg weight;16;67
+RACHA;main.c;Racha;Streak;16;
+SEMANA;main.c;%d semana;%d week;16;68
+SEMANAS;main.c;%d semanas;%d weeks;16;74
+PERFILES;main.c;Perfiles;Profiles;16;46
+QUITAR_ESTE_PERFIL_DE_LA;main.c;¿Quitar este perfil de la lista?;Remove this profile?;16;177
+SUS_DATOS_NO_SE_BORRAN;main.c;Sus datos no se borran:;Its data isn't deleted:;16;137
+SE_QUEDAN_EN_LA_TARJETA_SD;main.c;se quedan en la tarjeta SD.;it stays on the SD card.;16;156
+QUIEN_ENTRENA;main.c;¿Quién entrena?;Who's training?;28;184
+CADA_PERSONA_TIENE_SU_RUTINA;main.c;Cada persona tiene su rutina,;Everyone gets their own;16;172
+SUS_PESOS_Y_SU_DIARIO;main.c;sus pesos y su diario.;plan, weights and diary.;16;
+ENTRENANDO_SELECT_PASA_TURNO;main.c;Entrenando, SELECT pasa turno.;SELECT passes the turn.;16;191
+EN_MARCHA;main.c;En marcha;In progress;16;
+LO_DEJASTE_A_MEDIAS;main.c;Lo dejaste a medias;You left it halfway;16;116
+LA_PROXIMA_VEZ_TOCA;main.c;La próxima vez toca;Next time;16;119
+HOY_TOCA;main.c;Hoy toca;Today;16;52
+DE_SERIES_HECHAS;main.c;%d de %d series hechas;%d of %d sets done;16;142
+ELIGE_ENTRENO;main.c;Elige entreno;Pick a workout;16;
+EJERCICIO_DE;main.c;Ejercicio %d de %d;Exercise %d of %d;16;113
+SERIE_HECHA;main.c;Serie %d hecha;Set %d done;16;91
+SERIE_PLAN;main.c;Serie %d, plan;Set %d, plan;16;85
+SERIE_ANTES;main.c;Serie %d, antes;Set %d, last;16;91
+TU_PRIMERA_VEZ_CON_ESTE;main.c;¡Tu primera vez con este!;Your first time with this!;16;148
+DE;main.c;%d de %d;%d of %d;20;77
+MANANA;main.c;Mañana;Morning;16;
+NOCHE;main.c;Noche;Night;16;37
+PESO_EN_AYUNAS;main.c;Peso en ayunas;Fasted weight;16;90
+CARDIO_30_MIN;main.c;Cardio 30 min;30 min cardio;16;84
+RECUPERACION;main.c;Recuperación;Recovery;16;78
+TIPO_DE_DIA;main.c;Tipo de día;Day type;16;65
+SENS_ENTRENO;main.c;Sens. entreno;Workout feel;16;79
+AGUA;main.c;Agua;Water;16;
+SENS_DIETA;main.c;Sens. dieta;Diet feel;16;64
+COMIDA_LIBRE;main.c;Comida libre;Free meal;16;75
+SUPLEMENTOS;main.c;Suplementos;Supplements;16;76
+NOTAS;main.c;Notas;Notes;16;35
+PROGRESO;main.c;Progreso;Progress;16;53
+AUN_NO_HAY_SERIES_DE_ESTE;main.c;Aún no hay series de este ejercicio;No sets for this exercise yet;16;201
+MEJOR;main.c;Mejor: %s;Best: %s;16;59
+REPETICIONES;main.c;Repeticiones;Reps;13;60
+KILOS_QUE_TE_QUITA_LA_GOMA;main.c;Kilos que te quita la goma;Kilos the band takes off;13;123
+KILOS_ESTIMADOS_A_1;main.c;Kilos estimados a 1 repetición;Estimated 1-rep max in kilos;13;141
+NO_HAY_WIFI;main.c;No hay wifi;No Wi-Fi;20;92
+ACTIVALA_LO_INTENTO_CADA_POCO;main.c;Actívala: lo intento cada poco.;Turn it on: I'll keep trying.;16;178
+TAMBIEN_TIENES_LOS_DATOS_EN;main.c;También tienes los datos en;Your data is also on the;16;164
+LA_SD_EN_3DS_BIGTRAIN;main.c;la SD, en 3ds/bigtrain.;SD card, in 3ds/bigtrain.;16;
+ENTRENO_COMPLETO;main.c;¡Entreno completo!;Workout complete!;16;
+ENTRENO_TERMINADO;main.c;Entreno terminado;Workout finished;16;111
+SERIES_V2;main.c;Series;Sets;16;36
+RECORDS;main.c;Récords;Records;16;
+AJUSTES;main.c;Ajustes;Settings;16;
+TU_RUTINA;main.c;Tu rutina;Your plan;20;
+PARA_CAMBIAR_LOS_EJERCICIOS;main.c;Cámbiala en «Crear o cambiar rutinas», o edita;"Change it in ""Create or edit routines"", or edit";16;346
+ESTE_ARCHIVO_DE_LA_TARJETA_SD;main.c;este archivo de la tarjeta SD:;this file on the SD card:;16;170
+TUS_DATOS;main.c;Tus datos;Your data;20;
+SERIES_GUARDADAS_EN_SERIES_1;p_ajustes.c;%d serie guardada en series.csv,;%d set saved in series.csv,;16;203
+SERIES_GUARDADAS_EN_SERIES_N;p_ajustes.c;%d series guardadas en series.csv,;%d sets saved in series.csv,;16;203
+EN_LA_MISMA_CARPETA;main.c;en la misma carpeta.;in the same folder.;16;123
+QUITAR_X;main.c;Quitar;Remove;20;
+DEJAR_B;main.c;Dejar;Keep;20;71
+PERFIL_QUITADO;main.c;Perfil quitado;Removed;16;80
+NUEVO_V2;main.c;+ Nuevo;+ New;20;64
+ABIERTO;main.c;Abierto;Open;13;36
+ENTRAR;main.c;Entrar;Open;13;31
+QUITAR;main.c;Quitar;Remove;13;
+ATRAS;main.c;Atrás;Back;13;26
+ANADIR;main.c;Añadir;Add;13;32
+TIENE_QUE_QUEDAR_UN_PERFIL;main.c;Tiene que quedar un perfil;Keep at least one profile;16;153
+HOY_DE;main.c;Hoy %d de %d;Today %d of %d;16;
+SEGUIR_V2;main.c;¡Seguir!;Resume!;16;
+A_ENTRENAR;main.c;¡A entrenar!;Let's train!;16;70
+DIARIO;main.c;Diario;Diary;16;36
+MINIJUEGOS;main.c;Minijuegos;Minigames;20;87
+SALIR;main.c;Salir;Exit;13;22
+SIN_HACER;main.c;Sin hacer;Not done;16;54
+DE_SERIES;main.c;%d de %d series;%d of %d sets;16;98
+HECHO_EL;main.c;Hecho el %s;Done on %s;16;72
+TOCA;main.c;¡Toca!;Up next!;16;
+VER;main.c;Ver;View;13;
+ANTES;main.c;Antes;Prev;13;27
+DESPUES;main.c;Después;Next;13;40
+REPASAR_EL;main.c;Repasar el %d;Review no. %d;20;
+HACER_EL;main.c;Hacer el %d;Do no. %d;20;95
+TERMINAR;main.c;Finalizar;Finish;13;45
+INICIO_TECLA;main.c;Inicio;Home;13;
+INICIO_PIN;main.c;Inicio;Start;13;25
+SERIE_A;main.c;¡Serie %d!;Set %d!;28;150
+ENTRE_SERIE_Y_SERIE;main.c;Entre serie y serie: %d:%02d;Between sets: %d:%02d;13;140
+MAPA;main.c;Mapa;Map;13;26
+CORREGIR;main.c;Corregir;Edit;13;40
+SIN_DIBUJO;main.c;Sin dibujo;No drawing;16;
+PRESS_DECLINADO;main.c;Press declinado;Decline press;16;92
+TRICEPS_EN_POLEA;main.c;Tríceps en polea;Triceps pushdown;16;
+PRENSA;main.c;Prensa;Leg press;16;
+EXTENSION_DE_CUADRICEPS;main.c;Extensión de cuádriceps;Leg extension;16;141
+CURL_FEMORAL;main.c;Curl femoral;Leg curl;16;75
+ABDUCTORES;main.c;Abductores;Hip abductors;16;
+GLUTEOS;main.c;Glúteos;Glutes;16;45
+JALON;main.c;Jalón;Pulldown;16;
+REMO;main.c;Remo;Row;16;33
+PAJAROS;main.c;Pájaros;Rear delts;16;
+CRUNCH;main.c;Crunch;Crunch;16;42
+SE_CARGA_CON;main.c;Se carga con;Loaded with;16;75
+PESOS;main.c;Pesos;Weights;16;
+PESA_EXTRA;main.c;Pesa extra;Add-on;16;62
+EN_VACIO;main.c;En vacío;Empty;16;49
+APUNTO;main.c;Apunto;I log;16;42
+BARRAS;main.c;Barras;Bars;16;40
+DIBUJO;main.c;Dibujo;Drawing;16;
+SIN_FICHA;main.c;Sin ficha;Not set;16;51
+PLACAS;main.c;Placas;Stack;16;39
+POLEA;main.c;Polea;Cable;16;
+DISCOS;main.c;Discos;Plates;16;38
+PESOS_HASTA_KG;main.c;%d pesos, hasta %s kg;%d weights, up to %s kg;16;
+DE_EN_KG;main.c;De %s en %s kg;%s by %s kg;16;93
+SOLO_SI_LLEVA_PLACAS_O_POLEA;main.c;Solo si lleva placas o polea;Only with a stack or cable;13;129
+NO_TIENE;main.c;No tiene;None;16;49
+NO_LO_SE;main.c;No lo sé;Don't know;16;
+SE_SUMA_A_LA_PILA;main.c;se suma a la pila;adds to the stack;13;
+NO_SE_SUMA_NUNCA;main.c;no se suma nunca;never added;13;84
+UN_LADO;main.c;Un lado;One side;16;
+EL_TOTAL;main.c;El total;Total;16;44
+ABAJO_Y_ARRIBA;main.c;Abajo y arriba;Low and high;16;83
+UNA;main.c;Una;One;16;23
+SOLO_SI_LLEVA_DISCOS;main.c;Solo si lleva discos;Only with plates;13;90
+LOS_PESOS_SUBEN_DE_LO_QUE;main.c;Los pesos suben de lo que digas en Ajustes.;Weight steps come from Settings.;16;252
+ELIGE_COMO_SE_CARGA_PARA;main.c;Elige cómo se carga para poner los suyos.;Pick how it loads to add its own.;16;246
+LISTO;main.c;Listo;Done;13;24
+ESCRIBIR;main.c;Escribir;Type;13;37
+PINES;main.c;Pines;Pins;20;43
+EN_CADA_BRAZO;main.c;en cada brazo;on each arm;13;67
+TOPE_V2;main.c;tope;max;13;21
+MAQUINA;main.c;Máquina;Machine;16;50
+RIR_LAS_QUE_TE_GUARDAS;main.c;RIR (las que te guardas);RIR (reps in reserve);13;113
+CORREGIR_A;main.c;Corregir;Update;20;96
+APUNTAR_A;main.c;Apuntar;Log;20;94
+SERIE_V3;main.c;Serie;Set;13;24
+BORRAR;main.c;Borrar;Delete;13;32
+SERIE_BORRADA;main.c;Serie borrada;Set deleted;16;80
+NO_CABEN_MAS_DISCOS_EN_ESE;main.c;No caben más discos en ese pin;No room on that pin;16;184
+NO_CABEN_MAS_DISCOS_EN_ESA;main.c;No caben más discos en esa barra;No room on that bar;16;199
+CADA_BRAZO;main.c;Cada brazo;Each arm;13;55
+CADA_LADO;main.c;Cada lado;Each side;13;48
+EN_TOTAL;main.c;En total;Total;13;38
+MEDIO;main.c;Medio;Mid;16;36
+FINAL;main.c;Final;End;16;29
+ARRIBA;main.c;Arriba;High;16;37
+ABAJO;main.c;Abajo;Low;16;33
+TOCA_UN_DISCO;main.c;Toca un disco;Tap a plate;13;65
+PON_UN_LADO_EL_OTRO_VA_IGUAL;main.c;Pon un lado. El otro va igual.;Load one side. Other copies.;13;137
+REPARTO_75_25;main.c;Reparto 75/25;75/25 split;13;71
+R_REPARTO_75_25;main.c;R: reparto 75/25;R: 75/25 split;13;81
+A_LISTO;main.c;Listo;Done;13;
+PONER;main.c;Poner;Add;13;28
+VOLVER;main.c;Volver;Back;13;32
+COMO_FUE;main.c;Cómo fue;How it went;16;
+COMO_FUE_LA_DIETA;main.c;Cómo fue la dieta;How you ate;16;104
+GUARDADO_PUEDES_CERRAR_Y;main.c;Guardado. Puedes cerrar y seguir luego;Saved. You can close and finish later;13;188
+RELLENAR;main.c;Rellenar;Fill in;13;40
+MES;main.c;Mes;Month;13;
+SUBIR;main.c;Subir;Up;13;25
+BAJAR;main.c;Bajar;Down;13;
+ESPERANDO_AL_MOVIL;main.c;Esperando al móvil...;Waiting for phone...;20;168
+BUSCANDO_LA_WIFI;main.c;Buscando la wifi...;Looking for Wi-Fi...;20;
+CADA_TOQUE_DE_Y_SUMA;main.c;Cada toque de + y - suma;Each + or - tap adds;16;149
+MUSICA;main.c;Música;Music;16;41
+EFECTOS_DE_SONIDO;main.c;Efectos de sonido;Sound effects;16;103
+FALTA_DSPFIRM_CDC_EN_LA_SD;main.c;Falta dspfirm.cdc en la SD;dspfirm.cdc missing on SD;13;
+PRIMERA_VEZ_QUE_LO_HACES;main.c;Primera vez que lo haces;Your first time doing this;16;146
+ULTIMA_VEZ_V2;main.c;Última vez: %s;Last time: %s;16;89
+VOLUMEN_V2;main.c;Volumen %+d %%;Volume %+d%%;13;89
+NUEVO_V3;main.c;Nuevo;New;16;37
+IGUAL;main.c;Igual;Same;16;
+MAS;main.c;Más %d/%d;More %d/%d;16;
+SIGUIENTE_A;main.c;Siguiente;Next;20;103
+ESTA_SEMANA;main.c;Esta semana;This week;16;75
+SEMANA_COMPLETA;main.c;¡Semana completa!;Full week!;16;112
+DE_ENTRENOS;main.c;%d de %d entrenos;%d of %d workouts;16;
+DIARIO_X;main.c;Diario;Diary;20;77
+LISTO_A;main.c;Listo;Done;20;68
+RESUMEN;main.c;Resumen;Summary;13;
+SE_ACABO_EL_DESCANSO_TOCA_LA;main.c;Se acabó el descanso: toca la serie %d;Rest is over: set %d is up;16;226
+SE_ACABO_EL_DESCANSO;main.c;Se acabó el descanso: %.40s;Rest is over: %.40s;16;168
+NO_HAY_MEMORIA_SUFICIENTE;main.c;No hay memoria suficiente.\n\n  Apaga la consola, enciendela y\n  vuelve a abrir la app.;Not enough memory.\n\n  Turn the console off and on,\n  then open the app again.;16;187
+NO_SE_HAN_PODIDO_CARGAR_LAS;main.c;No se han podido cargar las letras\n  o los dibujos de la app.\n\n  Vuelve a copiar bigtrain.3dsx en\n  la tarjeta SD.;Could not load the app's fonts\n  or graphics.\n\n  Copy bigtrain.3dsx to the SD\n  card again.;16;202
+LA_TARJETA_SD_ESTA_PROTEGIDA;main.c;La tarjeta SD está protegida: no se puede guardar;The SD card is locked: can't save;16;292
+CERRE_UN_ENTRENO_QUE_QUEDO;main.c;Cerré un entreno que quedó abierto;I closed a workout left open;16;206
+CIERRO_SIN_TOCAR_TUS_DATOS;main.c;Cierro sin tocar tus datos.;Your data is untouched.;16;153
+TRAINING_ACADEMY_TUS;main.c;\n\n  Training Academy 3DS\n\n  %s\n\n  Tus datos estan bien.\n\n  Pulsa START para salir.\n;\n\n  Training Academy 3DS\n\n  %s\n\n  Your data is fine.\n\n  Press START to exit.\n;16;145
+RUTINA_TXT_LINEA_ENTRENO_NO;core.c;rutina.txt, línea %d: entreno no válido;rutina.txt, line %d: invalid workout;16;223
+RUTINA_TXT_LINEA_NO_SE;core.c;rutina.txt, línea %d: no se entiende;rutina.txt, line %d: can't be read;16;205
+RUTINA_TXT_NO_TIENE;core.c;rutina.txt: %s no tiene ejercicios;rutina.txt: %s has no exercises;16;190
+RUTINA_TXT_NO_TIENE_ENTRENOS;core.c;rutina.txt no tiene entrenos;rutina.txt has no workouts;16;161
+MAQUINAS_TXT_LINEA_NO_SE;core.c;maquinas.txt, línea %d: no se entiende;maquinas.txt, line %d: can't be read;16;226
+NO_SE_PUEDE_ESCRIBIR_EN_LA;core.c;No se puede escribir en la tarjeta SD;Can't write to the SD card;16;214
+USO_LA_DE_SERIE;core.c;%s. Uso la de serie.;%s. Using the default.;16;
+NO_SE_PUEDE_LEER_SERIES_CSV;core.c;No se puede leer series.csv;Can't read series.csv;16;158
+NO_SE_PUEDE_LEER_DIARIO_CSV;core.c;No se puede leer diario.csv;Can't read diario.csv;16;158
+NO_SE_PUEDE_LEER_TIEMPOS_CSV;core.c;No se puede leer tiempos.csv;Can't read tiempos.csv;16;171
+ARCHIVOS;core.c;%d archivos;%d files;16;73
+PERFIL_1;core.c;Perfil 1;Profile 1;16;
+HAY_DATOS_SIN_GUARDAR_REVISA;core.c;Hay datos sin guardar: revisa la tarjeta SD;Unsaved data: check the SD card;16;250
+DICE_UN_SOLO_EJERCICIO_HOY_NO_HAY;main.c;Un solo ejercicio. Hoy no hay excusa.;Just one exercise. No excuses today.;16;
+SIN_ENTENDER_1;core.c;%d línea de %s sin entender, y no puedo copiarlas;%d unreadable line in %s, and I can't copy it;16;
+SIN_ENTENDER_N;core.c;%d líneas de %s sin entender, y no puedo copiarlas;%d unreadable lines in %s, and I can't copy them;16;
+SIN_ENTENDER_COPIA_1;core.c;%d línea sin entender. Copia en %s;%d unreadable line. Copy in %s;16;
+SIN_ENTENDER_COPIA_N;core.c;%d líneas sin entender. Copia en %s;%d unreadable lines. Copy in %s;16;
+EJERCICIOS_SERIES_1;main.c;%d ejercicio · %d series;%d exercise · %d sets;16;
+EJERCICIOS_SERIES_N;main.c;%d ejercicios · %d series;%d exercises · %d sets;16;
+EJERCICIOS_1;main.c;%d ejercicio;%d exercise;16;
+EJERCICIOS_N;main.c;%d ejercicios;%d exercises;16;
+MANCUERNAS_2_DE_KG;0.9;2 mancuernas de %s kg;2 dumbbells of %s kg;16;220
+MANCUERNAS_AVISO_TOTAL;0.9;Ahora el peso de las mancuernas es la suma de las dos. Tus series de antes ya están cambiadas.;Dumbbell weight is now both added together. Your earlier sets have been updated.;16;
+MANCUERNAS_SIN_CAMBIAR;0.9;%s ya no está en tus rutinas. Sus kilos se quedan como estaban.;%s isn't in your routines any more. Its weights stay as they were.;16;
+BARRA_QUE_USAS;0.9;¿Qué barra usas?;Which bar do you use?;20;250
+BARRA_OLIMPICA;0.9;Olímpica;Olympic;13;80
+BARRA_OLIMPICA_CORTA;0.9;Olímpica corta;Short Olympic;13;80
+BARRA_Z;0.9;Barra Z;EZ bar;13;80
+BARRA_CURL;0.9;Curl recta;Curl bar;13;80
+BARRA_HEXAGONAL;0.9;Hexagonal;Hex bar;13;80
+BARRA_GUIAS;0.9;Con guías;Smith;13;80
+BARRA_PESO_TUYA;0.9;Peso de tu barra;Your bar's weight;13;130
+BARRA_NO_CONTAR;0.9;No contar la barra;Don't count the bar;13;280
+BARRA_ELEGIR_FILA;0.9;Elegir barra;Choose a bar;16;170
+BARRA_ANTES_TITULO;0.9;¿Los kilos de antes llevaban la barra?;Did your old weights include the bar?;16;
+BARRA_ANTES_EJEMPLO;0.9;Antes: %s kg. ¿Con la barra o solo los discos?;Before: %s kg. With the bar, or just the plates?;16;
+BARRA_ANTES_SI;0.9;Con la barra;With the bar;16;130
+BARRA_ANTES_NO;0.9;Solo los discos;Just the plates;16;130
+COPIA_ENCONTRADA;0.9;He encontrado tus datos;I've found your data;20;280
+COPIA_FECHA;0.9;Copia de %s;Backup from %s;16;280
+COPIA_PERFILES_1;0.9;%d perfil;%d profile;16;280
+COPIA_PERFILES_N;0.9;%d perfiles;%d profiles;16;280
+COPIA_SERIES_1;0.9;%d serie;%d set;16;280
+COPIA_SERIES_N;0.9;%d series;%d sets;16;280
+COPIA_RECUPERAR;0.9;Recuperar mis datos;Restore my data;20;240
+COPIA_DE_CERO;0.9;Empezar de cero;Start from scratch;16;240
+COPIA_DE_CERO_SEGURO;0.9;¿Empezar de cero? Tu copia no se borra: se guarda con su fecha en la tarjeta SD.;Start from scratch? Your backup won't be deleted. It stays on the SD card, with its date.;16;
+COPIA_RECUPERANDO;0.9;Recuperando tus datos. No apagues la consola.;Restoring your data. Don't turn off the console.;16;
+COPIA_RECUPERADA;0.9;Ya está todo en su sitio.;Everything is back in place.;16;
+COPIA_FALLO;0.9;No he podido recuperar la copia. No se ha cambiado nada.;I couldn't restore the backup. Nothing has been changed.;16;
+COPIA_MAS_NUEVA;0.9;Estos datos son de una versión más nueva de la app. No los toco.;This data is from a newer version of the app. I won't touch it.;16;
+COPIA_SIN_SITIO;0.9;No cabe la copia en la tarjeta SD. Se queda la anterior.;There's no room for the backup on the SD card. The last one is kept.;16;
+COPIA_COLUMNAS_PERDIDAS;0.9;Una versión vieja de la app ha cambiado tus datos. ¿Recupero la copia?;An older version of the app changed your data. Restore the backup?;16;
+AJ_IDIOMA;0.9;Idioma;Language;16;130
+AJ_ESPANOL;0.9;Español;Español;16;100
+AJ_INGLES;0.9;English;English;16;100
+AJ_ULTIMA_COPIA;0.9;Última copia;Last backup;16;130
+AJ_COPIA_NUNCA;0.9;Ninguna;None yet;16;100
+AJ_COPIAR_AHORA;0.9;Copiar ahora;Back up now;16;150
+AJ_COPIA_HECHA;0.9;Copia hecha;Backup done;16;200
+AJ_RECUPERAR;0.9;Recuperar una copia;Restore a backup;16;200
+FRASE_CONSEJO_01;frases.h;Cuando llegues al tope de repeticiones en todas las series, sube el peso.;When you hit the top of your rep range on every set, add weight.;16;
+FRASE_CONSEJO_02;frases.h;RIR 1 es parar cuando aún te queda una repetición buena.;RIR 1 means stopping with one good rep left in the tank.;16;
+FRASE_CONSEJO_03;frases.h;Baja el peso despacio. La bajada también cuenta.;Lower the weight slowly. The way down counts too.;16;
+FRASE_CONSEJO_04;frases.h;En los ejercicios grandes, descansa de 2 a 3 minutos entre series.;On the big lifts, rest 2 to 3 minutes between sets.;16;
+FRASE_CONSEJO_05;frases.h;Duerme al menos 7 horas. El músculo se construye en la cama.;Sleep at least 7 hours. Muscle gets built in bed.;16;
+FRASE_CONSEJO_06;frases.h;Haz una o dos series ligeras antes de la primera de verdad.;Do one or two light sets before your first real one.;16;
+FRASE_CONSEJO_07;frases.h;Si algo te duele de verdad, para. Terco sí, tonto no.;If something really hurts, stop. Be stubborn, not silly.;16;
+FRASE_CONSEJO_08;frases.h;Primero la técnica, luego el peso. En ese orden.;Technique first, weight second. In that order.;16;
+FRASE_CONSEJO_09;frases.h;Apunta la serie nada más acabarla. La memoria también se cansa.;Log your set as soon as it's done. Memory gets tired too.;16;
+FRASE_CONSEJO_10;frases.h;Una repetición más que la última vez ya es progreso.;One more rep than last time is already progress.;16;
+FRASE_CONSEJO_11;frases.h;Ten el agua a mano y da un trago entre series.;Keep water close and take a sip between sets.;16;
+FRASE_CONSEJO_12;frases.h;Reparte la proteína entre las comidas del día.;Spread your protein across the day's meals.;16;
+FRASE_CONSEJO_13;frases.h;No aguantes la respiración: suelta el aire al hacer la fuerza.;Don't hold your breath: breathe out on the effort.;16;
+FRASE_CONSEJO_14;frases.h;¿Mal día? Haz menos, pero ven.;Bad day? Do less, but show up.;16;
+FRASE_CONSEJO_15;frases.h;Pésate siempre en ayunas y mira la media de la semana, no un día.;Weigh in before breakfast and watch the weekly average, not one day.;16;
+FRASE_DATO_01;frases.h;Tienes más de 600 músculos. Hoy no los vas a entrenar todos.;You have over 600 muscles. You won't train them all today.;16;
+FRASE_DATO_02;frases.h;El glúteo mayor es el músculo más grande del cuerpo.;The gluteus maximus is the biggest muscle in the body.;16;
+FRASE_DATO_03;frases.h;El músculo más pequeño está en el oído y mide unos 6 milímetros.;The smallest muscle is in your ear. It's about 6 millimetres long.;16;
+FRASE_DATO_04;frases.h;Tu corazón late unas 100.000 veces al día. Sin descansos.;Your heart beats about 100,000 times a day. No rest between sets.;16;
+FRASE_DATO_05;frases.h;"""Músculo"" viene del latín y significa ""ratoncito"".";"""Muscle"" comes from the Latin for ""little mouse"".";16;
+FRASE_DATO_06;frases.h;"""Gimnasio"" viene de ""desnudo"" en griego. Aquí, con ropa.";"""Gymnasium"" comes from the Greek for ""naked"". Here, we wear clothes.";16;
+FRASE_DATO_07;frases.h;Cuenta la leyenda que Milón de Crotona cargaba un ternero a diario.;Legend says Milo of Croton carried a calf every single day.;16;
+FRASE_DATO_08;frases.h;Hubo halterofilia en los primeros Juegos modernos: Atenas, 1896.;Weightlifting was at the first modern Olympics: Athens, 1896.;16;
+FRASE_DATO_09;frases.h;La barra olímpica masculina pesa 20 kilos. La femenina, 15.;The men's Olympic bar weighs 20 kilos. The women's, 15.;16;
+FRASE_DATO_10;frases.h;Los discos olímpicos grandes miden 45 centímetros.;Big Olympic plates are 45 centimetres across.;16;
+FRASE_DATO_11;frases.h;Las agujetas no son cristales de ácido láctico. Es un mito.;Sore muscles aren't lactic acid crystals. That's a myth.;16;
+FRASE_DATO_12;frases.h;Las agujetas suelen ser peores al segundo día. De nada.;Soreness is usually worse on day two. You're welcome.;16;
+FRASE_DATO_13;frases.h;Al principio ganas fuerza sobre todo porque tus nervios aprenden.;Early strength gains are mostly your nerves learning the job.;16;
+FRASE_DATO_14;frases.h;Naim Süleymanoglu levantó 190 kilos pesando 60. En 1988.;Naim Süleymanoglu lifted 190 kilos weighing 60. That was 1988.;16;
+FRASE_DATO_15;frases.h;Las pesas rusas nacieron en Rusia para pesar cosechas.;Kettlebells started out in Russia, as weights for measuring crops.;16;
+FRASE_DATO_16;frases.h;El tríceps tiene tres cabezas. El bíceps, dos. Echa cuentas.;Triceps have three heads. Biceps, two. Do the maths.;16;
+FRASE_DATO_17;frases.h;El trofeo de Mr. Olympia es Eugen Sandow, un forzudo del siglo XIX.;The Mr. Olympia trophy is Eugen Sandow, a 19th-century strongman.;16;
+FRASE_DATO_18;frases.h;Unas tres cuartas partes del músculo son agua.;About three quarters of your muscle is water.;16;
+FRASE_CHISTE_01;frases.h;Yo no me río. Tú tampoco.;I don't laugh. Neither do you.;16;
+FRASE_CHISTE_02;frases.h;¿Eso era una serie o un saludo?;Was that a set or a wave hello?;16;
+FRASE_CHISTE_03;frases.h;Las pesas no se levantan solas. Lo he comprobado.;Weights don't lift themselves. I've checked.;16;
+FRASE_CHISTE_04;frases.h;El hierro no pregunta qué tal el día.;Iron doesn't ask how your day went.;16;
+FRASE_CHISTE_05;frases.h;Se empieza con ganas. Se sigue por costumbre.;Motivation starts it. Habit keeps it going.;16;
+FRASE_CHISTE_06;frases.h;El día de pierna también existe. Te estoy mirando.;Leg day exists too. I'm looking at you.;16;
+FRASE_CHISTE_07;frases.h;Recoge los discos. No eres un tornado.;Put your plates back. You're not a tornado.;16;
+FRASE_CHISTE_08;frases.h;Esta perilla no se hizo en un día. Tus brazos, tampoco.;This goatee wasn't built in a day. Neither are your arms.;16;
+FRASE_CHISTE_09;frases.h;Una vez sonreí. Fue un récord de sentadilla.;I smiled once. It was a squat record.;16;
+FRASE_CHISTE_10;frases.h;La toalla no es un adorno.;That towel isn't decoration.;16;
+FRASE_CHISTE_11;frases.h;Menos espejo y más barra.;Less mirror, more bar.;16;
+FRASE_CHISTE_12;frases.h;¿Descansando? Bien. ¿Aún descansando? Mal.;Resting? Good. Still resting? Bad.;16;
+FRASE_DATO_19;frases.h;Reír de 10 a 15 minutos gasta de 10 a 40 calorías. Aun así, yo no me río.;10 to 15 minutes of laughing burns 10 to 40 calories. I still don't laugh.;16;
+FRASE_DATO_20;frases.h;En la Grecia antigua se vendía el sudor de los atletas. Tú usa la toalla.;Ancient Greeks sold athletes' sweat. You can use a towel.;16;
+FRASE_DATO_21;frases.h;El autor de Sherlock Holmes fue juez de culturismo en 1901. Elemental.;The author of Sherlock Holmes judged a bodybuilding show in 1901. Elementary.;16;
+FRASE_DATO_22;frases.h;En la maratón olímpica de 1904, uno hizo un tramo en coche. No es cardio.;In the 1904 Olympic marathon, one man rode part of it by car. Not cardio.;16;
+FRASE_DATO_23;frases.h;Una piedra griega de 143 kilos lleva grabado quién la levantó. Postureo antiguo.;A 143-kilo Greek stone is carved with its lifter's name. Ancient showing off.;16;
+FRASE_DATO_24;frases.h;En 2024, una abuela aguantó una plancha 4 horas y media. Tú tiemblas a los 40 s.;In 2024, a grandmother planked for 4 and a half hours. You shake at 40 seconds.;16;
+FRASE_DATO_25;frases.h;Imaginar que entrenaban un dedo lo hizo un 35 % más fuerte. Tú, además, ven.;Just imagining finger training made it 35% stronger. You still have to come.;16;
+FRASE_DATO_26;frases.h;El flamenco descansa a una pata casi sin usar músculo. No le copies en pierna.;Flamingos rest on one leg with almost no muscle. Don't copy them on leg day.;16;
+FRASE_DATO_27;frases.h;Del huevo crudo aprovechas la mitad de la proteína. Rocky, haz una tortilla.;Raw eggs give you about half their protein. Rocky, make an omelette.;16;
+FRASE_DATO_28;frases.h;Los gladiadores se recuperaban bebiendo ceniza. Tu batido no está tan malo.;Gladiators drank ash to recover. Your shake isn't that bad.;16;
+FRASE_DATO_29;frases.h;Oscar Swahn ganó una plata olímpica con 72 años. ¿Qué decías que te dolía?;Oscar Swahn won Olympic silver at 72. What was it that hurt again?;16;
+FRASE_DATO_30;frases.h;Los astronautas entrenan dos horas al día. Y eso que allí nada pesa.;Astronauts train two hours a day. And nothing even weighs anything up there.;16;
+FRASE_DATO_31;frases.h;La piel de gallina la hacen músculos diminutos. No se marcan. Lo he probado.;Tiny muscles cause goosebumps. They don't show. I've tried.;16;
+FRASE_DATO_32;frases.h;Dicen que Milón paseó una vaca a cuestas y luego se la comió. Fase de volumen.;They say Milo carried a cow around, then ate it. Bulking season.;16;
+FRASE_DATO_33;frases.h;Joseph Pilates contó que se inspiró en los gatos. Ellos no fueron a clase.;Joseph Pilates said cats inspired him. The cats skipped class.;16;
+FRASE_DATO_34;frases.h;Jim Arrington compitió en culturismo con 90 años. Aún llegas a tiempo.;Jim Arrington competed in bodybuilding at 90. You still have time.;16;
+FRASE_DATO_35;frases.h;Un gorila macho come unos 20 kilos al día. Tu táper se queda corto.;A male gorilla eats about 20 kilos a day. Your lunchbox looks small.;16;
+FRASE_DATO_36;frases.h;La primera 3DS pesa 235 gramos. No la apuntes como mancuerna.;The first 3DS weighs 235 grams. Don't log it as a dumbbell.;16;
+FRASE_DATO_37;frases.h;En una hora leyendo, tus ojos hacen casi 10.000 movimientos. Series largas.;In an hour of reading, your eyes move almost 10,000 times. Long sets.;16;
+FRASE_DATO_38;frases.h;El koala duerme de 18 a 22 horas al día. Récords en banca: ninguno.;Koalas sleep 18 to 22 hours a day. Bench press records: none.;16;
+FRASE_DATO_39;frases.h;Thomas Blackthorne levantó 13 kilos con la lengua. Y tú, quejándote.;Thomas Blackthorne lifted 13 kilos with his tongue. And you complain.;16;
+FRASE_DATO_40;frases.h;Hubo natación sincronizada individual en los Juegos. Nadie iba a destiempo.;Solo synchronised swimming was an Olympic event. Nobody was out of sync.;16;
+FRASE_DATO_41;frases.h;En 1518, cientos de personas bailaron sin parar en Estrasburgo. Eso es cardio.;In 1518, hundreds danced non-stop in Strasbourg. Now that's cardio.;16;
+FRASE_DATO_42;frases.h;El perezoso va al baño una vez por semana. Que no sea tu plan de entreno.;Sloths go to the toilet once a week. Don't make that your gym plan.;16;
+FRASE_DATO_43;frases.h;Charles Osborne tuvo hipo 68 años. Empezó al ir a pesar un cerdo.;Charles Osborne had hiccups for 68 years. It began while weighing a pig.;16;
+FRASE_DATO_44;frases.h;Iñaki Perurena levantó una piedra de 322 kilos. También es poeta.;Iñaki Perurena lifted a 322-kilo stone. He's also a poet.;16;
+FRASE_DATO_45;frases.h;En Cieza hay un concurso de lanzar huesos de oliva. En 2016 ganó uno con 25 m.;Cieza, in Spain, holds an olive stone spitting contest. 25 m won it in 2016.;16;
+FRASE_DATO_46;frases.h;En 2023, Delaney Irving ganó una carrera tras un queso. Llegó inconsciente.;In 2023, Delaney Irving won a cheese-rolling race. She crossed the line out cold.;16;
+FRASE_DATO_47;frases.h;El cuello de una hormiga aguanta miles de veces su peso. El tuyo, no. Cuídalo.;An ant's neck holds thousands of times its weight. Yours doesn't. Look after it.;16;
+FRASE_DATO_48;frases.h;En 2012, la tabla de Wii Fit entró en el Guinness: la báscula más vendida.;In 2012, the Wii Fit board got a Guinness record: best-selling scale.;16;
+FRASE_DATO_49;frases.h;En un estudio, crear un hábito llevó 66 días de media. Ve contando.;In one study, building a habit took 66 days on average. Start counting.;16;
+FRASE_DATO_50;frases.h;La fuerza también es para los huesos: al cargarlos, se hacen más fuertes.;Strength training is for bones too: load them and they get stronger.;16;
+FRASE_DATO_51;frases.h;A una de cada diez personas, o más, le falta un músculo del antebrazo.;At least one in ten people is missing a muscle in the forearm.;16;
+FRASE_DATO_52;frases.h;En los Juegos de 1896 se levantaba también a una mano. Ganó uno con 71 kilos.;The 1896 Olympics had a one-hand lift. The winner lifted 71 kilos.;16;
+FRASE_CONSEJO_16;frases.h;Puedes ganar músculo con mucho o poco peso, si acabas cerca del fallo.;You can build muscle with heavy or light weight, if you end close to failure.;16;
+FRASE_CONSEJO_17;frases.h;¿Semana liada? Un día, con una serie pesada por ejercicio, mantiene lo ganado.;Busy week? One day, with one heavy set per exercise, keeps your gains.;16;
+FRASE_CONSEJO_18;frases.h;Apuntar lo que haces ayuda a cumplirlo. Lo dicen 138 estudios. Y yo.;Tracking what you do helps you stick to it. 138 studies say so. So do I.;16;
+FRASE_CONSEJO_19;frases.h;Pon los cierres de la barra. Los discos también se escapan.;Use your collars. Plates like to escape too.;16;
+FRASE_CONSEJO_20;frases.h;Ajusta el banco antes de cargar. Después da pereza y se nota.;Set up the bench before you load the bar. Later you won't, and it shows.;16;
+FRASE_CONSEJO_21;frases.h;Sube el peso poco a poco. El salto pequeño también suma.;Add weight little by little. Small jumps count too.;16;
+FRASE_CONSEJO_22;frases.h;Si vas al límite en banca, pide ayuda. Aplastarse no puntúa.;Going to the limit on bench? Get a spotter. Being squashed scores nothing.;16;
+FRASE_CONSEJO_23;frases.h;Seca el banco al acabar. Tu silueta no es un recuerdo.;Wipe the bench when you finish. Nobody wants your outline as a souvenir.;16;
+FRASE_CONSEJO_24;frases.h;Agarra firme antes de empezar. A mitad de serie ya es tarde.;Get a firm grip before you start. Mid-set is too late.;16;
+FRASE_CHISTE_13;frases.h;He visto palomas con mejor postura.;I've seen pigeons with better posture.;16;
+FRASE_CHISTE_14;frases.h;Tu sofá me ha escrito. Dice que hoy no vuelvas pronto.;Your sofa texted me. It says don't hurry back.;16;
+FRASE_CHISTE_15;frases.h;No es sudor. Son tus excusas saliendo.;That's not sweat. It's your excuses leaving.;16;
+FRASE_CHISTE_16;frases.h;Yo no duermo. Hago series de cama.;I don't sleep. I do sets of bed.;16;
+FRASE_CHISTE_17;frases.h;¿Mañana? Mañana es un ejercicio que no conozco.;Tomorrow? I don't know that exercise.;16;
+FRASE_CHISTE_18;frases.h;Desayuno tornillos. Con leche, que tampoco soy un salvaje.;I eat bolts for breakfast. With milk. I'm not a savage.;16;
+FRASE_CHISTE_19;frases.h;"Mi primera palabra fue ""otra"".";"My first word was ""again"".";16;
+FRASE_CHISTE_20;frases.h;Me caí una vez. El suelo pidió perdón.;I fell once. The floor apologised.;16;
+FRASE_CHISTE_21;frases.h;Esa cara guárdala para la última serie.;Save that face for the last set.;16;
+FRASE_CHISTE_22;frases.h;El ascensor está para bajar las pesas. Tú, por la escalera.;The lift is for the weights. You take the stairs.;16;
+FRASE_CHISTE_23;frases.h;Has abierto la app. El dedo ya ha calentado.;You opened the app. Your finger is warmed up.;16;
+FRASE_CHISTE_24;frases.h;Yo también tuve pelo. Me quitaba velocidad.;I had hair once. It slowed me down.;16;
+FRASE_CHISTE_25;frases.h;Tengo un bíceps más grande que otro. No se hablan.;One of my biceps is bigger than the other. They don't speak.;16;
+FRASE_CHISTE_26;frases.h;No grito. Es que mi voz también entrena.;I'm not shouting. My voice is training too.;16;
+FRASE_CHISTE_27;frases.h;He contado tus excusas. Doce. Haz las mismas repeticiones.;I counted your excuses. Twelve. Now do that many reps.;16;
+FRASE_CHISTE_28;frases.h;Mi café va solo. Al gimnasio también.;I take my coffee alone. The gym too.;16;
+FRASE_CHISTE_29;frases.h;No tengo cuello. Lo cambié por trapecio.;I have no neck. I traded it for traps.;16;
+FRASE_CHISTE_30;frases.h;Mi signo del zodiaco es el peso muerto.;My star sign is Deadlift.;16;
+FRASE_CHISTE_31;frases.h;El lunes me tiene miedo a mí.;Mondays are scared of me.;16;
+FRASE_CHISTE_32;frases.h;Fui a yoga una vez. La esterilla se rindió.;I went to yoga once. The mat gave up.;16;
+FRASE_CHISTE_33;frases.h;Vivo en una consola de bolsillo. No me hables de falta de espacio.;I live in a pocket console. Don't talk to me about small spaces.;16;
+FRASE_CHISTE_34;frases.h;Llevo un rato aquí de pie. A eso lo llamo isométrico.;I've been standing here a while. I call it isometrics.;16;
+FRASE_CHISTE_35;frases.h;Mi psicólogo es una barra. Escucha y pesa.;My therapist is a barbell. It listens, and it's heavy.;16;
+FRASE_CHISTE_36;frases.h;Si buscas la motivación, mira debajo del banco. Barre, de paso.;Looking for motivation? Try under the bench. Sweep while you're there.;16;
+FRASE_CHISTE_37;frases.h;Los gemelos no crecen por pena. Ya lo intenté.;Calves don't grow out of pity. I've tried.;16;
+FRASE_CHISTE_38;frases.h;Me pidieron un abrazo. Hice remo con esa persona.;Someone asked me for a hug. I did rows with them.;16;
+FRASE_CHISTE_39;frases.h;Tu camiseta de entrenar pide la jubilación. Y una lavadora.;Your gym shirt wants to retire. And a wash.;16;
+FRASE_CHISTE_40;frases.h;Mi plato favorito es el de 20.;My favourite plate weighs 20 kilos.;16;
+FRASE_CHISTE_41;frases.h;Los calcetines, a juego o no. Las series, completas.;Socks: matching or not. Sets: complete.;16;
+FRASE_CHISTE_42;frases.h;No soy calvo. Soy aerodinámico.;I'm not bald. I'm aerodynamic.;16;
+FRASE_CHISTE_43;frases.h;A mi perro lo paseo en zancadas. Está harto.;I walk my dog in lunges. He's sick of it.;16;
+FRASE_CHISTE_44;frases.h;Yo no tengo días malos. Tengo días de pierna.;I don't have bad days. I have leg days.;16;
+FRASE_CHISTE_45;frases.h;Cerrar la tapa no cuenta como cierre de espalda.;Closing the lid doesn't count as a pulldown.;16;
+FRASE_CHISTE_46;frases.h;El botón Y me hace hablar. El botón de callarme no existe.;The Y button makes me talk. There is no button to stop me.;16;
+FRASE_CHISTE_47;frases.h;De pequeño pedí a los Reyes una polea. Trajeron carbón. Lo levanté.;As a kid I asked Santa for a pulley. He brought coal. I lifted it.;16;
+FRASE_CHISTE_48;frases.h;Prometiste empezar el lunes. No dijiste cuál. Te he pillado.;You promised to start on Monday. You never said which one. Got you.;16;
+DESCANSO_CONSEJO_01;descanso.h;Descansa más de un minuto entre series: ayuda un poco a crecer.;Rest more than a minute between sets: it helps growth a little.;16;
+DESCANSO_CONSEJO_02;descanso.h;Para crecer, descansar más de 90 segundos no ha demostrado ser mejor.;For growth, resting over 90 seconds hasn't been shown to be better.;16;
+DESCANSO_CONSEJO_03;descanso.h;Estirar entre series puede quitarte repeticiones. Déjalo para el final.;Stretching between sets can cost you reps. Save it for the end.;16;
+DESCANSO_DATO_01;descanso.h;Minuto y medio después de un esprint tienes un 65 % de la fosfocreatina.;90 seconds after a sprint, you have 65% of your phosphocreatine back.;16;
+DESCANSO_DATO_02;descanso.h;Tras un esprint a tope, ni 6 minutos bastan para recuperarlo todo.;After an all-out sprint, not even 6 minutes is enough to recover fully.;16;
+DESCANSO_CONSEJO_04;descanso.h;Para crecer, acaba la serie a 5 repeticiones del fallo o menos.;To grow, end your set within 5 reps of failure.;16;
+DESCANSO_CONSEJO_05;descanso.h;Para ganar fuerza no hace falta el fallo. Deja de 3 a 5 repeticiones.;Strength doesn't need failure. Leave 3 to 5 reps in the tank.;16;
+DESCANSO_CONSEJO_06;descanso.h;Si ya tienes experiencia, busca de 12 a 20 series por músculo a la semana.;If you're experienced, aim for 12 to 20 sets per muscle a week.;16;
+DESCANSO_DATO_03;descanso.h;Con tres sesiones de 13 minutos a la semana ya se gana fuerza.;Three 13-minute sessions a week are enough to gain strength.;16;
+DESCANSO_CONSEJO_07;descanso.h;En pierna, recorrido completo. Hace crecer más que quedarse a medias.;On legs, use the full range. It builds more than stopping halfway.;16;
+DESCANSO_CONSEJO_08;descanso.h;Con 1,6 gramos de proteína por kilo al día vas bien. Más no suma músculo.;1.6 grams of protein per kilo a day will do. More doesn't add muscle.;16;
+DESCANSO_CONSEJO_09;descanso.h;Si tomas creatina, con 3 a 5 gramos al día basta. La fase de carga sobra.;If you take creatine, 3 to 5 grams a day is enough. Skip the loading phase.;16;
+DESCANSO_CONSEJO_10;descanso.h;Un café una hora antes ayuda un poco. Por la noche, te roba el sueño.;A coffee an hour before helps a little. At night, it steals your sleep.;16;
+DESCANSO_DATO_04;descanso.h;Una noche sin dormir baja un 18 % la fabricación de músculo. A la cama.;One night without sleep cuts muscle building by 18%. Go to bed.;16;
+DESCANSO_CONSEJO_11;descanso.h;Echa el aire al levantar. Cógelo al bajar.;Breathe out as you lift. Breathe in as you lower.;16;
+DESCANSO_CONSEJO_12;descanso.h;No bloquees codos ni rodillas. Deja una pizca de flexión.;Don't lock your elbows or knees. Keep a slight bend.;16;
+DESCANSO_CONSEJO_13;descanso.h;Deja 48 horas antes de repetir el mismo músculo.;Leave 48 hours before training the same muscle again.;16;
+DESCANSO_CONSEJO_14;descanso.h;Calienta de 5 a 10 minutos. En frío no se baten récords.;Warm up for 5 to 10 minutes. Nobody sets records cold.;16;
+DESCANSO_CONSEJO_15;descanso.h;Si vienes de un catarro, espera un día o dos más. El hierro no se va.;Just had a cold? Wait another day or two. The iron isn't going anywhere.;16;
+DESCANSO_CONSEJO_16;descanso.h;Media hora de redes antes de entrenar te hace rendir menos. Guarda el móvil.;Half an hour of social media before training hurts your workout. Phone away.;16;
+DESCANSO_DATO_05;descanso.h;La fuerza de tu mano predice la mortalidad mejor que la tensión arterial.;Grip strength predicts mortality better than blood pressure does.;16;
+DESCANSO_DATO_06;descanso.h;Hacer de 30 a 60 minutos de fuerza a la semana se asocia a vivir más.;30 to 60 minutes of strength training a week is linked to a longer life.;16;
+DESCANSO_DATO_07;descanso.h;La OMS pide ejercicios de fuerza dos días o más por semana. Vas bien.;The WHO asks for strength work two or more days a week. You're on track.;16;
+DESCANSO_DATO_08;descanso.h;El músculo recuerda: tras un parón guarda núcleos que ganó entrenando.;Muscle remembers: after a break it keeps nuclei it gained in training.;16;
+DESCANSO_DATO_09;descanso.h;La segunda vez que haces un ejercicio deja menos agujetas que la primera.;The second time you do an exercise, it leaves you less sore than the first.;16;
+DESCANSO_DATO_10;descanso.h;El músculo que tira con más fuerza es el sóleo. Está en la pantorrilla.;The muscle that pulls hardest is the soleus. It's in your calf.;16;
+DESCANSO_DATO_11;descanso.h;La mandíbula aprieta con unos 90 kilos en las muelas. No la entrenes.;Your jaw can bite with about 90 kilos at the molars. Don't train it.;16;
+DESCANSO_DATO_12;descanso.h;"En inglés, mancuerna es ""campana muda"". Viene de los campaneros.";"""Dumbbell"" means a bell that makes no sound. Blame the bell-ringers.";16;
+DESCANSO_DATO_13;descanso.h;En la antigua Grecia saltaban con pesas de 2 a 9 kilos en las manos.;In ancient Greece they jumped holding weights of 2 to 9 kilos.;16;
+DESCANSO_DATO_14;descanso.h;La cinta de andar nació en 1818 como castigo para presos.;The treadmill was born in 1818 as a punishment for prisoners.;16;
+DESCANSO_DATO_15;descanso.h;Un médico sueco, Gustav Zander, ya hacía máquinas de gimnasio en el XIX.;A Swedish doctor, Gustav Zander, was building gym machines in the 1800s.;16;
+DESCANSO_DATO_16;descanso.h;En 2025, Hafthor Björnsson levantó 510 kilos del suelo. De una vez.;In 2025, Hafthor Björnsson deadlifted 510 kilos. In one go.;16;
+DESCANSO_DATO_17;descanso.h;En 2020, George Hood aguantó una plancha más de 8 horas.;In 2020, George Hood held a plank for over 8 hours.;16;
+DESCANSO_DATO_18;descanso.h;En 2018, Tazio Gavioli hizo 36 dominadas seguidas con los meñiques.;In 2018, Tazio Gavioli did 36 pull-ups in a row on his little fingers.;16;
+DESCANSO_DATO_19;descanso.h;En 2020, Jarrad Young hizo 2.919 flexiones en una hora.;In 2020, Jarrad Young did 2,919 push-ups in one hour.;16;
+DESCANSO_CHISTE_01;descanso.h;Respira. La siguiente serie no se va a ir a ningún sitio.;Breathe. The next set isn't going anywhere.;16;
+DESCANSO_CHISTE_02;descanso.h;Descansar es parte del trabajo. Quejarse, no.;Resting is part of the job. Complaining isn't.;16;
+DESCANSO_CHISTE_03;descanso.h;Bebe un trago y piensa en la siguiente.;Take a sip and think about the next one.;16;
+DESCANSO_CHISTE_04;descanso.h;Si te da para cantar, ya has descansado.;If you can sing, you've rested enough.;16;
+DESCANSO_CHISTE_05;descanso.h;Suelta los hombros. No son pendientes.;Drop your shoulders. They're not earrings.;16;
+DESCANSO_CHISTE_06;descanso.h;Agarrar el móvil no cuenta como ejercicio de agarre.;Holding your phone doesn't count as grip training.;16;
+DESCANSO_DATO_20;descanso.h;Decir tacos da algo más de fuerza en las manos. Pero bajito.;Swearing makes your hands a bit stronger. Keep it quiet, though.;16;
+DESCANSO_DATO_21;descanso.h;El burpee lo inventó el señor Burpee. Su prueba tenía cuatro. Solo cuatro.;A Mr. Burpee invented the burpee. His test had four. Only four.;16;
+DESCANSO_DATO_22;descanso.h;En la maratón olímpica de 1904, un corredor se echó una siesta. Tú, no.;In the 1904 Olympic marathon, one runner took a nap. You don't.;16;
+DESCANSO_DATO_23;descanso.h;Shizo Kanakuri tardó 54 años en acabar una maratón. Tú descansa menos.;Shizo Kanakuri took 54 years to finish a marathon. Rest less than that.;16;
+DESCANSO_DATO_24;descanso.h;En Finlandia hay un mundial de cargar esposas. Se gana su peso en cerveza.;Finland hosts a wife-carrying world championship. You win her weight in beer.;16;
+DESCANSO_DATO_25;descanso.h;Hay un escarabajo que arrastra 1.141 veces su peso. Vive en el estiércol.;One beetle can pull 1,141 times its own weight. It lives in dung.;16;
+DESCANSO_DATO_26;descanso.h;Tu 3DS te da una moneda cada 100 pasos. Máximo, 10 al día. Sácala a pasear.;Your 3DS gives you a coin every 100 steps, up to 10 a day. Take it for a walk.;16;
+DESCANSO_DATO_27;descanso.h;El músculo de un chimpancé rinde 1,35 veces más que el tuyo. Y sin batidos.;Chimp muscle performs 1.35 times better than yours. And no shakes.;16;
+DESCANSO_DATO_28;descanso.h;"A los gladiadores los llamaban ""comedores de cebada"". Equipo hidratos.";"Gladiators were nicknamed ""barley eaters"". Team carbs.";16;
+DESCANSO_DATO_29;descanso.h;Tirar de la cuerda fue deporte olímpico hasta 1920. Exijo que vuelva.;Tug of war was an Olympic sport until 1920. I demand it back.;16;
+DESCANSO_DATO_30;descanso.h;Con 70 años, Jack LaLanne remolcó 70 barcas a nado. Tú, la bolsa del súper.;At 70, Jack LaLanne towed 70 boats while swimming. You carry the shopping.;16;
+DESCANSO_DATO_31;descanso.h;Un oso pasa 110 días en la cueva y pierde un 29 % de fuerza. Tú no eres un oso.;A bear spends 110 days in its den and loses 29% of its strength. You're no bear.;16;
+DESCANSO_DATO_32;descanso.h;La gamba mantis pega a unos 80 km/h. Si está en tu banco, cédeselo.;A mantis shrimp punches at about 80 km/h. If it's on your bench, let it stay.;16;
+DESCANSO_DATO_33;descanso.h;La vaca Azul Belga sale musculada por una mutación. Nunca ha pagado cuota.;Belgian Blue cows are muscly thanks to a mutation. They never paid a gym fee.;16;
+DESCANSO_DATO_34;descanso.h;En tenis, gruñir subió un 3,8 % la velocidad de la bola. Tú, con medida.;In tennis, grunting made the ball 3.8% faster. You: in moderation.;16;
+DESCANSO_DATO_35;descanso.h;Edith Murway-Traina compitió levantando pesas con 98 años. Di otra excusa.;Edith Murway-Traina competed in powerlifting at 98. Try another excuse.;16;
+DESCANSO_DATO_36;descanso.h;En 1891, un bebé de menos de un mes se colgó de una barra 2 minutos y medio.;In 1891, a baby under a month old hung from a bar for 2 and a half minutes.;16;
+DESCANSO_DATO_37;descanso.h;Hay un mundial de pulsos con los dedos del pie. Entrena también eso.;There's a toe wrestling world championship. Train those too.;16;
+DESCANSO_DATO_38;descanso.h;La trompa del elefante tiene unos 90.000 haces de músculo. Menudo bíceps.;An elephant's trunk has about 90,000 bundles of muscle. What a biceps.;16;
+DESCANSO_DATO_39;descanso.h;En 2025, un hombre levantó 64,4 kilos con la barba. Mi perilla toma nota.;In 2025, a man lifted 64.4 kilos with his beard. My goatee is taking notes.;16;
+DESCANSO_DATO_40;descanso.h;Usain Bolt contó que comió unos 1.000 nuggets en Pekín. Tú no eres Bolt.;Usain Bolt said he ate about 1,000 nuggets in Beijing. You're not Bolt.;16;
+DESCANSO_DATO_41;descanso.h;Un biólogo puso gambas a correr en una cinta. Ninguna miraba el móvil.;A biologist put shrimp on a treadmill. Not one checked its phone.;16;
+DESCANSO_DATO_42;descanso.h;El sartorio, en el muslo, se llama así por los sastres. Aun así, no cose.;The sartorius, in your thigh, is named after tailors. It still can't sew.;16;
+DESCANSO_DATO_43;descanso.h;En 2023, un marine corrió la maratón de Londres con una nevera a la espalda.;In 2023, a marine ran the London Marathon with a fridge on his back.;16;
+DESCANSO_DATO_44;descanso.h;En un estudio, quien pagaba cuota mensual iba unas 4 veces al mes. Gánales.;In one study, monthly gym members went about 4 times a month. Beat them.;16;
+DESCANSO_DATO_45;descanso.h;En 2003, Perurena levantó 100 kilos 1.700 veces. Tardó 9 horas. Tú, tres series.;In 2003, Perurena lifted 100 kilos 1,700 times. It took 9 hours. You have 3 sets.;16;
+DESCANSO_DATO_46;descanso.h;Tu cerebro es un 2 % de tu peso y gasta un 20 % de la energía. Úsalo.;Your brain is 2% of your weight and uses 20% of your energy. Use it.;16;
+DESCANSO_DATO_47;descanso.h;El corazón de la ballena azul baja a 2 latidos por minuto. Eso es descansar.;A blue whale's heart can slow to 2 beats a minute. Now that's resting.;16;
+DESCANSO_DATO_48;descanso.h;"""Calistenia"" viene de ""belleza"" y ""fuerza"" en griego. Elige al menos una.";"""Calisthenics"" comes from the Greek for ""beauty"" and ""strength"". Pick one.";16;
+DESCANSO_DATO_49;descanso.h;La fuerza aguanta unas 3 semanas sin entrenar. Después empieza a bajar.;Strength lasts about 3 weeks without training. Then it starts to drop.;16;
+DESCANSO_DATO_50;descanso.h;Entrenar fuerza reduce mucho las lesiones deportivas. Estirar, casi nada.;Strength training greatly cuts sports injuries. Stretching barely does.;16;
+DESCANSO_DATO_51;descanso.h;Entrenar fuerza también ayuda al ánimo. Se vio en 33 ensayos.;Strength training helps your mood too. 33 trials found it.;16;
+DESCANSO_DATO_52;descanso.h;El músculo con el nombre más largo está junto a la nariz. Sirve para gruñir.;The muscle with the longest name is by your nose. It's for snarling.;16;
+DESCANSO_DATO_53;descanso.h;Eddie Hall levantó 500 kilos en 2016 y perdió la vista unas horas.;Eddie Hall lifted 500 kilos in 2016 and lost his sight for a few hours.;16;
+DESCANSO_CONSEJO_17;descanso.h;Si buscas fuerza máxima, usa pesos altos: de 1 a 5 repeticiones.;For maximum strength, go heavy: 1 to 5 reps.;16;
+DESCANSO_CONSEJO_18;descanso.h;Saltarte un día no rompe el hábito. Saltarte muchos, sí.;Missing one day doesn't break a habit. Missing many does.;16;
+DESCANSO_CONSEJO_19;descanso.h;Repite siempre la misma técnica. Si cambia, no sabes si has mejorado.;Keep your technique the same. If it changes, you can't tell if you improved.;16;
+DESCANSO_CONSEJO_20;descanso.h;Deja lo más difícil para el principio, cuando aún tienes fuerzas.;Do the hardest thing first, while you still have the strength.;16;
+DESCANSO_CONSEJO_21;descanso.h;Si balanceas el cuerpo, baja el peso. Los columpios están en el parque.;If you're swinging, drop the weight. Swings belong in the park.;16;
+DESCANSO_CONSEJO_22;descanso.h;Mira dónde pones los pies antes de levantar nada del suelo.;Check where your feet are before lifting anything off the floor.;16;
+DESCANSO_CONSEJO_23;descanso.h;Deja la mochila fuera del paso. Hay gente que anda mirando al techo.;Keep your bag out of the way. Some people walk staring at the ceiling.;16;
+DESCANSO_CONSEJO_24;descanso.h;Controla el peso arriba y abajo. Si cae solo, lo entrena la gravedad.;Control it up and down. If it just drops, gravity gets the workout.;16;
+DESCANSO_CHISTE_07;descanso.h;Descansa. Mis cejas siguen trabajando.;Rest. My eyebrows are still working.;16;
+DESCANSO_CHISTE_08;descanso.h;El suelo está cómodo, ¿eh? Pues arriba.;Comfy down there, eh? Up you get.;16;
+DESCANSO_CHISTE_09;descanso.h;Respira por la nariz. Quéjate por dentro.;Breathe through your nose. Complain on the inside.;16;
+DESCANSO_CHISTE_10;descanso.h;Ese banco no es una hamaca.;That bench is not a hammock.;16;
+DESCANSO_CHISTE_11;descanso.h;Aprovecha y recoge esa mancuerna. Lleva ahí desde ayer.;While you're there, pick up that dumbbell. It's been there since yesterday.;16;
+DESCANSO_CHISTE_12;descanso.h;Si puedes contarme tu vida, puedes hacer otra serie.;If you can tell me your life story, you can do another set.;16;
+DESCANSO_CHISTE_13;descanso.h;Tranquilidad. El peso te espera. No tiene planes.;Easy. The weight will wait. It has no plans.;16;
+DESCANSO_CHISTE_14;descanso.h;Un trago de agua. Uno. No vacíes la fuente.;A sip of water. One. Don't drain the fountain.;16;
+DESCANSO_CHISTE_15;descanso.h;¿Tiemblan las piernas? Es que aplauden.;Legs shaking? They're clapping.;16;
+DESCANSO_CHISTE_16;descanso.h;Bostezar no quema nada. Lo he medido.;Yawning doesn't burn anything. I measured it.;16;
+DESCANSO_CHISTE_17;descanso.h;Mirar la barra con odio no la mueve. Ayuda, pero no la mueve.;Glaring at the bar won't move it. It helps, but it won't move it.;16;
+DESCANSO_CHISTE_18;descanso.h;No estás descansando. Estás cargando el ataque especial.;You're not resting. You're charging your special move.;16;
+DESCANSO_CHISTE_19;descanso.h;Yo contaría ovejas, pero las uso de pesas.;I'd count sheep, but I use them as weights.;16;
+DESCANSO_CHISTE_20;descanso.h;El reloj baja. Tus hombros también deberían.;The clock is going down. So should your shoulders.;16;
+DESCANSO_CHISTE_21;descanso.h;Seca el sudor. Pareces un helado en agosto.;Wipe that sweat. You look like ice cream in August.;16;
+DESCANSO_CHISTE_22;descanso.h;¿Que si queda mucho? Queda lo justo para que te quejes.;Is there long left? Just long enough for you to complain.;16;
+DESCANSO_CHISTE_23;descanso.h;No mires al de al lado. Él también está fingiendo.;Don't look at the person next to you. They're faking it too.;16;
+DESCANSO_CHISTE_24;descanso.h;Sacude los brazos. No, no vas a volar.;Shake out your arms. No, you won't take off.;16;
+DESCANSO_CHISTE_25;descanso.h;La próxima serie viene con hambre. Tú también.;The next set is hungry. So are you.;16;
+DESCANSO_CHISTE_26;descanso.h;Piensa en la serie. No en la croqueta. Bueno, en la croqueta después.;Think about the set. Not about dinner. Fine, dinner after.;16;
+DESCANSO_CHISTE_27;descanso.h;Si alguien pregunta cuánto te queda, dile que toda la vida.;If anyone asks how long you'll be, say your whole life.;16;
+DESCANSO_CHISTE_28;descanso.h;Ponerse de pie ya es media sentadilla.;Standing up is already half a squat.;16;
+FRASE_REC_01;momentos.h;¡Récord personal! Descansa, que te lo has ganado.;A personal record! Rest, you've earned it.;16;
+FRASE_REC_02;momentos.h;¡Récord! Se me ha movido una ceja. Es mucho.;Record! One of my eyebrows moved. That's a lot.;16;
+FRASE_REC_03;momentos.h;Nuevo récord. El anterior ha pedido una silla.;New record. The old one asked for a chair.;16;
+FRASE_REC_04;momentos.h;¡Récord! No lloro. Me sudan los ojos.;Record! I'm not crying. My eyes are sweating.;16;
+FRASE_REC_05;momentos.h;Récord personal. Enséñaselo a tu abuela.;Personal record. Show your grandma.;16;
+FRASE_REC_06;momentos.h;¡Récord! La barra ha pedido vacaciones.;Record! The bar has asked for a holiday.;16;
+FRASE_REC_07;momentos.h;Has batido a tu yo de ayer. Que se fastidie.;You beat yesterday's you. Tough luck for them.;16;
+FRASE_REC_08;momentos.h;Récord. Estoy orgulloso. No se lo digas a nadie.;Record. I'm proud. Don't tell anyone.;16;
+FRASE_EXERCISE_01;momentos.h;Bien. Bebe agua y a por el siguiente.;Good. Drink some water and on to the next.;16;
+FRASE_EXERCISE_02;momentos.h;Así se hace. No te acostumbres a los halagos.;That's how it's done. Don't get used to praise.;16;
+FRASE_EXERCISE_03;momentos.h;Uno menos. Recoge tus pesas.;One down. Put your weights away.;16;
+FRASE_EXERCISE_04;momentos.h;Correcto. Sigue.;Correct. Carry on.;16;
+FRASE_EXERCISE_05;momentos.h;Hecho. Ese ejercicio ya no te mira igual.;Done. That exercise looks at you differently now.;16;
+FRASE_EXERCISE_06;momentos.h;Bien. Siguiente. Aquí no se hacen fotos.;Good. Next. We don't take photos here.;16;
+FRASE_EXERCISE_07;momentos.h;Uno menos. La ducha está más cerca.;One down. The shower is getting closer.;16;
+FRASE_EXERCISE_08;momentos.h;Aprobado. Raspado, pero aprobado.;You passed. Barely, but you passed.;16;
+FRASE_EXERCISE_09;momentos.h;Eso ha estado bien. Lo negaré si preguntas.;That was good. I'll deny it if you ask.;16;
+FRASE_EXERCISE_10;momentos.h;Tachado. Me encanta tachar.;Crossed off. I love crossing things off.;16;
+FRASE_DONE_01;momentos.h;Buen trabajo. Ahora come, duerme y vuelve.;Good work. Now eat, sleep and come back.;16;
+FRASE_DONE_02;momentos.h;Se acabó. Ya puedes bajar escaleras de espaldas.;All done. You may now go down the stairs backwards.;16;
+FRASE_DONE_03;momentos.h;Entreno completo. Mañana peinarte será una aventura.;Workout complete. Brushing your hair tomorrow will be an adventure.;16;
+FRASE_DONE_04;momentos.h;Terminado. Ve a cenar como si te lo hubieras ganado. Porque sí.;Finished. Eat dinner like you earned it. Because you did.;16;
+FRASE_DONE_05;momentos.h;Fin. Dúchate. Es una orden y un favor.;The end. Take a shower. It's an order and a favour.;16;
+FRASE_DONE_06;momentos.h;Has acabado. El sofá puede volver a quererte.;You're done. The sofa is allowed to love you again.;16;
+FRASE_DONE_07;momentos.h;Buen trabajo. Hoy el sueño te gana a ti.;Good work. Tonight, sleep beats you.;16;
+FRASE_DONE_08;momentos.h;Listo. Presume poco y descansa mucho.;Done. Brag a little, rest a lot.;16;
+FRASE_DONE_REC_01;momentos.h;Un récord. Que no se te suba a la cabeza.;A record. Don't let it go to your head.;16;
+FRASE_HELLO_01;momentos.h;Hola, %s. Las pesas se han puesto guapas.;Hi, %s. The weights got dressed up.;16;
+FRASE_HELLO_02;momentos.h;%s, llegas justo. Iba a empezar sin ti.;%s, just in time. I was about to start without you.;16;
+FRASE_HELLO_03;momentos.h;Mira quién ha encontrado el camino. Hola, %s.;Look who found the way. Hi, %s.;16;
+FRASE_HELLO_04;momentos.h;%s, he calentado la pantalla. Te toca a ti.;%s, I warmed up the screen. Your turn.;16;
+FRASE_BACK_01;momentos.h;%s, las pesas han criado polvo. Le han puesto nombre.;%s, the weights gathered dust. They gave it a name.;16;
+FRASE_BACK_02;momentos.h;Has vuelto, %s. Había empezado a hablar con una mancuerna.;You're back, %s. I'd started talking to a dumbbell.;16;
+FRASE_BACK_03;momentos.h;%s, pensé que te había aplastado algo. Me alegro de que no.;%s, I thought something had squashed you. Glad it didn't.;16;
+FRASE_BACK_04;momentos.h;Cuánto tiempo, %s. Hoy suave. Mañana ya veremos.;Long time no see, %s. Easy today. Tomorrow, we'll see.;16;
+FRASE_EARLY_01;momentos.h;Buenos días, %s. Ni las gallinas entrenan a esta hora.;Good morning, %s. Even the roosters aren't training yet.;16;
+FRASE_NIGHT_01;momentos.h;Buenas noches, %s. El sofá pierde otra vez.;Good evening, %s. The sofa loses again.;16;
+WEB_SIN_DATOS;net.c;Todavía no hay datos.;No data yet.;16;
+MARCA_Y;core.c;%s y %s;%s and %s;16;
+MARCA_POR_LADO;core.c;%s por lado;%s per side;16;
+AJ_FALTAN_CAMBIOS;0.9;Faltan cambios por copiar;Changes not backed up yet;13;150
+MIS_RUTINAS;0.9;Mis rutinas;My routines;19;200
+RU_DE;0.9;%d de %d;%d of %d;16;70
+RU_COACH_VARIAS;0.9;¿Montamos una nueva? Tú eliges los ejercicios y yo cuento las series.;Shall we build a new one? You pick the exercises, I count the sets.;16;
+RU_COACH_LLENO;0.9;Tienes doce rutinas, y no caben más. Borra una para hacer otra.;You have twelve routines, and that's the limit. Delete one to make another.;16;
+RU_COACH_UNA;0.9;Esta es la única que te queda. Haz otra antes de borrarla.;This is the only one you have left. Make another before you delete it.;16;
+RU_LO_QUE_TIENES;0.9;Lo que tienes ahora;What you have now;14;180
+N_RUTINAS_1;0.9;%d rutina;%d routine;19;180
+N_RUTINAS_N;0.9;%d rutinas;%d routines;19;180
+N_EJERCICIOS_1;0.9;%d ejercicio;%d exercise;14;90
+N_EJERCICIOS_N;0.9;%d ejercicios;%d exercises;14;90
+RU_NUEVA;0.9;+ Nueva rutina;+ New routine;22;260
+RU_ABRIR;0.9;Abrir;Open;14;60
+RU_MOVER;0.9;Mover;Move;14;60
+RU_MOVIENDO;0.9;Muévela con arriba y abajo;Move it with up and down;14;260
+RU_BORRAR_PREGUNTA;0.9;¿Borrar «%s»? Las series que ya has hecho se quedan.;"Delete ""%s""? The sets you've already done will stay.";16;
+RU_EN_MARCHA;0.9;Es la que estás entrenando. Termínala antes de cambiarla.;You're training this one now. Finish it before you change it.;16;
+RU_NOMBRE_AYUDA;0.9;Nombre de la rutina;Routine name;16;
+RU_NOMBRE_REPETIDO;0.9;Ya tienes una rutina con ese nombre.;You already have a routine with that name.;16;
+RU_COPIA_DE;0.9;%s (copia);%s (copy);19;
+RU_VACIA;0.9;Todavía está vacía. Pulsa «+ Ejercicio».;"It's still empty. Press ""+ Exercise"".";16;
+RU_GUARDADA;0.9;Rutina guardada;Routine saved;16;300
+RU_NO_GUARDADA;0.9;No se ha podido guardar la rutina. Mira si la SD está llena.;The routine couldn't be saved. Check if the SD card is full.;16;
+RU_FACTORY_PREGUNTA;0.9;Hay una rutina nueva preparada: «%s». ¿La añado a las tuyas?;"There's a new routine ready: ""%s"". Add it to yours?";16;
+RU_FACTORY_SI;0.9;Añadirla;Add it;19;130
+RU_FACTORY_NO;0.9;No, gracias;No, thanks;19;130
+ED_ASI_VA;0.9;Así va quedando;Looking good so far;16;210
+ED_SERIES_TOTAL;0.9;Series en total;Total sets;14;130
+ED_TIEMPO;0.9;Tiempo aproximado;Estimated time;14;130
+ED_EJERCICIO;0.9;+ Ejercicio;+ Exercise;19;130
+ED_LLENA;0.9;En una rutina caben doce ejercicios.;A routine can have up to twelve exercises.;16;
+ED_QUITAR_PREGUNTA;0.9;¿Quitar «%s» de la rutina?;"Remove ""%s"" from the routine?";16;
+IT_REPS_DE;0.9;Reps, mínimo;Min. reps;16;110
+IT_REPS_A;0.9;Reps, máximo;Max. reps;16;110
+IT_SEG_DE;0.9;Segundos, mín.;Min. seconds;16;110
+IT_SEG_A;0.9;Segundos, máx.;Max. seconds;16;110
+IT_UNA_A_UNA;0.9;Serie a serie;Set by set;16;180
+IT_TODAS_IGUAL;0.9;Todas igual;All the same;16;180
+IT_IGUALAR;0.9;Copiar a las de abajo;Copy to those below;14;140
+IT_ANADIR;0.9;Añadir a la rutina;Add to routine;19;240
+IT_POR_LADO;0.9;por lado;per side;14;60
+IT_AYUDA_KG;0.9;Son una guía para la primera vez. Después verás lo que hiciste el último día.;A guide for your first time. After that, you'll see what you did last time.;14;
+CATALOGO;0.9;Catálogo;Catalogue;19;200
+CA_TODOS;0.9;Todos;All;14;55
+CA_LIBRE;0.9;Pesas;Weights;14;65
+CA_MAQUINA;0.9;Máquina;Machine;14;65
+CA_CORPORAL;0.9;Corporal;Body;14;65
+CA_CALISTENIA;0.9;Calistenia;Calisthenics;14;65
+CA_MUSCULO;0.9;Músculo: %s;Muscle: %s;14;140
+CA_MUSCULO_TODOS;0.9;todos;all;14;60
+CA_BUSCAR;0.9;Buscar;Search;14;60
+CA_BUSCAR_AYUDA;0.9;Parte del nombre;Part of the name;16;
+CA_NADA;0.9;No hay ninguno así. Prueba con otro músculo o con menos letras.;Nothing like that here. Try another muscle or fewer letters.;16;
+CA_YA_ESTA;0.9;Ya está;Added;14;60
+CA_MUSCULO_PRINCIPAL;0.9;Músculo principal;Main muscle;14;130
+CA_MATERIAL;0.9;Material;Equipment;14;130
+CA_SE_APUNTA;0.9;Se apunta;You log;14;130
+CA_KILOS_REPS;0.9;Kilos y reps;Kilos and reps;16;130
+CA_REPS;0.9;Reps;Reps;16;130
+CA_SEGUNDOS;0.9;Segundos;Seconds;16;130
+CA_GOMA_REPS;0.9;Goma y reps;Band and reps;16;130
+MAT_BARRA;0.9;Barra;Barbell;14;80
+MAT_MAQUINA;0.9;Máquina;Machine;14;80
+MAT_MANCUERNAS;0.9;Mancuernas;Dumbbells;14;80
+MAT_MANCUERNA;0.9;Mancuerna;Dumbbell;14;80
+MAT_KETTLEBELL;0.9;Kettlebell;Kettlebell;14;80
+MAT_DISCO;0.9;Disco;Plate;14;80
+MAT_CORPORAL;0.9;Corporal;Bodyweight;14;80
+MAT_GOMA;0.9;Goma;Band;14;80
+FI_FICHA;0.9;Ficha;Guide;14;60
+FI_COMO;0.9;Cómo se hace;How to do it;16;150
+FI_TRABAJA;0.9;Qué trabaja;What it works;16;150
+FI_MUSCULOS;0.9;Músculos: %s.;Muscles: %s.;16;
+FI_TAMBIEN;0.9;También: %s.;Also: %s.;16;
+FI_EVITA;0.9;Evita: %s;Avoid: %s;16;
+FI_ELEGIR;0.9;Elegir;Choose;19;240
+HO_COLOCATE;0.9;Colócate;Get ready;19;200
+HO_AGUANTA;0.9;¡Aguanta!;Hold it!;19;200
+HO_CAMBIA;0.9;¡Cambia de lado!;Switch sides!;22;300
+HO_EMPEZAR;0.9;¡Empezar!;Start!;22;240
+HO_PARAR;0.9;Parar;Stop;22;240
+HO_LADO_1;0.9;Primer lado;First side;16;130
+HO_LADO_2;0.9;Segundo lado;Second side;16;130
+HO_OBJETIVO;0.9;Objetivo: %s;Target: %s;16;200
+HO_APUNTAR;0.9;Apuntar;Log it;22;240
+HO_REPETIR;0.9;Repetir;Again;14;60
+HO_HECHO;0.9;¡Objetivo cumplido!;Target reached!;16;300
+RU_ARCHIVO_MAL;0.9;Tu rutina.txt tiene un error. Arréglalo en el ordenador antes de cambiar rutinas aquí.;Your rutina.txt has an error. Fix it on a computer before you change routines here.;16;
+MARCA_Y_NUM;0.9;%d y %d;%d and %d;28;136
+MIS_RUTINAS_CAMBIAR;0.9;Crear o cambiar rutinas;Create or edit routines;19;280
+INICIALES;main.c;LMXJVSD;MTWTFSS;13;
+COPIA_HOY;0.9;hoy;today;16;60
+COPIA_AYER;0.9;ayer;yesterday;16;80
+COPIA_DE_ULTIMA;0.9;la última;latest;13;90
+COPIA_DE_MES;0.9;la del mes;monthly;13;90
+COPIA_DE_ANTES;0.9;antes de un cambio;before a change;13;110
+APAGADO;0.9;No;Off;16;40
+FO_TITULO;0.9;Tu fuerza;Your strength;16;90
+FO_MESES_1;0.9;%d mes;%d month;16;80
+FO_MESES_N;0.9;%d meses;%d months;16;80
+FO_EMPIEZAS;0.9;Empiezas en %s;You start in %s;16;200
+FO_MAS;0.9;Un %d %% más fuerte;%d%% stronger;16;200
+FO_IGUAL;0.9;Como el primer mes;Same as your first month;16;200
+FO_MENOS;0.9;Un %d %% por debajo;%d%% below the start;16;200
+FO_PRIMER_100;0.9;Primer mes = 100;First month = 100;13;130
+FO_PARTIDA;0.9;Tu punto de partida;Your starting point;13;130
+FO_EN_CURSO;0.9;%+d en curso;%+d so far;13;130
+FO_RESPECTO;0.9;%+d frente al anterior;%+d vs. month before;13;130
+FO_POCOS;0.9;con pocos ejercicios;only a few exercises;13;130
+FO_SIN_ENTRENOS;0.9;Sin entrenos;No workouts;20;130
+FO_NI_SUBE;0.9;No sube ni baja;Neither up nor down;13;130
+FO_CAMBIO;0.9;Lo que más cambió;Biggest changes;13;150
+FO_ENTRENA;0.9;Entrena también en %s y aquí verás cuánto has avanzado.;Train in %s too and you'll see your progress here.;16;150
+FO_SIGUE;0.9;La línea sigue donde la dejaste.;The line picks up where you left off.;16;150
+FO_VIENE;0.9;Lo nuevo empieza a contar el mes que viene.;New exercises start counting next month.;16;150
+FO_VACIO;0.9;vacío;empty;13;50
+FO_AUN_SIN;0.9;aún sin datos;no data yet;13;90
+FO_ESTE_MES_NO;0.9;este mes, no;not this month;13;90
+FO_VER_PENTAGONO;0.9;Por músculos;By muscle;13;100
+FO_VER_LINEA;0.9;Ver gráfico;See chart;13;100
+FO_AUN_NADA;0.9;Apunta unas series y aquí saldrá tu fuerza, mes a mes.;Log some sets and your strength will show here, month by month.;16;300
+FG_PECHO;0.9;Pecho;Chest;16;80
+FG_ESPALDA;0.9;Espalda;Back;16;80
+FG_PIERNA;0.9;Pierna;Legs;16;80
+FG_BRAZOS;0.9;Brazos;Arms;16;80
+FG_HOMBRO;0.9;Hombro;Shoulders;16;80
+FG_ABDOMINALES;0.9;Abdominales;Abs;16;100
+FO_DI_PRIMERO;0.9;Este es tu 100. Ahora, para arriba.;This is your 100. Now, up we go.;16;
+FO_DI_VOLVISTE;0.9;En %s no te vi. Pero volviste.;No sign of you in %s. But you came back.;16;
+FO_DI_VACIO;0.9;En %s aún no te he visto. Te espero.;Haven't seen you in %s yet. I'll be here.;16;
+FO_DI_POCOS;0.9;Cuento con pocos ejercicios. No te fíes mucho.;Only a few exercises. Take it lightly.;16;
+FO_DI_NUEVOS;0.9;Todo nuevo. El mes que viene comparo.;All new. I'll compare next month.;16;
+FO_DI_YA_SUBE;0.9;El mes no ha acabado y ya subes.;The month isn't over and you're already up.;16;
+FO_DI_MEJOR;0.9;Tu mejor mes. Enmárcalo.;Your best month. Frame it.;16;
+FO_DI_SUBE;0.9;Más que el mes anterior. Así se hace.;Up on the month before. That's the way.;16;
+FO_DI_AUN_BAJA;0.9;Vas por debajo, pero queda mes.;You're behind, but the month isn't over.;16;
+FO_DI_BAJA;0.9;Bajó un poco. Le pasa a cualquiera.;Down a little. Happens to everyone.;16;
+FO_DI_IGUAL;0.9;Igual que el anterior. Mantener también cuenta.;Same as before. Holding steady counts too.;16;
+FO_DI_POCOS_GRUPOS;0.9;Con tres grupos te dibujo la figura.;Give me three groups and I'll draw the shape.;16;
+FO_DI_SIN_GRUPO;0.9;%s: por aquí, nada todavía.;%s: nothing here yet.;16;
+FO_DI_GRUPOS;0.9;En cabeza: %s. A la cola: %s.;Out in front: %s. At the back: %s.;16;
+FO_DI_IGUALADOS;0.9;Todo parejo. Qué orden.;All even. Very tidy.;16;
+RU_COPIAR;0.9;Copiar;Copy;14;60
+RU_VALE;0.9;Vale;OK;19;130
+IT_NOTA;0.9;Nota;Note;14;60
+ED_MOVIENDO;0.9;Muévelo con arriba y abajo;Move it with up and down;14;260
+MJ_MEDALLAS_1;0.9;%d medalla;%d medal;16;90
+MJ_MEDALLAS_N;0.9;%d medallas;%d medals;16;90
+MJ_FUERZA;0.9;Ejercicio;Exercise;16;150
+MJ_CABEZA;0.9;De cabeza;Brain work;16;150
+MJ_QUIZ;0.9;Preguntas;Quiz;16;150
+MJ_RITMO;0.9;Con ritmo;Rhythm;16;150
+MJ_DURA;0.9;Hasta %d segundos;Up to %d seconds;16;130
+MJ_RECORD;0.9;Récord: %d;Best: %d;16;110
+MJ_SIN_JUGAR;0.9;Sin estrenar;Not played yet;16;110
+MJ_JUGAR;0.9;¡Jugar!;Play!;28;240
+MJ_OTRA;0.9;Otra vez;Again;28;240
+MJ_OTRO_JUEGO;0.9;Otro juego;Another game;13;80
+MJ_PAUSA;0.9;En pausa;Paused;28;240
+MJ_SEGUIR;0.9;Seguir;Resume;28;240
+MJ_SALIR;0.9;Salir;Exit;13;60
+MJ_EMPEZAR_YA;0.9;Empezar ya;Start now;13;100
+MJ_PUNTOS_1;0.9;%d punto;%d point;28;240
+MJ_PUNTOS_N;0.9;%d puntos;%d points;28;240
+MJ_NUEVO_RECORD;0.9;¡Récord!;New best!;20;240
+MJ_ANTES;0.9;Antes: %d;Before: %d;16;200
+MJ_SIN_SITIO;0.9;No hay memoria para abrirlo. Cierra la app y prueba otra vez.;Not enough memory to open it. Close the app and try again.;16;
+MJ_DI_ORO;0.9;Oro. Y sin despeinarte. Yo tampoco me he despeinado.;Gold, and your hair's still perfect. So is mine.;16;
+MJ_DI_PLATA;0.9;Plata. Se parece al oro si entornas los ojos.;Silver. Looks like gold if you squint.;16;
+MJ_DI_BRONCE;0.9;Bronce. Por algo se empieza, y se empieza por aquí.;Bronze. You have to start somewhere, and this is it.;16;
+MJ_DI_NADA;0.9;Sin medalla. El calentamiento también cuenta.;No medal. Warming up counts too.;16;
+MJ_BARRA;0.9;Carga la barra;Load the bar;20;200
+MJ_BARRA_COMO;0.9;Pon discos en un lado hasta llegar al peso. El otro se copia solo.;Add plates to one side until you hit the weight. The other side copies it.;16;
+MJ_BA_PON;0.9;Pon en la barra;Load up;16;150
+MJ_BA_YA;0.9;La barra ya pesa %s kg;The bar alone is %s kg;16;170
+MJ_BA_COMO;0.9;Toca los discos de un lado. El otro se copia solo.;Tap plates for one side. The other side copies it.;13;300
+MJ_BA_PUESTOS;0.9;Hoy la barra ya viene con discos.;This bar already has plates on it.;13;300
+MJ_BA_LISTO;0.9;¡Listo!;Done!;20;190
+MJ_BA_QUITAR;0.9;Quitar;Undo;16;64
+MJ_BA_FALTAN;0.9;Faltan %s kg por lado;%s kg short per side;20;260
+MJ_BA_SOBRAN;0.9;Sobran %s kg por lado;%s kg over per side;20;260
+MJ_BIEN;0.9;¡Clavado!;Nailed it!;20;200
+MJ_MITO;0.9;¿Verdad o mito?;True or myth?;20;200
+MJ_MITO_COMO;0.9;Diez frases de gimnasio. ¿Son verdad o son mito?;Ten things people say at the gym. True, or just a myth?;16;
+MJ_RACHA;0.9;Racha x%d;Streak x%d;16;80
+MJ_PREGUNTA;0.9;Pregunta %d de %d;Question %d of %d;16;200
+MJ_ES_VERDAD;0.9;Verdad;True;20;80
+MJ_ES_MITO;0.9;Mito;Myth;20;80
+MJ_ARRASTRA;0.9;Arrástrame;Drag me;16;96
+MJ_SEGUIR_A;0.9;Siguiente;Next;13;200
+MJ_ACIERTO;0.9;¡Eso es!;That's it!;16;150
+MJ_FALLO;0.9;No era esa.;Not that one.;16;150
+MJ_INTRUSO;0.9;El intruso;Odd one out;20;200
+MJ_INTRUSO_COMO;0.9;Cuatro ejercicios. Uno no pega: échalo.;Four exercises. One doesn't belong: kick it out.;16;
+MJ_IN_HOY;0.9;Hoy toca: %s. ¿Cuál no pega?;Today: %s. Which one doesn't fit?;20;
+MJ_GASTO;0.9;¿Quién gasta más?;Which burns more?;20;200
+MJ_GASTO_COMO;0.9;Dos opciones. ¿Con cuál gasta más el cuerpo?;Two options. Which one burns more calories?;16;
+MJ_GA_ACTIVIDAD;0.9;¿Qué gasta más, en el mismo rato?;What burns more in the same time?;20;
+MJ_GA_ORGANO;0.9;En reposo y por kilo, ¿qué gasta más?;At rest and per kilo, what burns more?;20;
+MJ_GA_VECES;0.9;Los números dicen cuántas veces más que estar sentado sin hacer nada.;The numbers show how many times more you burn than just sitting still.;16;
+MJ_GA_POR_KILO;0.9;Son calorías al día por cada kilo de ese tejido, no en total.;That's calories a day per kilo of that tissue, not in total.;16;
+MJ_CONOCES;0.9;¿Te conoces?;Know your numbers?;20;200
+MJ_CONOCES_COMO;0.9;Ocho preguntas sobre tus propios entrenos.;Eight questions about your own workouts.;16;
+MJ_CONOCES_AUN;0.9;Aún no tengo qué preguntarte. Entrena cinco días y vuelve.;I've got nothing to ask you yet. Train five days and come back.;16;
+CO_KILOS;0.9;¿Cuántos kilos moviste en tu última serie de %s?;How much did you lift in your last set of %s?;20;
+CO_RECORD;0.9;¿Cuál es tu récord en %s?;What's your record for %s?;20;
+CO_DIA;0.9;¿Qué día hiciste %s por última vez?;What day did you last do %s?;20;
+CO_REPS;0.9;¿Cuántas repeticiones hiciste en la última serie de %s?;How many reps did you get in your last set of %s?;20;
+CO_DURACION;0.9;¿Cuánto duró tu último entreno?;How long was your last workout?;20;
+CO_SERIES;0.9;¿Cuántas series hiciste en tu último entreno?;How many sets did you do in your last workout?;20;
+CO_RUTINA;0.9;¿Qué rutina tocó en tu último entreno?;Which routine did you do in your last workout?;20;
+CO_DIAS_MES;0.9;¿Cuántos días has entrenado este mes?;How many days have you trained this month?;20;
+CO_MAS_PESO;0.9;¿En cuál de estos has movido más kilos en una serie?;Which of these is your heaviest set?;20;
+CO_MAS_DIAS;0.9;¿Qué ejercicio has hecho más días?;Which exercise have you done on the most days?;20;
+CO_PRIMER_MES;0.9;¿En qué mes empezaste a apuntar?;Which month did you start logging?;20;
+CO_FUE;0.9;Fueron %s. Lo tengo apuntado.;It was %s. I wrote it down.;16;
+CO_FUE_EL;0.9;Fue el %d de %s.;It was on %d %s.;16;
+CO_TOCO;0.9;Tocaba %s.;You did %s.;16;
+CO_DIAS;0.9;Lo has hecho %d días.;You've done it on %d days.;16;
+CO_DESDE;0.9;Tu primera serie es del %d de %s de %d.;Your first set was on %d %s %d.;16;
+CO_BIEN;0.9;Buen mes. Sigue así.;Good month. Keep it up.;16;
+CO_HAY_SITIO;0.9;Aún hay sitio para alguno más.;There's room for a few more.;16;
+MJ_MUSCULO;0.9;¿Qué músculo es?;Which muscle?;20;200
+MJ_MUSCULO_COMO;0.9;Toca en el cuerpo el músculo que más trabaja.;Tap the muscle that works the most.;16;
+MJ_MU_CASI;0.9;Ayuda, pero manda: %s;It helps, but the main one is: %s;20;360
+MJ_MU_ES;0.9;Era: %s;It was: %s;20;360
+MJ_MU_FRENTE;0.9;De frente;Front view;13;100
+MJ_MU_ESPALDA;0.9;De espaldas;Rear view;13;100
+MJ_CIRCUITO;0.9;Repite el circuito;Repeat the circuit;20;200
+MJ_CIRCUITO_COMO;0.9;Mira los ejercicios y repítelos en orden. Al tercer fallo se acaba.;Watch the exercises and repeat them in order. Three misses and it's over.;16;
+MJ_CI_MIRA;0.9;Mira...;Watch...;28;220
+MJ_CI_TU;0.9;¡Te toca!;Your turn!;28;220
+MJ_CI_REVES;0.9;¡Al revés!;Backwards!;28;220
+MJ_CI_NO;0.9;¡Uy!;Oops!;28;220
+MJ_COMEDOR;0.9;La cinta del comedor;Canteen conveyor;20;200
+MJ_COMEDOR_COMO;0.9;Lleva cada alimento a la bandeja de lo que más aporta.;Put each food on the tray for what it's richest in.;16;
+MJ_CO_QUE;0.9;¿Qué aporta más?;What's it richest in?;16;220
+MJ_CO_ESCAPA;0.9;Se escapó: %s;It got away: %s;16;220
+MJ_CO_PROTEINA;0.9;Proteína;Protein;16;
+MJ_CO_HIDRATOS;0.9;Hidratos;Carbs;16;
+MJ_CO_GRASA;0.9;Grasa buena;Good fats;16;
+MJ_CO_FRUTA;0.9;Fruta y verdura;Fruit and veg;16;
+MJ_TARDE;0.9;Ya no da tiempo a otra. Respira, que toca serie.;No time for another one. Breathe: your set is coming up.;16;3 de 220
+MJ_DOMINADAS;0.9;A la barra;Pull-up time;20;200
+MJ_DOMINADAS_COMO;0.9;Mantén pulsado para subir. Suelta en lo verde, y sin prisa, que el agarre se gasta.;Hold to go up. Let go in the green, and mind your grip: it runs out.;16;220
+MJ_DO_SUBIDA;0.9;Subida;Height;13;44
+MJ_DO_RACHA;0.9;Racha;Streak;13;50
+MJ_DO_AGARRE;0.9;Agarre;Grip;16;56
+MJ_DO_REPS_1;0.9;%d dominada;%d pull-up;16;100
+MJ_DO_REPS_N;0.9;%d dominadas;%d pull-ups;16;100
+MJ_DO_ARRIBA;0.9;¡Arriba!;Up!;28;150
+MJ_DO_COMO;0.9;Mantén pulsado para subir y suelta en lo verde;Hold to go up and let go in the green;16;150
+MJ_DO_AVISO;0.9;Si el agarre se vacía, te sueltas y pierdes 3 segundos.;If your grip runs out, you fall and lose 3 seconds.;13;300
+MJ_DO_CAE;0.9;¡Te has soltado!;You slipped!;20;170
+MJ_DO_SACUDE;0.9;Sacude las manos;Shake out your hands;16;170
+MJ_DO_PERFECTA;0.9;¡Perfecta! +3;Perfect! +3;20;200
+MJ_DO_BUENA;0.9;¡Buena! +2;Good! +2;20;200
+MJ_DO_PASADA;0.9;Te has pasado. +1;Too high. +1;20;220
+MJ_DO_CORTA;0.9;Te ha faltado un poco;Not high enough;20;220
+MJ_DO_MANTEN;0.9;Mantén y suelta;Hold, let go;13;110
+MJ_PAUSA_BOTON;0.9;Pausa;Pause;13;50
+EX_EXAMEN;0.9;Examen físico;Fitness test;20;200
+EX_COMO;0.9;Cinco pruebas de 20 segundos: fuerza, ritmo, cálculo, memoria y saber. La nota va en kilos.;Five 20-second tests: strength, rhythm, maths, memory and know-how. Your score comes in kilos.;16;
+EX_PRUEBA;0.9;%d de %d;%d of %d;16;80
+EX_MEJOR;0.9;Tu mejor nota: %d kg;Your best: %d kg;16;226
+EX_TU_MEJOR;0.9;¡Tu mejor nota!;Your best score!;20;226
+EX_FUERZA;0.9;Fuerza;Strength;16;66
+EX_RITMO;0.9;Ritmo;Rhythm;16;66
+EX_CALCULO;0.9;Cálculo;Maths;16;66
+EX_MEMORIA;0.9;Memoria;Memory;16;66
+EX_SABER;0.9;Saber;Know-how;16;66
+EX_ERES;0.9;Eres un;You're;13;96
+EX_FLOJEAS;0.9;Flojeas en;Work on;13;96
+EX_TORO;0.9;Toro con apuntes;A bull with notes;20;
+EX_PULMON;0.9;Pulmón con patas;A lung on legs;20;
+EX_POLEA;0.9;Cerebro con poleas;A brain on pulleys;20;
+EX_ELEFANTE;0.9;Elefante en mallas;An elephant in leggings;20;
+EX_RATON;0.9;Ratón de biblioteca con bíceps;A bookworm with biceps;20;
+EX_CALENTANDO;0.9;Calentando todavía;Still warming up;20;
+IT_GOMA;0.9; · goma %s kg; · band %s kg;13;
+IT_GOMA_DE;0.9; · goma %s a %s kg; · band %s to %s kg;13;
+FO_IGUAL_MES;0.9;Igual que el anterior;Same as the month before;13;150
+FO_IGUAL_VA;0.9;Igual, y sigue en curso;Same so far;13;150
+MAR_MES;0.9;MAR;MAR;16;28
+MJ_PREGUNTA_SOLA;0.9;Pregunta %d;Question %d;16;200
+WH_TITULO;0.9;Tu personaje;Your character;20;230
+WH_LISTO;0.9;Listo;Done;13;60
+WH_CAMBIAR;0.9;Cambiar;Change;13;70
+WH_PIEL;0.9;Piel;Skin;16;120
+WH_PELO;0.9;Pelo;Hair;16;120
+WH_PELO_COLOR;0.9;Color de pelo;Hair colour;16;120
+WH_BARBA;0.9;Barba;Beard;16;120
+WH_CAMISETA;0.9;Camiseta;Shirt;16;120
+WH_COLOR;0.9;Color;Colour;16;120
+WH_CABEZA;0.9;En la cabeza;On your head;16;120
+WH_CUERPO;0.9;Complemento;Extra;16;120
+WH_NADA;0.9;Nada;None;16;110
+WH_CALVO;0.9;Sin pelo;Bald;16;110
+WH_RAPADO;0.9;Rapado;Buzz cut;16;110
+WH_CORTO;0.9;Corto;Short;16;110
+WH_FLEQUILLO;0.9;Flequillo;Fringe;16;110
+WH_MONO;0.9;Moño;Bun;16;110
+WH_COLETA;0.9;Coleta;Ponytail;16;110
+WH_MELENA;0.9;Melena;Long;16;110
+WH_AFRO;0.9;Afro;Afro;16;110
+WH_CRESTA;0.9;Cresta;Mohawk;16;110
+WH_SIN_BARBA;0.9;Sin barba;No beard;16;110
+WH_PERILLA;0.9;Perilla;Goatee;16;110
+WH_BIGOTE;0.9;Bigote;Moustache;16;110
+WH_BARBA_ENTERA;0.9;Entera;Full;16;110
+WH_LISA;0.9;Lisa;Plain;16;110
+WH_RAYAS;0.9;De rayas;Striped;16;110
+WH_TIRANTES;0.9;De tirantes;Tank top;16;110
+WH_ESTRELLA;0.9;Con estrella;With a star;16;110
+WH_DORADA;0.9;Dorada;Gold;16;110
+WH_CINTA;0.9;Cinta;Headband;16;110
+WH_GAFAS;0.9;Gafas;Glasses;16;110
+WH_GORRA;0.9;Gorra;Cap;16;110
+WH_CASCOS;0.9;Cascos;Headphones;16;110
+WH_GAFAS_SOL;0.9;Gafas de sol;Sunglasses;16;110
+WH_CORONA;0.9;Corona;Crown;16;110
+WH_MUNEQUERAS;0.9;Muñequeras;Wristbands;16;110
+WH_CINTURON;0.9;Cinturón;Belt;16;110
+WH_MEDALLA;0.9;Medalla;Medal;16;110
+WH_CAPA;0.9;Capa;Cape;16;110
+WH_SIGUIENTE;0.9;Siguiente premio;Next prize;13;130
+WH_TE_FALTAN_1;0.9;Te falta %d medalla;%d medal to go;13;140
+WH_TE_FALTAN_N;0.9;Te faltan %d medallas;%d medals to go;13;140
+WH_TODOS;0.9;Lo tienes todo. Luce la corona.;You've got it all. Wear the crown.;16;
+WH_CERRADO;0.9;Se gana con %d medallas en los minijuegos;Win %d minigame medals to unlock it;16;300
+WH_AYUDA;0.9;Las medallas se ganan en los minijuegos;Win medals in the minigames;13;230
+WH_BOTON;0.9;Personaje;Character;13;70
+MJ_FLEXIONES;0.9;Flexiones al compás;Push-ups to the beat;20;200
+MJ_FLEXIONES_COMO;0.9;Baja y sube al ritmo, cuando la flecha entre en el marco.;Go down and up to the beat, as each arrow enters the frame.;16;220
+MJ_FL_BAJA;0.9;Baja;Down;28;130
+MJ_FL_SUBE;0.9;Sube;Up;28;130
+MJ_FL_ESCUCHA;0.9;Escucha el ritmo;Feel the beat;16;150
+MJ_FL_SENCILLA;0.9;Baja... y sube;Down... and up;16;150
+MJ_FL_DOBLE;0.9;¡Doble, rápido!;Double, quick!;16;150
+MJ_FL_PAUSA;0.9;Aguanta abajo;Stay down;16;150
+MJ_FL_AMAGO;0.9;La tachada, no;Skip the crossed one;16;150
+MJ_FL_CLAVADA;0.9;¡Clavada! +3;Spot on! +3;20;200
+MJ_FL_BIEN;0.9;¡Bien! +2;Good! +2;20;200
+MJ_FL_PRONTO;0.9;Un poco pronto. +1;A bit early. +1;20;240
+MJ_FL_TARDE;0.9;Un poco tarde. +1;A bit late. +1;20;240
+MJ_FL_ERA_BAJAR;0.9;¡Tocaba bajar!;That was a down!;20;220
+MJ_FL_ERA_SUBIR;0.9;¡Tocaba subir!;That was an up!;20;220
+MJ_FL_PICASTE;0.9;¡Has picado! -2;Fooled you! -2;20;220
+MJ_FL_PERDIDA;0.9;Se te ha pasado;You missed it;20;220
+MJ_PLANCHA;0.9;Plancha imposible;Impossible plank;20;200
+MJ_PLANCHA_COMO;0.9;Mantén la cadera en la franja verde, pase lo que pase y se suba quien se suba.;Keep your hips in the green band, whatever happens and whoever climbs on.;16;220
+MJ_PL_AGUANTE;0.9;Aguante;Stamina;13;80
+MJ_PL_ARRIBA;0.9;Sube la cadera;Hips up;16;150
+MJ_PL_ABAJO;0.9;Baja la cadera;Hips down;16;150
+MJ_PL_DENTRO;0.9;%d s;%d s;16;60
+MJ_PL_CAE;0.9;¡Al suelo!;Flat on the floor!;20;240
+MJ_PL_DISCO;0.9;Un disco. Total, qué más da;A plate. What's one more?;20;340
+MJ_PL_GATO;0.9;El gato no estaba en el plan;The cat wasn't in the plan;20;340
+MJ_PL_SENORA;0.9;Alguien quiere tu sitio;Someone wants your spot;20;340
+MJ_PL_QUEDA;0.9;¿Te queda mucho?;Will you be long?;13;100
+MJ_PL_PALOMA;0.9;Una paloma. En un gimnasio;A pigeon. In a gym;20;340
+MJ_PL_MOCHILA;0.9;Te han dejado una mochila;Somebody left you a backpack;20;340
+MJ_PL_BALON;0.9;¡Cuidado con el balón!;Watch out for the ball!;20;340
+MJ_PL_MOVIL;0.9;Te vibra el móvil;Your phone is buzzing;20;340
+MJ_PL_PESA;0.9;Y ahora, una pesa rusa;And now, a kettlebell;20;340
+MJ_COMBA;0.9;Comba turbo;Turbo rope;20;200
+MJ_COMBA_COMO;0.9;Salta cuando el círculo llegue a lo verde. Tres fallos y se acabó.;Jump when the circle reaches the green. Three misses and it's over.;16;220
+MJ_CB_SALTA;0.9;¡Salta!;Jump!;28;110
+MJ_CB_MANTEN;0.9;¡Mantén!;Hold!;28;110
+MJ_CB_DOBLE;0.9;¡Doble! Mantén pulsado;Double! Hold it down;20;300
+MJ_CB_RAPIDO;0.9;¡Más rápido!;Faster!;20;300
+MJ_CB_LENTO;0.9;Ahora, despacio;Now, slow down;20;300
+MJ_CB_ENREDO;0.9;¡Te has enredado!;You got tangled!;20;300
+MJ_CB_SALTOS_1;0.9;%d salto;%d jump;16;90
+MJ_CB_SALTOS_N;0.9;%d saltos;%d jumps;16;90
+MJ_CB_SALTAR;0.9;Saltar;Jump;13;80
+MJ_TORRE;1.0;Torre de discos;Plate tower;20;200
+MJ_TORRE_COMO;1.0;Suelta cada disco cuando pase justo por encima de la torre. Si se caen tres, se acabó.;Drop each plate when it swings right over the tower. Three falls and it's over.;16;220
+MJ_TO_SOLTAR;1.0;Soltar;Drop;28;146
+MJ_TO_LUEGO;1.0;Después;Next;16;84
+MJ_TO_ALTO;1.0;Torre;Tower;13;70
+MJ_TO_CAE;1.0;¡Se cayó!;It fell!;20;340
+MJ_TO_TIEMBLA;1.0;¡Cuidado, que tiembla!;Careful, it's shaking!;20;340
+MJ_TO_JUSTO;1.0;Por los pelos;Just about;20;340
+MJ_TO_DISCOS_1;1.0;%d disco;%d plate;16;120
+MJ_TO_DISCOS_N;1.0;%d discos;%d plates;16;120
+MJ_TO_TURNO;1.0;Te toca, %s;Your turn, %s;20;340
+MJ_TO_FUERA;1.0;%s, fuera;%s is out;20;340
+MJ_TO_GANA;1.0;¡Gana %s!;%s wins!;20;340
+MJ_PAUSA_C;1.0;Pausa a ciegas;Blind hold;20;200
+MJ_PAUSA_C_COMO;1.0;Mantén A para bajar y suelta cuando creas que ha pasado el tiempo. No verás el reloj.;Hold A to squat and let go when you think the time is up. You won't see the clock.;16;220
+MJ_PC_AGUANTA;1.0;Aguanta abajo;Hold it down for;16;126
+MJ_PC_MANTEN;1.0;Mantén;Hold;20;134
+MJ_PC_SUELTA;1.0;Suelta a los %d s;Let go at %d s;28;260
+MJ_PC_RONDA;1.0;Ronda %d de 5;Round %d of 5;16;120
+MJ_PC_CERCA;1.0;¡Muy cerca!;So close!;20;340
+MJ_PC_PRONTO;1.0;Te faltó un poco;A bit too soon;20;340
+MJ_PC_TARDE;1.0;Te pasaste;Too long;20;340
+MJ_PC_CONTANDO;1.0;Cuenta sin mirar...;Count in your head...;20;340
+MJ_PC_ESPERA;1.0;Ya está. ¡Quieto!;Done. Stay still!;20;134
+MJ_PC_GANA;1.0;¡Punto para %s!;Point for %s!;20;340
+MJ_PC_SEG;1.0;%d segundos;%d seconds;20;140
+MJ_TORRE_VARIOS;1.0;Una sola torre y un disco cada uno, por turnos. Si se te cae uno, pierdes una vida. Gana quien quede en pie.;One tower, one plate each, taking turns. Drop one on the floor and you lose a life. Last one standing wins.;16;350
+MJ_PAUSA_C_VARIOS;1.0;Bajad a la vez y soltad cuando creáis que ha pasado el tiempo. No hay reloj. Quien más se acerque gana la ronda.;Both at once, no clock. Squat together and let go when you think the time is up. The closest wins the round.;16;350
+MJ_ZONA;0.9;En la zona;In the zone;20;200
+MJ_ZONA_COMO;0.9;Corre al ritmo que te piden, ni más ni menos: izquierda, derecha, izquierda...;Run at the pace shown, no faster, no slower: left, right, left...;16;220
+MJ_ZO_PULSO;0.9;Pulso;Pulse;13;60
+MJ_ZO_OBJETIVO;0.9;Objetivo;Target;13;80
+MJ_ZO_SUAVE;0.9;Suave;Easy;13;70
+MJ_ZO_MODERADO;0.9;Moderado;Moderate;13;70
+MJ_ZO_FUERTE;0.9;Fuerte;Hard;13;70
+MJ_ZO_MAXIMO;0.9;Máximo;Max;13;70
+MJ_ZO_IZQ;0.9;Izq.;Left;28;120
+MJ_ZO_DER;0.9;Der.;Right;28;120
+MJ_ZO_MAS;0.9;Más ritmo;Pick it up;20;300
+MJ_ZO_MENOS;0.9;Afloja un poco;Ease off a bit;20;300
+MJ_ZO_AHI;0.9;¡Ahí, ahí!;That's it, right there!;20;300
+MJ_ZO_CAMBIA;0.9;Cambia de pie;Other foot!;20;300
+MJ_ZO_DENTRO;0.9;%d s dentro;%d s in zone;16;100
+MJ_LOCO;0.9;Circuito loco;Crazy circuit;20;200
+MJ_LOCO_COMO;0.9;Pruebas rapidísimas con dos botones. Lee, entiende y hazlo. Tres fallos y fuera.;Lightning-fast challenges with two buttons. Read, get it, do it. Three misses and you're out.;16;220
+MJ_LO_BARRA;0.9;¡Equilibra!;Balance!;28;330
+MJ_LO_PESA;0.9;¡Agárrala!;Catch it!;28;330
+MJ_LO_CAJON;0.9;¡Al cajón!;Box jump!;28;330
+MJ_LO_ESQUIVA;0.9;¡Esquiva!;Dodge!;28;330
+MJ_LO_CURL;0.9;¡Curl!;Curl!;28;330
+MJ_LO_GUARDA;0.9;¡Ordena!;Sort them!;28;330
+MJ_LO_PASADAS_1;0.9;%d prueba;%d challenge;16;110
+MJ_LO_PASADAS_N;0.9;%d pruebas;%d challenges;16;110
+MJ_LO_BIEN;0.9;¡Bien!;Nice!;20;200
+MJ_LO_MAL;0.9;¡Uy!;Oops!;20;200
+MJ_LO_RAPIDO;0.9;¡Más rápido!;Faster!;20;300
+MJ_LO_IZQ;0.9;Izquierda;Left;16;130
+MJ_LO_DER;0.9;Derecha;Right;16;130
+MJ_LO_BAJO;0.9;Salto bajo;Low jump;16;130
+MJ_LO_ALTO;0.9;Salto alto;High jump;16;130
+MJ_LO_AGACHA;0.9;Agáchate;Duck;16;130
+MJ_LO_SALTA;0.9;Salta;Jump;16;130
+MJ_LO_PEQUE;0.9;Pequeñas;Small ones;16;130
+MJ_LO_GRANDE;0.9;Grandes;Big ones;16;130
+FT_FIESTA;0.9;Fiesta;Party;28;200
+FT_CLASE;0.9;Con más gente;With friends;16;150
+FT_COMO;0.9;De 2 a 6 personas en una sola consola: tirad de la cuerda o jugad por turnos.;2 to 6 people on one console: pull the rope or take turns.;16;220
+FT_TIRA;0.9;Tira y afloja;Tug of war;16;130
+FT_RELEVOS;0.9;Relevos;Relay;16;130
+FT_DOS;0.9;Dos a la vez. Elegid quién juega.;Two at once. Choose who plays.;16;300
+FT_VARIOS;0.9;El mismo juego, por turnos. Elegid quién juega.;The same game, taking turns. Choose who plays.;16;370
+FT_TORRE;1.0;Una torre entre todos, por turnos. Elegid quién juega.;One tower for everyone, taking turns. Choose who plays.;16;384
+FT_INVITADO;0.9;Invitado %d;Guest %d;16;90
+FT_EMPEZAR;0.9;¡Empezar!;Start!;20;130
+FT_ELEGIR;0.9;Elegir;Choose;13;60
+FT_CAMBIAR;0.9;Modo;Mode;13;60
+FT_JUEGO;0.9;Juego;Game;13;60
+FT_FALTAN;0.9;Hacen falta dos;You need two;16;140
+FT_TOCA;0.9;Le toca a;Next up;20;200
+FT_PASA;0.9;Pásale la consola.;Hand over the console.;16;230
+FT_TENGO;0.9;¡La tengo!;Got it!;28;230
+FT_TURNO;0.9;Turno %d de %d;Turn %d of %d;16;110
+FT_RONDA;0.9;Ronda %d;Round %d;16;90
+FT_CIRCULO;0.9;Pulsa al cerrarse;Press as it closes;13;136
+FT_JUNTOS;0.9;¡Atención!;Ready!;20;260
+FT_GANA;0.9;¡La ronda es de %s!;%s takes the round!;20;340
+FT_EMPATE;0.9;¡Empate! Otra vez;A tie! Again;20;300
+FT_PODIO;0.9;Podio;Podium;20;200
+FT_PUNTOS_1;0.9;%d punto;%d point;16;90
+FT_PUNTOS_N;0.9;%d puntos;%d points;16;90
+FT_RONDAS_1;0.9;%d ronda;%d round;16;90
+FT_RONDAS_N;0.9;%d rondas;%d rounds;16;90
+FT_BRAVO;0.9;¡Gana %s!;%s wins!;20;340
+FT_IGUALES;0.9;¡Empate en cabeza!;A tie at the top!;20;340
+FIN_PREGUNTA;1.0;¿Finalizar el entreno?;Finish the workout?;20;240
+FIN_SEGUIR;1.0;Seguir entrenando;Keep training;16;200
+FIN_SI;1.0;Finalizar;Finish;16;200
+FIN_SIGUE;1.0;El entreno sigue en marcha;Your workout is still running;16;300
+FIN_REPS;1.0;Repeticiones;Reps;16;90
+BO_TITULO;1.0;Borrar datos;Erase data;13;90
+BO_RECUPERAR;1.0;Recuperar;Restore;13;90
+BO_ENTRENOS;1.0;Borrar los entrenos;Erase workouts;20;270
+BO_CERO;1.0;Empezar de cero;Start from scratch;20;270
+BO_ENTRENOS_QUE;1.0;Las series y los tiempos de %s. Se quedan sus rutinas, su diario y los ajustes.;%s's sets and times. Routines, diary and settings stay.;16;346
+BO_CERO_QUE;1.0;Todo, de todos los perfiles: entrenos, rutinas, diario, juegos y ajustes. La app queda como nueva.;Everything, for all profiles: workouts, routines, diary, games and settings. The app is like new.;16;346
+BO_SERIES_1;1.0;Ahora hay %d serie guardada;There is %d saved set now;13;270
+BO_SERIES_N;1.0;Ahora hay %d series guardadas;There are %d saved sets now;13;270
+BO_COPIA;1.0;Antes guardo una copia. Para volver atrás: Ajustes, Recuperar.;I'll make a backup first. To undo it: Settings, Restore.;16;346
+BO_MANTEN;1.0;Mantén para borrar;Hold to erase;20;240
+BO_HACIENDO;1.0;Guardo una copia y borro. No apagues la consola.;Backing up and erasing. Don't turn off the console.;16;250
+BO_HECHO;1.0;Borrado. La copia está en Ajustes, Recuperar.;Erased. The backup is in Settings, Restore.;16;370
+BO_FALLO;1.0;No he podido guardar la copia. No se ha borrado nada.;I couldn't make the backup. Nothing was erased.;16;370
+BO_EN_MARCHA;1.0;Hay un entreno en marcha: finalízalo antes;A workout is running: finish it first;16;370
+HISTORIAL_1;1.0;He añadido %d entreno de tu historial;I've added %d workout from your history;16;370
+HISTORIAL_N;1.0;He añadido %d entrenos de tu historial;I've added %d workouts from your history;16;370
+HISTORIAL_FALLO;1.0;No he podido añadir tu historial. Lo intento al volver a abrir la app.;I couldn't add your history. I'll try again next time you open the app.;16;370
+FI_VISTA;1.0;Vista;View;13;60
+NO_SE_PUEDE_LEER_BLOQUES_CSV;1.0;No se puede leer bloques.csv;Can't read bloques.csv;16;171
+BK_EMOM;1.0;%d min · %d por minuto;%d min · %d per minute;16;200
+BK_EMOM_CADA;1.0;%d min · %d cada %d min;%d min · %d every %d min;16;200
+BK_EMOM_SEG;1.0;%d min · %s cada %d min;%d min · %s every %d min;16;200
+BK_EMOM_VARIOS;1.0;%d min · %d ejercicios;%d min · %d exercises;16;200
+BK_BLOQUES_1;1.0;%d bloque;%d block;16;100
+BK_BLOQUES_N;1.0;%d bloques;%d blocks;16;100
+BK_UNOS_MIN;1.0;Unos %d minutos;About %d minutes;16;200
+BK_NORMAL;1.0;Normal;Regular;16;90
+BK_CALISTENIA;1.0;Calistenia;Calisthenics;16;90
+BK_VACIO_TITULO;1.0;¿Un día de calistenia?;A calisthenics day?;16;270
+BK_VACIO;1.0;Crea uno por bloques: EMOM, circuitos, escaleras y series. También hay tres de ejemplo.;Build one out of blocks: EMOM, circuits, ladders and sets. There are three examples too.;16;
+BK_QUE_DIA;1.0;¿Qué clase de día quieres crear?;What kind of day do you want to create?;16;
+BK_FMT_EMOM;1.0;EMOM;EMOM;20;200
+BK_FMT_CIRC;1.0;Circuito por tiempo;Timed circuit;20;200
+BK_FMT_LADDER;1.0;Escalera;Ladder;20;200
+BK_FMT_SETS;1.0;Series normales;Regular sets;20;200
+BK_FMT_HOLD;1.0;Aguante;Hold;20;200
+BK_FMT_EMOM_C;1.0;Unas repeticiones cada minuto;A few reps every minute;13;240
+BK_FMT_CIRC_C;1.0;Todas las vueltas que puedas;As many rounds as you can;13;240
+BK_FMT_LADDER_C;1.0;1, 2, 3 y vuelta a empezar;1, 2, 3 and start again;13;240
+BK_FMT_SETS_C;1.0;Serie, descanso, serie;Set, rest, set;13;240
+BK_FMT_HOLD_C;1.0;Aguantar una postura;Hold a position;13;240
+BK_FMT_EMOM_L;1.0;Cada minuto haces tus repeticiones. Lo que te sobre, descansas. Manda el reloj.;Do your reps every minute. Whatever is left, you rest. The clock is in charge.;16;
+BK_FMT_CIRC_L;1.0;Haces los ejercicios uno detrás de otro, y vuelta a empezar hasta que acabe el tiempo.;Do the exercises one after another, then start over until time runs out.;16;
+BK_FMT_LADDER_L;1.0;Una repetición, luego dos, luego tres. Subes un peldaño cada vez y descansas al llegar arriba.;One rep, then two, then three. Climb one rung at a time and rest at the top.;16;
+BK_FMT_SETS_L;1.0;Como en tus días de siempre: apuntas cada serie y descansas entre una y otra.;Just like your usual days: log each set and rest in between.;16;
+BK_FMT_HOLD_L;1.0;Te colocas y aguantas. El reloj cuenta los segundos por ti.;Get into position and hold. The clock counts the seconds for you.;16;
+BK_FMT_EMOM_F;1.0;Empieza con pocas. El minuto 7 ya te pondrá en tu sitio.;Start low. Minute 7 will humble you.;16;
+BK_FMT_CIRC_F;1.0;Las prisas de la primera vuelta se pagan en la cuarta.;Rush the first round and you'll pay for it in the fourth.;16;
+BK_FMT_LADDER_F;1.0;Los primeros peldaños engañan. Los últimos, no.;The first rungs lie to you. The last ones don't.;16;
+BK_FMT_SETS_F;1.0;Lo clásico nunca falla. Tú, ya veremos.;The classics never fail. You, we'll see.;16;
+BK_FMT_HOLD_F;1.0;Parece fácil hasta que empieza a temblar todo.;Looks easy until everything starts to shake.;16;
+BK_ANADIR_BLOQUE;1.0;Añadir bloque;Add a block;20;230
+BK_MAS_BLOQUE;1.0;+ Bloque;+ Block;19;100
+BK_ELEGIR;1.0;Elegir;Choose;13;60
+BK_BLOQUES;1.0;Bloques;Blocks;13;130
+BK_REPETICIONES;1.0;Repeticiones;Reps;13;130
+BK_DIA_VACIO;1.0;Todavía está vacío. Pulsa «+ Bloque».;"It's still empty. Tap ""+ Block"".";20;
+BK_QUITAR_BLOQUE;1.0;¿Quitar este bloque del día?;Remove this block from the day?;16;
+BK_NUEVO;1.0;Nuevo: %s;New: %s;20;240
+BK_CADA;1.0;Empieza cada;Starts every;16;138
+BK_DURANTE;1.0;Durante;For;16;138
+BK_REPS;1.0;Repeticiones;Reps;16;138
+BK_SEGS;1.0;Segundos;Seconds;16;138
+BK_GOMA;1.0;Ayuda de la goma;Band assistance;16;138
+BK_KILOS;1.0;Kilos;Weight;16;138
+BK_OTRO;1.0;Otro ejercicio;Another exercise;13;100
+BK_MEJOR;1.0;Tu mejor serie;Your best set;16;140
+BK_MITAD;1.0;La mitad;Half of it;16;140
+BK_SIN_MARCA;1.0;Aún sin marca;No sets yet;16;140
+BK_TOTAL_REPS;1.0;%d repeticiones en %d minutos;%d reps in %d minutes;16;350
+BK_TOTAL_MIN;1.0;%d minutos en total;%d minutes in total;16;350
+BK_LLENO;1.0;No caben más ejercicios.;There's no room for more exercises.;16;300
+BK_MINUTO_DE;1.0;Minuto %d de %d;Minute %d of %d;20;200
+BK_TURNO_DE;1.0;Turno %d de %d;Turn %d of %d;20;200
+BK_EMPIEZA_EN;1.0;Empieza en;Starts in;16;120
+BK_EMPEZAR_YA;1.0;Empezar ya;Start now;20;200
+BK_SIGUES_EN;1.0;Sigues en el minuto %d;Picking up at minute %d;16;280
+BK_DESPUES;1.0;Después;Up next;16;100
+BK_OTRAS;1.0;Otras %d;%d more;28;280
+BK_OTROS_SEG;1.0;Otros %d segundos;%d more seconds;28;280
+BK_ULTIMO;1.0;Es el último;This is the last one;28;280
+BK_AL_ACABAR;1.0;Y al acabar: %s;And after this: %s;13;280
+BK_AL_ACABAR_FIN;1.0;Y al acabar, a casa.;And after this, you're done.;13;280
+BK_NO_LLEGO;1.0;No he llegado;I fell short;28;270
+BK_APUNTADO;1.0;Apuntado. ¿Era sin querer?;Got it. By mistake?;20;270
+BK_NO_TOQUES;1.0;Si has hecho todas, no toques nada.;If you did them all, don't touch anything.;13;290
+BK_LUEGO_CORRIGES;1.0;Al acabar pones cuántas hiciste.;You'll set how many you did at the end.;13;290
+BK_BAJAR;1.0;Seguir con %d;Carry on with %d;16;150
+BK_YA_ESTA;1.0;Ya está;Done;13;70
+BK_SEGUIR;1.0;Seguir;Resume;28;200
+BK_ACABAR;1.0;Acabar aquí;End it here;20;200
+BK_SALIR;1.0;Salir del bloque;Leave the block;20;200
+BK_PAUSA_NOTA;1.0;El reloj está parado. Lo que has hecho está guardado.;The clock is stopped. What you've done is saved.;13;290
+BK_ACABADO;1.0;EMOM acabado;EMOM done;20;200
+BK_DE_REPS;1.0;de %d reps;of %d reps;20;130
+BK_DE_SEGS;1.0;de %d s;of %d s;20;130
+BK_COMPLETOS;1.0;%d de %d minutos completos;%d of %d full minutes;16;230
+BK_COMPLETOS_T;1.0;%d de %d turnos completos;%d of %d full turns;16;230
+BK_MIN;1.0;min %d;min %d;13;50
+BK_MINUTO;1.0;Minuto %d;Minute %d;16;138
+BK_TURNO;1.0;Turno %d;Turn %d;16;138
+BK_BIEN;1.0;Está bien así;Looks right;20;200
+BK_CAMBIAR;1.0;Cambiar;Change;13;60
+BK_TODAS;1.0;Todas;All of them;13;70
+BK_DICE_FALLO;1.0;Has avisado en el minuto %d. ¿Cuántas hiciste?;You flagged minute %d. How many did you do?;16;
+BK_DICE_FALLOS;1.0;Has avisado %d veces. Pon cuántas hiciste en cada una.;You flagged %d times. Set how many you did each time.;16;
+BK_DICE_BIEN;1.0;Todas. No me lo esperaba, pero me gusta.;Every single one. Didn't see that coming, but I like it.;16;
+BK_DICE_CORTO;1.0;Lo dejas antes de tiempo. Lo hecho, hecho está.;Cutting it short. What's done is done.;16;
+BK_GUARDADO;1.0;Bloque guardado;Block saved;16;300
+BK_NADA;1.0;No has llegado a hacer nada: no se guarda.;You didn't get anything done, so nothing is saved.;16;360
+VUELTA_1;1.0;¡De vuelta;Back to;46;330
+VUELTA_2;1.0;a entrenar!;training!;46;330
+VUELTA_TOCA;1.0;Ahora toca;Up now;16;200
+BK_ANTES;1.0;La última vez: %d de %d;Last time: %d of %d;16;220
+BK_HOY;1.0;Hoy: %d de %d;Today: %d of %d;16;220
+BK_PRIMERA;1.0;La primera vez con este bloque.;Your first time with this block.;13;226
+BK_EMPIEZA;1.0;Empezar bloque;Start block;28;220
+BK_LUEGO;1.0;Descansa. Luego toca;Rest. Up next;16;222
+BK_CIRC;1.0;%d min · %d por vuelta;%d min · %d per round;16;200
+BK_CIRC_SEG;1.0;%d min · %s por vuelta;%d min · %s per round;16;200
+BK_ESCALERA_1;1.0;%s · %d vez;%s · %d time;16;200
+BK_ESCALERA_N;1.0;%s · %d veces;%s · %d times;16;200
+BK_ESCALERAS;1.0;Escaleras;Ladders;16;138
+BK_PELDANOS;1.0;Peldaños;Rungs;16;138
+BK_TOPE_MITAD;1.0;Hasta la mitad de tu mejor serie.;Up to half of your best set.;16;350
+BK_REPS_ESCALERA;1.0;%d repeticiones en %d series cortas;%d reps in %d short sets;16;350
+BK_REPS_VUELTA;1.0;En total, %d repeticiones por vuelta;%d reps per round in total;16;350
+BK_ESCALERA_DE;1.0;Escalera %d de %d;Ladder %d of %d;20;200
+BK_CIRC_DE;1.0;Circuito de %d min;%d min circuit;20;200
+BK_Y_AHORA;1.0;y ahora;up next;20;106
+BK_VUELTA;1.0;vuelta;round;16;106
+BK_VUELTAS;1.0;vueltas;rounds;16;106
+BK_PELDANO_HECHO;1.0;Peldaño hecho;Rung done;28;250
+BK_VUELTA_HECHA;1.0;Vuelta %d hecha;Round %d done;28;250
+BK_CIRC_NOTA;1.0;Al acabar el tiempo apuntas lo que llevabas de la última vuelta.;When time is up, log how far you got in the last round.;16;
+BK_LUEGO_PELDANO;1.0;Después: %d s y peldaño %d;Next: %d s, then rung %d;13;290
+BK_LUEGO_ESCALERA;1.0;Después: descanso de %s y escalera %d;Next: %s rest, then ladder %d;13;290
+BK_LUEGO_FIN;1.0;Es el último peldaño.;This is the last rung.;13;290
+BK_SUENA;1.0;Al llegar a cero suena y te toca.;It beeps at zero and you're up.;13;290
+BK_ACABADA_ESC;1.0;Escalera acabada;Ladder done;20;200
+BK_ACABADO_CIRC;1.0;Circuito acabado;Circuit done;20;200
+BK_COMPLETOS_P;1.0;%d de %d peldaños completos;%d of %d full rungs;16;230
+BK_EN_TOTAL;1.0;%d reps en total;%d reps in total;16;230
+BK_PELDANO_N;1.0;Escalera %d, el %d;Ladder %d, rung %d;16;138
+BK_VUELTAS_ENTERAS;1.0;Vueltas enteras;Full rounds;16;138
+BK_A_MEDIAS;1.0;Y de la última vuelta:;And from the last round:;13;290
+BK_DE_N;1.0;%d de %d;%d of %d;16;56
+BK_SIGUES_PELDANO;1.0;Sigues en la escalera %d;Picking up at ladder %d;16;280
+BK_DICE_PELDANO;1.0;Un peldaño se te ha resistido. ¿Cuántas hiciste?;One rung got the better of you. How many did you do?;16;
+BK_DICE_VUELTA;1.0;¡Tiempo! ¿Hasta dónde llegaste en la última vuelta?;Time! How far did you get in the last round?;16;
+BK_ANTES_VUELTAS;1.0;Vueltas la última vez: %d;Rounds last time: %d;16;220
+BK_HOY_VUELTAS;1.0;Vueltas hoy: %d;Rounds today: %d;16;220
+BK_CARDIO;1.0;Cardio;Cardio;16;90
+BK_PRONTO;1.0;Próximamente;Coming soon;28;280
+BK_CARDIO_L;1.0;Aquí irán tus días de cardio. Todavía no hay nada que hacer.;Your cardio days will go here. There's nothing to do just yet.;16;
+BK_CARDIO_F;1.0;El cardio está calentando. Se lo toma con calma.;Cardio is still warming up. It's taking its time.;16;
+EJ_EMPUJE;1.0;Empuje;Push;16;190
+EJ_TIRON;1.0;Tirón;Pull;16;190
+EJ_PIERNA;1.0;Pierna;Legs;16;190
+EJ_PRIMERO;1.0;Primer día de calistenia;First calisthenics day;16;236
+EJ_DOMINADAS;1.0;Subir en dominadas;More pull-ups;16;236
+EJ_CIRCUITO;1.0;Circuito de cuerpo entero;Full body circuit;16;236
+EJ_PRIMERO_L;1.0;Para empezar · %d min;For beginners · %d min;13;240
+EJ_DOMINADAS_L;1.0;Si haces 3 o 4 seguidas · %d min;If you can do 3 or 4 · %d min;13;240
+EJ_CIRCUITO_L;1.0;Con algo de práctica · %d min;With some practice · %d min;13;240
+EJ_VACIO;1.0;Día vacío;Empty day;16;236
+EJ_VACIO_L;1.0;Tú pones los bloques;You pick the blocks;13;240
+EJ_TITULO;1.0;Un día nuevo;A new day;20;240
+EJ_AVISO;1.0;Cambia lo que quieras. Calienta antes y, si algo duele, para.;Change anything you like. Warm up first; if it hurts, stop.;16;
+EJ_VACIO_F;1.0;Una hoja en blanco. A ver qué se te ocurre.;A blank page. Let's see what you come up with.;16;
+MB_PREGUNTA;1.0;«%s», ¿por bloques?;"""%s"" in blocks?";16;284
+MB_ANTES;1.0;Ahora;Now;13;80
+MB_DESPUES;1.0;Por bloques;In blocks;13;110
+MB_SI;1.0;Cambiar;Switch;16;120
+MB_NO;1.0;Dejarla igual;Keep as is;16;120
+MB_DICE;1.0;Los mismos ejercicios y el mismo historial. Antes de tocar nada hago una copia.;Same exercises, same history. I'll make a backup before touching anything.;16;
+MB_HECHO;1.0;Cambiada. La de antes está guardada aparte.;Switched. The old one is saved separately.;16;360
+MB_MAS;1.0;y %d más;and %d more;13;100
+RE_MINUTOS;1.0;Minutos;Minutes;16;90
+RE_PELDANOS;1.0;Peldaños;Rungs;16;90
+RE_VUELTAS;1.0;Vueltas;Rounds;16;90
+RE_DE;1.0;%d de %d;%d of %d;20;100
+RE_N_SERIES_1;1.0;%d serie;%d set;13;150
+RE_N_SERIES_N;1.0;%d series;%d sets;13;150
+RE_D_SERIES;1.0;%d de %d series;%d of %d sets;13;150
+RE_D_MINUTOS;1.0;%d de %d minutos;%d of %d minutes;13;150
+RE_N_PELDANOS_1;1.0;%d peldaño;%d rung;13;150
+RE_N_PELDANOS_N;1.0;%d peldaños;%d rungs;13;150
+RE_D_PELDANOS;1.0;%d de %d peldaños;%d of %d rungs;13;150
+RE_N_VUELTAS_1;1.0;%d vuelta entera;%d full round;13;150
+RE_N_VUELTAS_N;1.0;%d vueltas enteras;%d full rounds;13;150
+RE_CORREGIR;1.0;Corregir;Fix;13;70
+RE_FALLO_1;1.0;Un turno corto en todo el día. No me quejo. Casi.;One short round all day. I'm not complaining. Almost.;16;
+COPIA_DE_BORRAR;1.0;antes de borrar;before erasing;13;110
+COPIA_ANTES_BORRAR;1.0;Aquí están tus datos de antes de borrar.;This is your data from before you erased it.;16;
+RE_DE_S;1.0;%d de %d s;%d of %d s;20;110
+NO_SE_PUEDE_LEER_EXTRAS_CSV;1.0;No se puede leer extras.csv;Can't read extras.csv;16;158
+EX_EXTRAS;1.0;Extras;Extras;16;70
+EX_TITULO;1.0;Durante el día;Through the day;20;140
+EX_LINEA;1.0;Durante el día;Through the day;13;214
+EX_VACIO;1.0;Toca un ejercicio y queda apuntado.;Tap an exercise and it's logged.;16;
+EX_POR_LADO;1.0;%d por lado;%d per side;16;
+EX_QUITAR;1.0;Quitar;Delete;13;44
+EX_HECHO;1.0;Hecho;Done;13;
+EX_ANADIR;1.0;Añadir;Add;13;
+EX_BUSCAR;1.0;Buscar;Search;13;
+EX_DESHACER;1.0;Deshacer;Undo;13;
+EX_OTRO;1.0;Otro…;Other…;16;90
+EX_ABAJO_1;1.0;Y %d más abajo;%d more below;13;
+EX_ABAJO_N;1.0;Y %d más abajo;%d more below;13;
+EX_Y_MAS;1.0; y %d más; +%d more;13;
+EX_SEMANA_1;1.0;Y durante el día, algo de movimiento %d día;And some movement through the day on %d day;13;300
+EX_SEMANA_N;1.0;Y durante el día, algo de movimiento %d días;And some movement through the day on %d days;13;300
+EX_N_00;1.0;Flexiones;Push-ups;13;90
+EX_N_01;1.0;Sentadillas;Squats;13;90
+EX_N_02;1.0;Caminar;Walking;13;90
+EX_N_03;1.0;Plancha;Plank;13;90
+EX_N_04;1.0;Puente de glúteo;Glute bridge;13;90
+EX_N_05;1.0;Gemelos;Calf raises;13;90
+EX_N_06;1.0;Cuello;Neck turns;13;90
+EX_N_07;1.0;Hombros;Shoulder rolls;13;90
+EX_N_08;1.0;Espalda;Cat stretch;13;90
+EX_N_09;1.0;Cadera;Seated march;13;90
+EX_N_10;1.0;Tobillos;Ankles;13;90
+EX_C_00;1.0;Cuerpo recto y manos algo más abiertas que los hombros.;Body straight, hands a bit wider than your shoulders.;16;
+EX_C_01;1.0;Baja como si te sentaras y sube con todo el pie.;Go down as if sitting and push up through your whole foot.;16;
+EX_C_02;1.0;A paso ligero. Cualquier rato cuenta.;At a brisk pace. Every bit counts.;16;
+EX_C_03;1.0;Codos bajo los hombros y cuerpo en línea.;Elbows under your shoulders, body in line.;16;
+EX_C_04;1.0;Boca arriba, sube la cadera y baja despacio.;Lie face up, lift your hips and lower slowly.;16;
+EX_C_05;1.0;Sube los talones y bájalos despacio.;Lift your heels and lower them slowly.;16;
+EX_C_06;1.0;Gira la cabeza despacio a un lado, 5 segundos, y al otro.;Slowly turn your head to one side, 5 seconds, then the other.;16;
+EX_C_07;1.0;Súbelos, llévalos atrás y déjalos caer despacio.;Lift them, roll them back and let them drop slowly.;16;
+EX_C_08;1.0;A cuatro patas, arquea la espalda y luego déjala bajar.;On hands and knees, arch your back, then let it sag.;16;
+EX_C_09;1.0;En una silla, sube una rodilla, bájala despacio y cambia.;On a chair, lift one knee, lower it slowly and switch.;16;
+EX_C_10;1.0;Sentado, estira una pierna y mueve la punta adelante y atrás.;Sitting, straighten one leg and point your toes away and back.;16;
+EX_HOY;1.0;Hoy %s;Today %s;16;
+EX_HOY_ES;1.0;Hoy: %s;Today: %s;16;
+EX_7_DIAS;1.0;7 días: %s;7 days: %s;16;
+EX_CADA_DIA;1.0;Total de cada día. No tiene récord.;Each day's total. No records here.;13;220
+EX_CADA_DIA_MIN;1.0;Minutos de cada día. No tiene récord.;Minutes per day. No records here.;13;220
+EX_MEJOR_SERIE;1.0;En el entreno, mejor serie;In workouts, best set;13;170
+EX_TOTAL;1.0;Durante el día, total;Through the day, total;13;170
+SE_DE_A;1.0;de %s a %s;from %s to %s;13;
+SE_DE_A_KG;1.0;de %s a %s kg;from %s to %s kg;13;
+SE_DE_A_REPS;1.0;de %d a %d reps;from %d to %d reps;13;
+SE_REPS_1;1.0;%d rep;%d rep;13;
+SE_REPS_N;1.0;%d reps;%d reps;13;
+SE_MAS_REP_1;1.0;%+d rep;%+d rep;13;
+SE_MAS_REP_N;1.0;%+d reps;%+d reps;13;
+WEB_FECHA;1.0;%d de %s;%d %s;13;
+WEB_FECHA_ANO;1.0;%d de %s de %d;%d %s %d;13;
+WEB_DE_A;1.0;del %s al %s;%s to %s;13;
+CSV_FECHA;1.0;Fecha;Date;13;
+CSV_RUTINA;1.0;Rutina;Routine;13;
+CSV_EJERCICIO;1.0;Ejercicio;Exercise;13;
+CSV_MUSCULO;1.0;Músculo;Muscle;13;
+CSV_TIPO;1.0;Tipo;Type;13;
+CSV_SERIE;1.0;Serie;Set;13;
+CSV_KG;1.0;Kg;Kg;13;
+CSV_REPS;1.0;Repeticiones;Reps;13;
+CSV_RIR;1.0;RIR;RIR;13;
+CSV_SEGUNDOS;1.0;Segundos;Seconds;13;
+CSV_INICIO;1.0;Hora de inicio;Start time;13;
+CSV_MIN_ULTIMA;1.0;Minutos hasta la última serie;Minutes to last set;13;
+CSV_MIN_TOTAL;1.0;Minutos en total;Total minutes;13;
+CSV_PESO;1.0;Peso (kg);Weight (kg);13;
+CSV_CARDIO;1.0;Cardio;Cardio;13;
+CSV_RECUPERACION;1.0;Recuperación (1-5);Recovery (1-5);13;
+CSV_TIPO_DIA;1.0;Tipo de día;Day type;13;
+CSV_SENS;1.0;Sensación del entreno (1-5);Workout feel (1-5);13;
+CSV_AGUA;1.0;Agua (l);Water (l);13;
+CSV_DIETA;1.0;Dieta (1-5);Diet (1-5);13;
+CSV_POR_LADO;1.0; (por lado); (per side);13;
+CSV_OTROS;1.0;Extra: Otros;Extra: Other;13;
+EXP_EXPORTAR;1.0;Exportar;Export;16;80
+EXP_MENU;1.0;Tarjetas y CSV;Cards and CSV;13;100
+EXP_TARJETAS;1.0;Tarjetas de la semana;Weekly cards;20;230
+EXP_ENTRENOS;1.0;Entrenos (CSV);Workouts (CSV);20;230
+EXP_DIARIO;1.0;Diario (CSV);Diary (CSV);20;230
+EXP_TODO;1.0;Todo;Everything;20;230
+EXP_TARJETAS_QUE;1.0;Imágenes para mandar por chat: un resumen y una por día entrenado.;Images to send by chat: a summary and one per training day.;16;
+EXP_ENTRENOS_QUE;1.0;Cada serie, una fila. En el formato de Hevy, listo para Hevy, o con músculo y tipo.;One row per set. In Hevy's format, ready for Hevy, or with muscle and type.;16;
+EXP_DIARIO_QUE;1.0;Cada día, una fila: pasos, agua, dieta y lo hecho durante el día.;One row per day: steps, water, diet and what you did that day.;16;
+EXP_TODO_QUE;1.0;Entrenos, diario y tiempos en una página, y la copia exacta de la consola.;Workouts, diary and times on one page, plus the console's exact copy.;16;
+EXP_7_DIAS;1.0;Los últimos 7 días;The last 7 days;13;230
+EXP_DIAS_1;1.0;%d día;%d day;13;230
+EXP_DIAS_N;1.0;%d días;%d days;13;230
+EXP_TODO_L;1.0;Entrenos, diario y tiempos;Workouts, diary and times;13;230
+EXP_SIN_ENTRENOS;1.0;Aún no hay entrenos;No workouts yet;13;230
+EXP_SIN_DIARIO;1.0;El diario está vacío;Your diary is empty;13;230
+EXP_SIN_NADA;1.0;Aún no hay nada;Nothing here yet;20;224
+EXP_SIN_NADA_L;1.0;Entrena o rellena el diario y aquí lo tendrás listo para llevar.;Train or fill in your diary and it'll be ready to go here.;16;
+EXP_ELEGIR;1.0;Elegir;Choose;13;50
+EXP_AYUDA;1.0;Ayuda;Help;13;44
+EXP_PASAR;1.0;Pasar al móvil;Send to phone;20;190
+EXP_DEJAR;1.0;Dejar de compartir;Stop sharing;13;130
+EXP_ANADIR;1.0;Añadir al archivo;Add to the file;16;290
+EXP_ANADIR_T;1.0;Añadir a las tarjetas;Add to the cards;16;290
+EXP_MI_PESO;1.0;Mi peso;My weight;16;110
+EXP_MIS_NOTAS;1.0;Mis notas;My notes;16;110
+EXP_SENTI;1.0;Cómo me sentí y me recuperé;How I felt and recovered;16;260
+EXP_APAGADAS;1.0;Si no lo marcas, no sale de la consola.;If you don't tick it, it stays on the console.;13;290
+EXP_COPIA_DOS;1.0;La copia exacta del diario lleva las dos cosas: solo se ofrece si marcas ambas.;The exact copy of the diary has both, so it's only offered if you tick both.;13;
+EXP_FOTO;1.0;Sin wifi, haz una foto a la pantalla de arriba.;No Wi-Fi? Take a photo of the top screen.;13;290
+EXP_TARJETA_DE;1.0;Tarjeta %d de %d;Card %d of %d;13;150
+EXP_MISMA_WIFI;1.0;Conecta el móvil a esta misma wifi;Connect your phone to this same Wi-Fi;16;290
+EXP_APUNTA;1.0;Apunta al código con la cámara;Point your camera at the code;20;284
+EXP_FALTA_WIFI;1.0;Hace falta la wifi de la consola;The console needs Wi-Fi;16;290
+EXP_SALDRA;1.0;El código saldrá al conectarse;The code appears once connected;20;284
+EXP_VE_SOLO;1.0;El móvil ve solo esto: %s.;Your phone sees only this: %s.;13;290
+EXP_CUALQUIERA;1.0;Cualquiera en esa wifi puede abrirlo.;Anyone on that Wi-Fi can open it.;13;290
+EXP_SE_CORTA;1.0;Al salir de aquí se corta.;It stops when you leave this screen.;13;290
+EXP_ENVIADO_1;1.0;¡Enviado! %d descarga;Sent! %d download;20;228
+EXP_ENVIADO_N;1.0;¡Enviado! %d descargas;Sent! %d downloads;20;228
+EXP_VACIA;1.0;Sin entrenos en 7 días;No workouts in 7 days;20;224
+EXP_VACIA_L;1.0;Las tarjetas salen de los últimos 7 días, contando hoy. Ahora no hay nada que mandar.;Cards cover the last 7 days, including today. There's nothing to send right now.;16;
+EXP_ENTRENAR;1.0;Ir a entrenar;Go train;20;190
+EXP_VACIA_ULTIMO;1.0;El último:;Last one:;16;224
+DICE_VACIA;1.0;Entrena un día y te hago la tarjeta. No sé dibujar excusas.;Train one day and I'll make the card. I can't draw excuses.;16;
+EXP_COMO;1.0;Cómo se hace;How it works;16;200
+EXP_PASO_1;1.0;Conecta el móvil a la misma wifi que la consola.;Connect your phone to the same Wi-Fi as the console.;16;
+EXP_PASO_2;1.0;Elige qué te llevas y pulsa A.;Choose what to take and press A.;16;
+EXP_PASO_3;1.0;Apunta al código con la cámara del móvil, o escribe la dirección.;Point your phone's camera at the code, or type in the address.;16;
+EXP_PASO_4;1.0;En el móvil, toca lo que quieras descargar.;On your phone, tap whatever you want to download.;16;
+EXP_PASO_5;1.0;No salgas de la pantalla hasta que acabe.;Stay on this screen until it's finished.;16;
+EXP_NO_ABRE;1.0;¿No se abre?;Won't open?;16;290
+EXP_NO_ABRE_L;1.0;Mira que el móvil no esté usando datos ni en la wifi de invitados.;Check your phone isn't using mobile data or the guest Wi-Fi.;16;
+SE_SEMANA;1.0;Semana de entreno;Training week;20;380
+SE_DIA_1;1.0;día;day;13;60
+SE_DIA_N;1.0;días;days;13;60
+SE_EN_TOTAL;1.0;en total;in total;13;60
+SE_SERIES;1.0;series;sets;13;60
+SE_SIN_MEDIA;1.0;sin media aún;no average yet;13;112
+SE_MEDIA;1.0;media: %s;average: %s;13;112
+SE_EN_EL_DIA;1.0;y %d en el día;+%d in the day;13;112
+SE_POR_MUSCULO;1.0;Series por músculo;Sets per muscle;13;160
+SE_SOLO;1.0;solo el principal;main muscle only;13;
+SE_SUBE_Y_BAJA;1.0;Sube y baja;Up and down;13;100
+SE_SUBE;1.0;Sube;Up;16;40
+SE_BAJA;1.0;Baja;Down;16;40
+SE_IGUAL;1.0;Igual;Same;16;40
+SE_TODO_IGUAL;1.0;Todo sigue igual;Everything is the same;13;200
+SE_SUBEN_MAS_1;1.0;y sube %d más;and %d more up;13;100
+SE_SUBEN_MAS_N;1.0;y suben %d más;and %d more up;13;100
+SE_BAJAN_MAS_1;1.0;y baja %d más;and %d more down;13;100
+SE_BAJAN_MAS_N;1.0;y bajan %d más;and %d more down;13;100
+SE_CAMBIAN_MAS;1.0;y cambian %d más;and %d more changed;13;110
+SE_SIN_COMPARAR;1.0;Sin comparar;Not compared;16;110
+SE_SIN_COMPARAR_T;1.0;Sin comparar todavía;Nothing to compare yet;13;204
+SE_SIN_COMPARAR_AUN;1.0;Con dos días anteriores del mismo ejercicio ya dice qué sube y qué baja.;After two earlier days of the same exercise, it shows what went up or down.;13;
+SE_SIN_HACER;1.0;Sin hacer;Not done;13;200
+SE_APARTE;1.0;Aparte, durante el día;Also, through the day;13;200
+SE_NOTA;1.0;Nota;Note;13;
+SE_OTROS;1.0;Otros;Other;13;66
+SE_PESO;1.0;Peso %s kg;Weight %s kg;13;
+SE_SENS;1.0;Sensaciones;Feel;13;
+SE_PIE_KILOS;1.0;Kilos × repeticiones de cada serie. Mancuernas: las dos juntas.;Kilos × reps for each set. Dumbbells: both together.;13;380
+SE_PIE_CASILLAS;1.0;Una casilla por peldaño, serie o minuto. Con cruz, no llegó.;One box per rung, set or minute. A cross means it fell short.;13;380
+SE_PIE_SEMANAS;1.0;Sube o baja: frente a sus 4 semanas de antes.;Up or down: against the 4 weeks before.;13;
+SE_PIE_BLOQUES;1.0;No se compara con las series normales.;Not compared with regular sets.;13;
+SE_PIE_PRIMERA;1.0;Aún no hay días anteriores con que comparar.;No earlier days to compare with yet.;13;
+SE_N_DE_SERIES;1.0;%d de %d series;%d of %d sets;16;110
+SE_N_SERIES_DE;1.0;Series normales;Regular sets;13;200
+SE_REPS_DE;1.0;%d de %d reps;%d of %d reps;16;
+SE_VUELTAS_1;1.0;%d vuelta;%d round;16;130
+SE_VUELTAS_N;1.0;%d vueltas;%d rounds;16;130
+SE_PELDANOS;1.0;%d de %d peldaños;%d of %d rungs;16;130
+SE_MINUTOS;1.0;%d de %d minutos;%d of %d minutes;16;130
+SE_BLOQUES_1;1.0;%d bloque;%d block;13;
+SE_BLOQUES_N;1.0;%d bloques;%d blocks;13;
+SE_A_MEDIAS_1;1.0;y %d ejercicio más a medias;and %d more unfinished exercise;13;
+SE_A_MEDIAS_N;1.0;y %d ejercicios más a medias;and %d more unfinished exercises;13;
+SE_NO_SALIO;1.0;%s: no salió;%s: not done;13;
+SE_NO_SALIERON;1.0;%d rutinas no salieron;%d routines not done;13;
+SE_CAMINAR;1.0;Caminar %d min;Walking %d min;13;
+SE_MOVILIDAD_1;1.0;Movilidad %d vez;Mobility %d time;13;
+SE_MOVILIDAD_N;1.0;Movilidad %d veces;Mobility %d times;13;
+WEB_DESCARGA;1.0;Descarga lo que quieras.;Download whatever you like.;16;
+WEB_HEVY;1.0;Entrenos, formato Hevy;Workouts, Hevy format;20;
+WEB_HEVY_QUE;1.0;Las mismas columnas y el mismo aspecto que el archivo que descarga Hevy.;The same columns and layout as the file Hevy exports.;16;
+WEB_PARA_HEVY;1.0;Para meter en Hevy;To import into Hevy;20;
+WEB_PARA_HEVY_QUE;1.0;Hevy solo admite archivos con el formato de la app Strong. Este lo es.;Hevy only accepts files in the Strong app's format. This is one.;16;
+WEB_NUEVOS_1;1.0;Lleva %d entreno: sin lo que ya vino de Hevy, para que no salga dos veces.;It has %d workout, leaving out what came from Hevy so nothing shows up twice.;16;
+WEB_NUEVOS_N;1.0;Lleva %d entrenos: sin lo que ya vino de Hevy, para que no salga dos veces.;It has %d workouts, leaving out what came from Hevy so nothing shows up twice.;16;
+WEB_MUSCULO;1.0;Con músculo y tipo;With muscle and type;20;
+WEB_MUSCULO_QUE;1.0;Para una hoja de cálculo: músculo, tipo, RIR y segundos. En mancuernas, los kilos de las dos juntas.;For a spreadsheet: muscle, type, RIR and seconds. For dumbbells, kilos are for both together.;16;
+WEB_CON_LOS_DOS;1.0;Lleva tu peso y tus notas.;Includes your weight and your notes.;16;
+WEB_CON_PESO;1.0;Lleva tu peso. Sin tus notas.;Includes your weight. No notes.;16;
+WEB_CON_NOTAS;1.0;Lleva tus notas. Sin tu peso.;Includes your notes. No weight.;16;
+WEB_SIN_LOS_DOS;1.0;Sin tu peso ni tus notas.;No weight and no notes.;16;
+WEB_TIEMPOS_CSV;1.0;Tiempos (CSV);Times (CSV);20;
+WEB_COPIA;1.0;Copia exacta de la consola;The console's exact copy;20;
+WEB_COPIA_QUE;1.0;Los archivos tal como están en la tarjeta, por si un día quieres recuperarlos.;The files just as they are on the SD card, in case you ever need them back.;16;
+WEB_COPIA_DIARIO;1.0;La copia del diario lleva tu peso y tus notas. Para tenerla aquí, marca las dos casillas en la consola.;The diary copy has your weight and your notes. To get it here, tick both boxes on the console.;16;
+WEB_PIE;1.0;Se abre con Excel, Numbers o Google Sheets. Al salir de la pantalla en la consola, esta página deja de funcionar.;Opens with Excel, Numbers or Google Sheets. This page stops working when you leave the screen on the console.;16;
+WEB_GUARDAR;1.0;Guardar imagen;Save image;20;
+WEB_TARJETAS_INTRO;1.0;Guarda las que quieras y mándalas desde tu chat.;Save the ones you want and send them from your chat app.;16;
+WEB_TARJETAS_PIE;1.0;Si el botón no guarda, mantén el dedo sobre la imagen. Al salir de la pantalla en la consola, esta página deja de funcionar.;If the button doesn't save, press and hold the image. This page stops working when you leave the screen on the console.;16;
+BK_CAMBIAR_TURNO;1.0;Elegir;Choose;13;
+BK_DICE_PARADO;1.0;Lo dejas aquí. ¿Hasta dónde llegaste en la última vuelta?;Stopping here. How far did you get in the last round?;16;
+BK_DICE_REPASO;1.0;Esto es lo que apuntaste. Cambia lo que no cuadre.;Here's what you logged. Change anything that's off.;16;
+BK_BLOQUE_DE;1.0;Bloque %d de %d;Block %d of %d;16;
+BK_BLOQUES_MIN;1.0;%s · unos %d min;%s · about %d min;16;
+BK_HECHOS;1.0;%d de %d bloques hechos;%d of %d blocks done;16;
+BK_DICE_BLOQUES;1.0;%d bloques. Empieza por el primero y no mires los demás.;%d blocks. Start with the first and don't look at the rest.;16;
+BK_ULTIMA_VEZ;1.0;%s. La última vez tardaste %s;%s. Last time it took you %s;16;
+ED_EJERCICIOS;1.0;Ejercicios;Exercises;13;
+BK_REPS_SIN;1.0;Repeticiones, sin el circuito;Reps, circuit not included;13;
+PR_TITULO;1.0;Serie de prueba;Max test;16;
+PR_CUANTAS;1.0;¿Cuántas te salen seguidas?;How many can you do in a row?;16;
+PR_LUEGO;1.0;Hazlas antes de empezar. Después descansas y vamos con los bloques.;Do them before you start. Then rest, and on to the blocks.;13;
+PR_MEJOR;1.0;tu mejor;your best;20;
+PR_NO;1.0;Hoy no;Not today;13;
+BK_DICE_BLOQUE;1.0;Un solo bloque hoy. No hay dónde esconderse.;Just one block today. Nowhere to hide.;16;
+BK_DICE_QUEDAN_1;1.0;Te queda %d bloque, %s. No se va a hacer solo.;%d block left, %s. It won't do itself.;16;
+BK_DICE_QUEDAN_N;1.0;Te quedan %d bloques, %s. No se van a hacer solos.;%d blocks left, %s. They won't do themselves.;16;
+BK_DE_BLOQUES;1.0;%d de %d bloques;%d of %d blocks;16;
+EXP_EN_MARCHA;1.0;Tu entreno de hoy saldrá cuando lo finalices;Today's workout will show up once you finish it;20;
+PIE_DIA;1.0;Día;Day;13;
+PIE_TIPO;1.0;Tipo;Type;13;
+PIE_PARTE;1.0;Parte;Section;13;

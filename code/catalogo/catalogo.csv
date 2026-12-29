@@ -1,0 +1,208 @@
+﻿codigo;grupo;ejercicio;hevy;musculo;tipo_app;fotos;autor;fuente;medida;por_lado
+BA01;Barra;Press banca con barra;Bench Press (Barbell);Pecho;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Barbell_Bench_Press_-_Medium_Grip;reps;no
+BA02;Barra;Press inclinado con barra;Incline Bench Press (Barbell);Pecho;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Barbell_Incline_Bench_Press_-_Medium_Grip;reps;no
+BA03;Barra;Press declinado con barra;Decline Bench Press (Barbell);Pecho;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Decline_Barbell_Bench_Press;reps;no
+BA04;Barra;Press banca agarre cerrado;Bench Press - Close Grip (Barbell);Tríceps;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Close-Grip_Barbell_Bench_Press;reps;no
+BA05;Barra;Press desde el suelo;Floor Press (Barbell);Pecho;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Floor_Press;reps;no
+BA06;Barra;Press militar de pie;Standing Military Press (Barbell);Hombro;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Standing_Military_Press;reps;no
+BA07;Barra;Press militar sentado;Seated Overhead Press (Barbell);Hombro;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_Barbell_Military_Press;reps;no
+BA08;Barra;Push press;Push Press;Hombro;barra;1;CrossFit;https://www.youtube.com/watch?v=iaBVSJm78ko;reps;no
+BA09;Barra;Remo al mentón;Upright Row (Barbell);Hombro;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Upright_Barbell_Row;reps;no
+BA10;Barra;Encogimientos con barra;Shrug (Barbell);Trapecio;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Barbell_Shrug;reps;no
+BA11;Barra;Remo con barra;Bent Over Row (Barbell);Espalda;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Bent_Over_Barbell_Row;reps;no
+BA12;Barra;Remo en T;T Bar Row;Espalda;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/T-Bar_Row_with_Handle;reps;no
+BA13;Barra;Peso muerto;Deadlift (Barbell);Espalda;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Barbell_Deadlift;reps;no
+BA14;Barra;Peso muerto sumo;Sumo Deadlift;Glúteo;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Sumo_Deadlift;reps;no
+BA15;Barra;Peso muerto rumano;Romanian Deadlift (Barbell);Femoral;barra;2;Ağırsağlam Egzersiz Arşivi;https://www.youtube.com/watch?v=8qGJZ4QPNi8;reps;no
+BA16;Barra;Peso muerto con barra hexagonal;Deadlift (Trap bar);Espalda;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Trap_Bar_Deadlift;reps;no
+BA17;Barra;Buenos días;Good Morning (Barbell);Femoral;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Good_Morning;reps;no
+BA18;Barra;Sentadilla;Squat (Barbell);Cuádriceps;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Barbell_Squat;reps;no
+BA19;Barra;Sentadilla frontal;Front Squat;Cuádriceps;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Front_Barbell_Squat;reps;no
+BA20;Barra;Sentadilla al cajón;Box Squat (Barbell);Cuádriceps;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Box_Squat;reps;no
+BA21;Barra;Sentadilla Zercher;Zercher Squat;Cuádriceps;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Zercher_Squats;reps;no
+BA22;Barra;Zancada con barra;Lunge (Barbell);Cuádriceps;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Barbell_Lunge;reps;no
+BA23;Barra;Hip thrust con barra;Hip Thrust (Barbell);Glúteo;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Barbell_Hip_Thrust;reps;no
+BA24;Barra;Gemelo de pie con barra;Standing Calf Raise (Barbell);Gemelo;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Standing_Barbell_Calf_Raise;reps;no
+BA25;Barra;Curl con barra;Bicep Curl (Barbell);Bíceps;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Barbell_Curl;reps;no
+BA26;Barra;Curl con barra Z;EZ Bar Biceps Curl;Bíceps;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/EZ-Bar_Curl;reps;no
+BA27;Barra;Curl predicador con barra;Preacher Curl (Barbell);Bíceps;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Preacher_Curl;reps;no
+BA28;Barra;Curl inverso con barra;Reverse Curl (Barbell);Antebrazo;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Reverse_Barbell_Curl;reps;no
+BA29;Barra;Press francés;Skullcrusher (Barbell);Tríceps;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/EZ-Bar_Skullcrusher;reps;no
+BA30;Barra;Curl de muñeca;Seated Palms Up Wrist Curl;Antebrazo;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_Palm-Up_Barbell_Wrist_Curl;reps;no
+BA31;Barra;Cargada de potencia;Power Clean;Cuerpo entero;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Power_Clean;reps;no
+BA32;Barra;Arrancada;Snatch;Cuerpo entero;barra;2;CrossFit Invictus;https://www.youtube.com/watch?v=z1j2QMBJF6c;reps;no
+BA33;Barra;Dos tiempos;Clean and Jerk;Cuerpo entero;barra;1;CrossFit;https://www.youtube.com/watch?v=PjY1rH4_MOA;reps;no
+MA01;Mancuernas;Press banca con mancuernas;Bench Press (Dumbbell);Pecho;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dumbbell_Bench_Press;reps;no
+MA02;Mancuernas;Press inclinado con mancuernas;Incline Bench Press (Dumbbell);Pecho;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Incline_Dumbbell_Press;reps;no
+MA03;Mancuernas;Press declinado con mancuernas;Decline Bench Press (Dumbbell);Pecho;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Decline_Dumbbell_Bench_Press;reps;no
+MA04;Mancuernas;Aperturas;Chest Fly (Dumbbell);Pecho;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dumbbell_Flyes;reps;no
+MA05;Mancuernas;Aperturas inclinadas;Incline Chest Fly (Dumbbell);Pecho;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Incline_Dumbbell_Flyes;reps;no
+MA06;Mancuernas;Pullover;Pullover (Dumbbell);Pecho;mancuerna;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Bent-Arm_Dumbbell_Pullover;reps;no
+MA07;Mancuernas;Press de hombro sentado;Seated Overhead Press (Dumbbell);Hombro;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_Dumbbell_Press;reps;no
+MA08;Mancuernas;Press de hombro de pie;Overhead Press (Dumbbell);Hombro;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Standing_Dumbbell_Press;reps;no
+MA09;Mancuernas;Press Arnold;Arnold Press (Dumbbell);Hombro;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Arnold_Dumbbell_Press;reps;no
+MA10;Mancuernas;Elevaciones laterales;Lateral Raise (Dumbbell);Hombro;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Side_Lateral_Raise;reps;no
+MA11;Mancuernas;Elevaciones frontales;Front Raise (Dumbbell);Hombro;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Front_Dumbbell_Raise;reps;no
+MA12;Mancuernas;Pájaros con mancuernas;Rear Delt Reverse Fly (Dumbbell);Hombro;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_Bent-Over_Rear_Delt_Raise;reps;no
+MA13;Mancuernas;Encogimientos con mancuernas;Shrug (Dumbbell);Trapecio;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dumbbell_Shrug;reps;no
+MA14;Mancuernas;Remo a una mano;Dumbbell Row;Espalda;mancuerna;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/One-Arm_Dumbbell_Row;reps;si
+MA15;Mancuernas;Remo con dos mancuernas;Bent Over Row (Dumbbell);Espalda;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Bent_Over_Two-Dumbbell_Row;reps;no
+MA16;Mancuernas;Remo en banco inclinado;Chest Supported Incline Row (Dumbbell);Espalda;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dumbbell_Incline_Row;reps;no
+MA17;Mancuernas;Remo renegado;Renegade Row (Dumbbell);Espalda;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Alternating_Renegade_Row;reps;no
+MA18;Mancuernas;Curl con mancuernas;Bicep Curl (Dumbbell);Bíceps;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dumbbell_Bicep_Curl;reps;no
+MA19;Mancuernas;Curl inclinado sentado;Seated Incline Curl (Dumbbell);Bíceps;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Incline_Dumbbell_Curl;reps;no
+MA20;Mancuernas;Curl martillo;Hammer Curl (Dumbbell);Bíceps;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Hammer_Curls;reps;no
+MA21;Mancuernas;Curl martillo cruzado;Cross Body Hammer Curl;Bíceps;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Cross_Body_Hammer_Curl;reps;no
+MA22;Mancuernas;Curl concentrado;Concentration Curl;Bíceps;mancuerna;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Concentration_Curls;reps;si
+MA23;Mancuernas;Curl predicador a una mano;Preacher Curl (Dumbbell);Bíceps;mancuerna;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/One_Arm_Dumbbell_Preacher_Curl;reps;si
+MA24;Mancuernas;Curl Zottman;Zottman Curl (Dumbbell);Antebrazo;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Zottman_Curl;reps;no
+MA25;Mancuernas;Extensión de tríceps sobre la cabeza;Triceps Extension (Dumbbell);Tríceps;mancuerna;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Standing_Dumbbell_Triceps_Extension;reps;no
+MA26;Mancuernas;Press francés con mancuernas;Skullcrusher (Dumbbell);Tríceps;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Lying_Dumbbell_Tricep_Extension;reps;no
+MA27;Mancuernas;Patada de tríceps;Triceps Kickback (Dumbbell);Tríceps;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Tricep_Dumbbell_Kickback;reps;no
+MA28;Mancuernas;Sentadilla con mancuernas;Squat (Dumbbell);Cuádriceps;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dumbbell_Squat;reps;no
+MA29;Mancuernas;Sentadilla goblet;Goblet Squat;Cuádriceps;mancuerna;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Goblet_Squat;reps;no
+MA30;Mancuernas;Sentadilla búlgara;Bulgarian Split Squat;Cuádriceps;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Split_Squat_with_Dumbbells;reps;si
+MA31;Mancuernas;Zancada con mancuernas;Lunge (Dumbbell);Cuádriceps;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dumbbell_Lunges;reps;no
+MA32;Mancuernas;Subida al cajón;Dumbbell Step Up;Cuádriceps;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dumbbell_Step_Ups;reps;si
+MA33;Mancuernas;Peso muerto rumano con mancuernas;Romanian Deadlift (Dumbbell);Femoral;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Stiff-Legged_Dumbbell_Deadlift;reps;no
+MA34;Mancuernas;Gemelo de pie con mancuernas;Standing Calf Raise (Dumbbell);Gemelo;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Standing_Dumbbell_Calf_Raise;reps;no
+MA35;Mancuernas;Inclinación lateral;Side Bend (Dumbbell);Abdomen;mancuerna;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dumbbell_Side_Bend;reps;si
+MA36;Mancuernas;Paseo del granjero;Farmers Walk;Cuerpo entero;mancuernas;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Farmers_Walk;tiempo;no
+KD01;Kettlebell y disco;Balanceo con kettlebell;Kettlebell Swing;Glúteo;kettlebell;2;PureGym;https://www.youtube.com/watch?v=1FjAoO5McVI;reps;no
+KD02;Kettlebell y disco;Levantamiento turco;Kettlebell Turkish Get Up;Cuerpo entero;kettlebell;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Kettlebell_Turkish_Get-Up_Squat_style;reps;si
+KD03;Kettlebell y disco;Cargada con kettlebell;Kettlebell Clean;Cuerpo entero;kettlebell;2;Pat Damiano ;https://www.youtube.com/watch?v=lyL5JgYNRxo;reps;si
+KD04;Kettlebell y disco;Arrancada con kettlebell;Kettlebell Snatch;Cuerpo entero;kettlebell;1;Kettlebell Quickies;https://www.youtube.com/watch?v=5zDasPxm8Go;reps;si
+KD05;Kettlebell y disco;Halo;Kettlebell Halo;Hombro;kettlebell;2;Men's Health;https://www.youtube.com/watch?v=Zy6bgAxPeks;reps;no
+KD06;Kettlebell y disco;Thruster con kettlebell;Thruster (Kettlebell);Cuerpo entero;kettlebell;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Kettlebell_Thruster;reps;no
+KD07;Kettlebell y disco;Elevación frontal con disco;Plate Front Raise;Hombro;disco;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Front_Plate_Raise;reps;no
+KD08;Kettlebell y disco;Press Svend;Plate Squeeze (Svend Press);Pecho;disco;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Svend_Press;reps;no
+MP01;Máquina de placas;Press de pecho en máquina;Chest Press (Machine);Pecho;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Machine_Bench_Press;reps;no
+MP02;Máquina de placas;Contractora de pecho;Butterfly (Pec Deck);Pecho;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Butterfly;reps;no
+MP03;Máquina de placas;Pájaros en máquina;Rear Delt Reverse Fly (Machine);Hombro;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Reverse_Machine_Flyes;reps;no
+MP04;Máquina de placas;Press de hombro en máquina;Seated Shoulder Press (Machine);Hombro;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Machine_Shoulder_Military_Press;reps;no
+MP05;Máquina de placas;Elevaciones laterales en máquina;Lateral Raise (Machine);Hombro;maquina;2;Bergen Performance Center | Svanevik Workout;https://www.youtube.com/watch?v=Zz5bnsjos1U;reps;no
+MP06;Máquina de placas;Remo en máquina;Seated Row (Machine);Espalda;maquina;2;Brian DeBaets;https://www.youtube.com/watch?v=EJ0ayCVQu0g;reps;no
+MP07;Máquina de placas;Pullover en máquina;Pullover (Machine);Espalda;maquina;2;Renaissance Periodization;https://www.youtube.com/watch?v=oxpAl14EYyc;reps;no
+MP08;Máquina de placas;Extensión de cuádriceps;Leg Extension (Machine);Cuádriceps;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Leg_Extensions;reps;no
+MP09;Máquina de placas;Curl femoral sentado;Seated Leg Curl (Machine);Femoral;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_Leg_Curl;reps;no
+MP10;Máquina de placas;Curl femoral tumbado;Lying Leg Curl (Machine);Femoral;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Lying_Leg_Curls;reps;no
+MP11;Máquina de placas;Curl femoral de pie;Standing Leg Curls;Femoral;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Standing_Leg_Curl;reps;si
+MP12;Máquina de placas;Abductores en máquina;Hip Abduction (Machine);Glúteo;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Thigh_Abductor;reps;no
+MP13;Máquina de placas;Aductores en máquina;Hip Adduction (Machine);Aductor;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Thigh_Adductor;reps;no
+MP14;Máquina de placas;Patada de glúteo en máquina;Glute Kickback (Machine);Glúteo;maquina;2;Matrix Fitness Australia;https://www.youtube.com/watch?v=FlGmCheqU8g;reps;si
+MP15;Máquina de placas;Gemelo de pie en máquina;Standing Calf Raise (Machine);Gemelo;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Standing_Calf_Raises;reps;no
+MP16;Máquina de placas;Gemelo sentado;Seated Calf Raise;Gemelo;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_Calf_Raise;reps;no
+MP17;Máquina de placas;Curl de bíceps en máquina;Bicep Curl (Machine);Bíceps;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Machine_Bicep_Curl;reps;no
+MP18;Máquina de placas;Extensión de tríceps en máquina;Triceps Extension (Machine);Tríceps;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Machine_Triceps_Extension;reps;no
+MP19;Máquina de placas;Fondos en máquina;Seated Dip Machine;Tríceps;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dip_Machine;reps;no
+MP20;Máquina de placas;Crunch en máquina;Crunch (Machine);Abdomen;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Ab_Crunch_Machine;reps;no
+MP21;Máquina de placas;Rotación de tronco en máquina;Torso Rotation;Abdomen;maquina;2;Live Lean TV Daily Exercises;https://www.youtube.com/watch?v=V6K9bt4zbjc;reps;si
+MD01;Máquina de discos;Prensa de piernas;Leg Press (Machine);Cuádriceps;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Leg_Press;reps;no
+MD02;Máquina de discos;Sentadilla hack;Hack Squat (Machine);Cuádriceps;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Hack_Squat;reps;no
+MD03;Máquina de discos;Hip thrust en máquina;Hip Thrust (Machine);Glúteo;maquina;2;Matrix Fitness;https://www.youtube.com/watch?v=qE1pCWzzsyY;reps;no
+MD04;Máquina de discos;Gemelo en prensa;Calf Press (Machine);Gemelo;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Calf_Press_On_The_Leg_Press_Machine;reps;no
+MD05;Máquina de discos;Press de pecho con discos;Iso-Lateral Chest Press (Machine);Pecho;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Leverage_Chest_Press;reps;no
+MD06;Máquina de discos;Press inclinado en máquina;Incline Chest Press (Machine);Pecho;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Leverage_Incline_Chest_Press;reps;no
+MD07;Máquina de discos;Press declinado en máquina;Decline Bench Press (Machine);Pecho;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Leverage_Decline_Chest_Press;reps;no
+MD08;Máquina de discos;Press de hombro con discos;Shoulder Press (Machine Plates);Hombro;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Leverage_Shoulder_Press;reps;no
+MD09;Máquina de discos;Remo con discos;Iso-Lateral Row (Machine);Espalda;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Leverage_Iso_Row;reps;no
+MD10;Máquina de discos;Remo alto con discos;Iso-Lateral High Row (Machine);Espalda;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Leverage_High_Row;reps;no
+SM01;Máquina Smith;Press banca en Smith;Bench Press (Smith Machine);Pecho;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Smith_Machine_Bench_Press;reps;no
+SM02;Máquina Smith;Press inclinado en Smith;Incline Bench Press (Smith Machine);Pecho;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Smith_Machine_Incline_Bench_Press;reps;no
+SM03;Máquina Smith;Press militar en Smith;Overhead Press (Smith Machine);Hombro;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Smith_Machine_Overhead_Shoulder_Press;reps;no
+SM04;Máquina Smith;Sentadilla en Smith;Squat (Smith Machine);Cuádriceps;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Smith_Machine_Squat;reps;no
+SM05;Máquina Smith;Gemelo en Smith;Standing Calf Raise (Smith);Gemelo;barra;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Smith_Machine_Calf_Raise;reps;no
+PO01;Polea;Jalón al pecho;Lat Pulldown (Cable);Espalda;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Wide-Grip_Lat_Pulldown;reps;no
+PO02;Polea;Jalón al pecho agarre cerrado;Lat Pulldown - Close Grip (Cable);Espalda;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Close-Grip_Front_Lat_Pulldown;reps;no
+PO03;Polea;Jalón agarre supino;Reverse Grip Lat Pulldown (Cable);Espalda;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Underhand_Cable_Pulldowns;reps;no
+PO04;Polea;Jalón a una mano;Single Arm Lat Pulldown;Espalda;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/One_Arm_Lat_Pulldown;reps;si
+PO05;Polea;Jalón con brazos rectos;Straight Arm Lat Pulldown (Cable);Espalda;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Straight-Arm_Pulldown;reps;no
+PO06;Polea;Remo sentado en polea;Seated Cable Row - V Grip (Cable);Espalda;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_Cable_Rows;reps;no
+PO07;Polea;Remo a una mano en polea;Single Arm Cable Row;Espalda;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Seated_One-arm_Cable_Pulley_Rows;reps;si
+PO08;Polea;Cruce de poleas;Cable Fly Crossovers;Pecho;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Cable_Crossover;reps;no
+PO09;Polea;Cruce de poleas bajo;Low Cable Fly Crossovers;Pecho;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Low_Cable_Crossover;reps;no
+PO10;Polea;Face pull;Face Pull;Hombro;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Face_Pull;reps;no
+PO11;Polea;Elevación lateral en polea;Lateral Raise (Cable);Hombro;maquina;2;Colossus Fitness;https://www.youtube.com/watch?v=qitQHqNZbeM;reps;si
+PO12;Polea;Elevación frontal en polea;Front Raise (Cable);Hombro;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Front_Cable_Raise;reps;no
+PO13;Polea;Extensión de tríceps en polea;Triceps Pushdown;Tríceps;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Triceps_Pushdown;reps;no
+PO14;Polea;Extensión de tríceps con cuerda;Triceps Rope Pushdown;Tríceps;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Triceps_Pushdown_-_Rope_Attachment;reps;no
+PO15;Polea;Tríceps sobre la cabeza en polea;Overhead Triceps Extension (Cable);Tríceps;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Cable_Rope_Overhead_Triceps_Extension;reps;no
+PO16;Polea;Curl en polea;Bicep Curl (Cable);Bíceps;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Standing_Biceps_Cable_Curl;reps;no
+PO17;Polea;Curl martillo con cuerda;Hammer Curl (Cable);Bíceps;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Cable_Hammer_Curls_-_Rope_Attachment;reps;no
+PO18;Polea;Crunch en polea;Cable Crunch;Abdomen;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Cable_Crunch;reps;no
+PO19;Polea;Leñador en polea;Cable Twist (Up to down);Abdomen;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Standing_Cable_Wood_Chop;reps;si
+PO20;Polea;Patada de glúteo en polea;Standing Cable Glute Kickbacks;Glúteo;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/One-Legged_Cable_Kickback;reps;si
+PO21;Polea;Tirón entre piernas;Cable Pull Through;Glúteo;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Pull_Through;reps;no
+CO01;Peso corporal;Flexiones;Push Up;Pecho;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Pushups;reps;no
+CO02;Peso corporal;Flexiones de rodillas;Kneeling Push Up;Pecho;corporal;2;Leap Fitness;https://www.youtube.com/watch?v=jWxvty2KROs;reps;no
+CO03;Peso corporal;Flexiones inclinadas;Incline Push Ups;Pecho;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Incline_Push-Up;reps;no
+CO04;Peso corporal;Flexiones declinadas;Decline Push Up;Pecho;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Decline_Push-Up;reps;no
+CO05;Peso corporal;Flexiones cerradas;Push Up - Close Grip;Tríceps;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Push-Ups_-_Close_Triceps_Position;reps;no
+CO06;Peso corporal;Fondos en banco;Bench Dip;Tríceps;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Bench_Dips;reps;no
+CO07;Peso corporal;Sentadilla sin peso;Squat (Bodyweight);Cuádriceps;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Bodyweight_Squat;reps;no
+CO08;Peso corporal;Zancada andando;Walking Lunge;Cuádriceps;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Bodyweight_Walking_Lunge;reps;no
+CO09;Peso corporal;Sentadilla isométrica en pared;Wall Sit;Cuádriceps;corporal;1;Medbridge;https://www.youtube.com/watch?v=cWTZ8Am1Ee0;tiempo;no
+CO10;Peso corporal;Puente de glúteo;Glute Bridge;Glúteo;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Butt_Lift_Bridge;reps;no
+CO11;Peso corporal;Puente de glúteo a una pierna;Single Leg Glute Bridge;Glúteo;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Single_Leg_Glute_Bridge;reps;si
+CO12;Peso corporal;Gemelo de pie;Standing Calf Raise;Gemelo;corporal;2;FITASTIC;https://www.youtube.com/watch?v=Uyg2QR1WAq8;reps;no
+CO13;Peso corporal;Extensión lumbar;Back Extension (Hyperextension);Lumbar;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Hyperextensions_Back_Extensions;reps;no
+CO14;Peso corporal;Superman;Superman;Lumbar;corporal;2;Children's Hospital Colorado;https://www.youtube.com/watch?v=J9zXkxUAfUA;reps;no
+CO15;Peso corporal;Plancha;Plank;Abdomen;corporal;1;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Plank;tiempo;no
+CO16;Peso corporal;Plancha lateral;Side Plank;Abdomen;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Side_Bridge;tiempo;si
+CO17;Peso corporal;Crunch;Crunch;Abdomen;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Crunches;reps;no
+CO18;Peso corporal;Crunch inverso;Reverse Crunch;Abdomen;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Reverse_Crunch;reps;no
+CO19;Peso corporal;Crunch bicicleta;Bicycle Crunch;Abdomen;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Air_Bike;reps;no
+CO20;Peso corporal;Abdominal completo;Sit Up;Abdomen;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Sit-Up;reps;no
+CO21;Peso corporal;Elevación de piernas tumbado;Lying Leg Raise;Abdomen;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Flat_Bench_Lying_Leg_Raise;reps;no
+CO22;Peso corporal;Giro ruso;Russian Twist (Bodyweight);Abdomen;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Russian_Twist;reps;no
+CO23;Peso corporal;Dead bug;Dead Bug;Abdomen;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dead_Bug;reps;no
+CO24;Peso corporal;Rueda abdominal;Ab Wheel;Abdomen;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Ab_Roller;reps;no
+CO25;Peso corporal;Escaladores;Mountain Climber;Cuerpo entero;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Mountain_Climbers;reps;no
+CO26;Peso corporal;Burpees;Burpee;Cuerpo entero;corporal;1;CrossFit;https://www.youtube.com/watch?v=auBLPXO8Fww;reps;no
+CO27;Peso corporal;Salto al cajón;Box Jump;Cuádriceps;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Front_Box_Jump;reps;no
+CO28;Peso corporal;Comba;Jump Rope;Cuerpo entero;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Rope_Jumping;tiempo;no
+CA01;Calistenia;Dominadas;Pull Up;Espalda;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Pullups;reps;no
+CA02;Calistenia;Dominadas supinas;Chin Up;Espalda;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Chin-Up;reps;no
+CA03;Calistenia;Dominadas agarre ancho;Wide Pull Up;Espalda;corporal;2;OPEX Fitness;https://www.youtube.com/watch?v=7IV729pBFUc;reps;no
+CA04;Calistenia;Dominadas con goma;Pull Up (Band);Espalda;asistido;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Band_Assisted_Pull-Up;reps;no
+CA05;Calistenia;Dominadas con lastre;Pull Up (Weighted);Espalda;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Weighted_Pull_Ups;reps;no
+CA06;Calistenia;Dominadas negativas;Negative Pull Up;Espalda;corporal;2;Calixpert;https://www.youtube.com/watch?v=3w8Pnbl70SQ;reps;no
+CA07;Calistenia;Dominadas escapulares;Scapular Pull Ups;Espalda;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Scapular_Pull-Up;reps;no
+CA08;Calistenia;Remo invertido;Inverted Row;Espalda;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Inverted_Row;reps;no
+CA09;Calistenia;Muscle up;Muscle Up;Cuerpo entero;corporal;2;CrossFit;https://www.youtube.com/watch?v=o69WaY_7k2c;reps;no
+CA10;Calistenia;Colgarse de la barra;Dead Hang;Antebrazo;corporal;1;Maximus Pump;https://www.youtube.com/watch?v=0HBhuaD_S7M;tiempo;no
+CA11;Calistenia;Fondos en paralelas;Triceps Dip;Tríceps;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dips_-_Triceps_Version;reps;no
+CA12;Calistenia;Fondos para pecho;Chest Dip;Pecho;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Dips_-_Chest_Version;reps;no
+CA13;Calistenia;Fondos en anillas;Ring Dips;Tríceps;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Ring_Dips;reps;no
+CA14;Calistenia;Flexiones diamante;Diamond Push Up;Tríceps;corporal;2;Marcus Filly;https://www.youtube.com/watch?v=XtU2VQVuLYs;reps;no
+CA15;Calistenia;Flexiones en pica;Pike Pushup;Hombro;corporal;2;Calixpert;https://www.youtube.com/watch?v=226O2XfevJ0;reps;no
+CA16;Calistenia;Flexiones a una mano;One Arm Push Up;Pecho;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Single-Arm_Push-Up;reps;si
+CA17;Calistenia;Flexiones haciendo el pino;Handstand Push Up;Hombro;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Handstand_Push-Ups;reps;no
+CA18;Calistenia;Pino;Handstand Hold;Hombro;corporal;1;OPEX Fitness;https://www.youtube.com/watch?v=nDY1jlI8k6U;tiempo;no
+CA19;Calistenia;L-sit;L-Sit Hold;Abdomen;corporal;1;Live Lean TV Daily Exercises;https://www.youtube.com/watch?v=SSObIetKzoE;tiempo;no
+CA20;Calistenia;Front lever;Front Lever Hold;Espalda;corporal;1;CHRIS HERIA;https://www.youtube.com/watch?v=5g8-sj-8snc;tiempo;no
+CA21;Calistenia;Bandera del dragón;Dragon Flag;Abdomen;corporal;2;Coach Myers;https://www.youtube.com/watch?v=U5pviWt7sMo;reps;no
+CA22;Calistenia;Elevación de piernas colgado;Hanging Leg Raise;Abdomen;corporal;2;Zack Henderson;https://www.youtube.com/watch?v=EYe6dc_i4L0;reps;no
+CA23;Calistenia;Rodillas al pecho en paralelas;Knee Raise Parallel Bars;Abdomen;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Knee_Hip_Raise_On_Parallel_Bars;reps;no
+CA24;Calistenia;Pies a la barra;Toes to Bar;Abdomen;corporal;2;CrossFit;https://www.youtube.com/watch?v=xX9Hzi7Onnw;reps;no
+CA25;Calistenia;Sentadilla a una pierna;Pistol Squat;Cuádriceps;corporal;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Kettlebell_Pistol_Squat;reps;si
+CA26;Calistenia;Curl nórdico;Nordic Hamstrings Curls;Femoral;corporal;2;The Kneesovertoesguy;https://www.youtube.com/watch?v=6NCN6kOagfY;reps;no
+MP22;Máquina de placas;Glúteos;;Glúteo;maquina;2;free-exercise-db;https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Thigh_Abductor;reps;no
+CO29;Peso corporal;Piernas lado a lado;;Abdomen;corporal;2;AFPT;https://www.youtube.com/watch?v=82CVqCz2Omg;reps;no
+CO30;Peso corporal;Piernas en X;;Abdomen;corporal;2;Seated In and Out (movimiento base, sin mancuerna);https://www.youtube.com/watch?v=J1QHmMKEklw;reps;no
+CA27;Calistenia;Posición de rana;Frog Stand;Hombro;corporal;1;School of Calisthenics;https://www.youtube.com/watch?v=fAg1ZlngaMo;tiempo;no
+CA28;Calistenia;Planche agrupada;Tuck Planche;Hombro;corporal;1;YouTube;https://www.youtube.com/watch?v=YHkHgJOAe9A;tiempo;no
+CA29;Calistenia;Planche con piernas abiertas;Straddle Planche;Hombro;corporal;2;Power Monkey Fitness;https://www.youtube.com/watch?v=2qWMe_2rlFk;tiempo;no
+CA30;Calistenia;Planche;Full Planche;Hombro;corporal;1;YouTube;https://www.youtube.com/watch?v=Cr15kC3-Kdw;tiempo;no
+CA31;Calistenia;Flexiones pseudo planche;Pseudo Planche Push Up;Pecho;corporal;2;YouTube;https://www.youtube.com/watch?v=C-SML6xnVkI;reps;no
+CA32;Calistenia;Flexiones arqueras;Archer Push Up;Pecho;corporal;2;YouTube;https://www.youtube.com/watch?v=wJKLatFY-aU;reps;si
+CA33;Calistenia;Front lever agrupado;Tuck Front Lever;Espalda;corporal;1;Power Monkey Fitness;https://www.youtube.com/watch?v=BDYs4d0-dbs;tiempo;no
+CA34;Calistenia;Vuelta atrás en la barra;Skin The Cat;Espalda;corporal;2;Power Monkey Fitness;https://www.youtube.com/watch?v=mqZDdpFh1gA;reps;no
+CA35;Calistenia;Back lever;Back Lever;Espalda;corporal;2;Power Monkey Fitness;https://www.youtube.com/watch?v=I5pStn4M6AU;tiempo;no
+CA36;Calistenia;Bandera humana con piernas abiertas;Straddle Human Flag;Abdomen;corporal;1;YouTube;https://www.youtube.com/watch?v=5PA4zMBwzZo;tiempo;si
+CA37;Calistenia;Bandera humana;Human Flag;Abdomen;corporal;1;YouTube;https://www.youtube.com/watch?v=TF9XhvYh_m8;tiempo;si
+CA38;Calistenia;Dominadas arqueras;Archer Pull Up;Espalda;corporal;2;YouTube;https://www.youtube.com/watch?v=Z7GdTkOEe5Y;reps;si
+CA39;Calistenia;Dominadas en L;L-Sit Pull Up;Espalda;corporal;2;Live Lean TV Daily Exercises;https://www.youtube.com/watch?v=e2sYm4mXAOc;reps;no
+CA40;Calistenia;Dominadas al pecho;Chest To Bar Pull Up;Espalda;corporal;2;OPEX Fitness;https://www.youtube.com/watch?v=QNfFgEk3KfU;reps;no
+CA41;Calistenia;Sentadilla camarón;Shrimp Squat;Cuádriceps;corporal;2;OPEX Fitness;https://www.youtube.com/watch?v=4qMLnvW9rq8;reps;si
+CA42;Calistenia;Elevación de rodillas colgado;Hanging Knee Raise;Abdomen;corporal;2;CrossFit;https://www.youtube.com/watch?v=lW4onyuCkzA;reps;no
