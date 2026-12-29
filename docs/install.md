@@ -14,14 +14,14 @@ You need Luma3DS and FBI. [The guide for your console](https://3ds.hacks.guide) 
 
 1. Put the SD card in your computer and copy `bigtrain.cia` into the `cias` folder. Create the folder if it isn't there.
 2. Put the card back in the console and open FBI. Go to SD, then `cias`, choose the file and select **Install CIA**.
-3. Go to the HOME menu and open Training Academy.
+3. Go to the HOME menu and open Training Academy 3DS.
 
 The first start takes longer because the app is preparing your files. Don't switch the console off.
 
 ## If you don't have FBI, or it shows an error
 
 1. Copy `bigtrain.3dsx` into the `3ds` folder of the SD card. Copy only the file, never a folder.
-2. Open Homebrew Launcher and choose **Training Academy**.
+2. Open Homebrew Launcher and choose **Training Academy 3DS**.
 
 It is the same app and it reads the same training.
 

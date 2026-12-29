@@ -7,7 +7,7 @@
 
 ## 1.0 · in preparation
 
-- New name: Training Academy.
+- New name: Training Academy 3DS.
 - Calisthenics days: every minute on the minute, ladders and circuits.
 - Weekly cards to share with your coach, opened on the phone with a code.
 - Two minigames: Plate tower and Blind hold.
