@@ -178,6 +178,24 @@ Everything stays on your SD card, in files you can open in Excel, Numbers or Goo
 > [!WARNING]
 > Never delete or replace the `3ds/bigtrain` folder. Your training lives there.
 
+<h2><img src="assets/en/h-community.png" height="46" alt="Open to the community"></h2>
+
+This app grows with ideas from people who train. You can help in two ways.
+
+### Suggestion box
+
+Tell me what you miss, what gets in your way or which game you would invent. You need a free GitHub account, and what you write can be read by anyone who can see this page.
+
+<p align="center">
+  <a href="../../issues/new?template=suggestion.yml"><img src="assets/en/suggestions.gif" width="100%" alt="Suggestion box: write a suggestion"></a>
+</p>
+
+[Read what others have suggested](../../issues), and add a thumbs up to the ideas you like.
+
+### The code
+
+It will be in the [`code`](code/README.md) folder from version 1.0. The map of what goes where is already there.
+
 <h2><img src="assets/en/h-help.png" height="46" alt="Good to know"></h2>
 
 - **Languages:** English and Spanish. Change it any time in Settings.

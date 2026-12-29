@@ -178,6 +178,24 @@ Todo se queda en tu tarjeta SD, en archivos que se abren con Excel, Numbers o Go
 > [!WARNING]
 > No borres ni reemplaces nunca la carpeta `3ds/bigtrain`. Ahí están tus entrenos.
 
+<h2><img src="assets/es/h-community.png" height="46" alt="Abierta a la comunidad"></h2>
+
+Esta app crece con las ideas de quien entrena. Puedes ayudar de dos formas.
+
+### Buzón de sugerencias
+
+Cuenta qué echas de menos, qué te estorba o qué juego inventarías. Hace falta una cuenta gratuita de GitHub, y lo que escribas lo puede leer cualquiera que vea esta página.
+
+<p align="center">
+  <a href="../../issues/new?template=sugerencia.yml"><img src="assets/es/suggestions.gif" width="100%" alt="Buzón de sugerencias: escribir una sugerencia"></a>
+</p>
+
+[Lee lo que han propuesto los demás](../../issues) y pon un pulgar arriba a las ideas que te gusten.
+
+### El código
+
+Estará en la carpeta [`code`](code/README.es.md) desde la versión 1.0. El mapa de lo que va en cada sitio ya está allí.
+
 <h2><img src="assets/es/h-help.png" height="46" alt="Conviene saber"></h2>
 
 - **Idiomas:** español e inglés. Se cambia cuando quieras en Ajustes.

@@ -1,0 +1,33 @@
+name: "Sugerencia"
+description: "Una idea para mejorar la app (en español)"
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Gracias por pasar por el buzón. No pongas datos personales: esto lo pueden leer otras personas."
+  - type: textarea
+    id: idea
+    attributes:
+      label: "¿Cuál es tu idea?"
+      placeholder: "Me gustaría que la app..."
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: "¿De qué parte de la app es?"
+      options:
+        - "Series y descanso"
+        - "Ejercicios y rutinas"
+        - "Calistenia"
+        - "Progreso y diario"
+        - "Minijuegos, examen y Fiesta"
+        - "Dibujos y animaciones"
+        - "Música y sonido"
+        - "Otra cosa"
+  - type: textarea
+    id: why
+    attributes:
+      label: "¿En qué te ayudaría?"
+      description: "Opcional. Aquí también puedes añadir un dibujo o una foto."

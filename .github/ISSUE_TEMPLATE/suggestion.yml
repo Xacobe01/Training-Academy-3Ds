@@ -1,0 +1,33 @@
+name: "Suggestion"
+description: "An idea to make the app better (in English)"
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for stopping by the suggestion box. Please don't include personal details: others can read this."
+  - type: textarea
+    id: idea
+    attributes:
+      label: "What is your idea?"
+      placeholder: "I would like the app to..."
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: "Which part of the app is it about?"
+      options:
+        - "Logging sets and rest"
+        - "Exercises and routines"
+        - "Calisthenics"
+        - "Progress and diary"
+        - "Minigames, exam and party"
+        - "Drawings and animations"
+        - "Music and sound"
+        - "Something else"
+  - type: textarea
+    id: why
+    attributes:
+      label: "How would it help you?"
+      description: "Optional. You can also add a drawing or a photo here."
