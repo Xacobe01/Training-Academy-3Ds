@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.gif" width="100%" alt="Big Training Academy">
+  <img src="assets/banner.gif" width="100%" alt="Training Academy">
 </p>
 
 <p align="center">

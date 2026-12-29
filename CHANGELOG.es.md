@@ -7,6 +7,7 @@
 
 ## 1.0 · en preparación
 
+- Nombre nuevo: Training Academy.
 - Días de calistenia: al minuto, en escalera y en circuito.
 - Tarjetas de la semana para tu entrenador, que se abren en el móvil con un código.
 - Dos minijuegos: Torre de discos y Pausa a ciegas.
