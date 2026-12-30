@@ -11,10 +11,10 @@ To change the language: Settings.
 
 YOUR FILES (on the SD card, folder 3ds/bigtrain; created the first time you open the app)
 File names and column headings are in Spanish.
-- rutina.txt    Your routines and exercises. Edit them in the app or on a computer; the file explains its format.
+- rutina.txt    Your routines and exercises. Edit them in the app or on a computer: see EDITING THE FILES.
 - series.csv    Every set. Opens in Excel, Numbers or Google Sheets.
 - maquinas.txt  How each machine is loaded and which weights it has. Shared by all profiles. Edit it in the app
-                (START on a machine's set) or on a computer.
+                (START on a machine's set) or on a computer: see EDITING THE FILES.
 - diario.csv    The diary.
 - tiempos.csv   How long each workout takes.
 - bloques.csv   How each block of your calisthenics days went.
@@ -36,6 +36,32 @@ tiempos-original.csv). It never deletes or changes those copies.
 For dumbbells, the weight is the two added together.
 If you rename an exercise in rutina.txt, its history stays under the old name. If you rename a routine, its days move to the
 new name.
+
+EDITING THE FILES
+You never have to: everything can be done in the app. The notes inside these two files are in Spanish, and so are the words the
+app looks for, so type them exactly as shown. Lines that start with # are notes or marks the app uses: leave them there.
+
+rutina.txt: up to 12 workouts, with up to 12 exercises each.
+   [Workout name]
+   Exercise | type | sets | reps | RIR | note | kilos x reps for each set
+   Example:  Bench press | barra | 3 | 8-12 | - | | 60x10 60x10 60x8
+- Types: barra (barbell), maquina (machine), mancuernas (two dumbbells, weight added together), mancuerna (one dumbbell),
+  kettlebell, disco (weight plate), prime (Prime machine), corporal (bodyweight), asistido (band or machine takes weight off).
+- RIR is the reps you leave in the tank: - if you don't use it.
+- The kilos for each set are optional. They only count until you have a result of your own.
+- You can add more at the end, separated by |: tiempo (the reps are seconds), por lado (per side), or the bar and its weight
+  (barra z 10).
+
+maquinas.txt: one line for each machine.
+   Exercise | type | weights | extra | empty | kilos | bars | drawing
+- Exercise: the name, exactly as in rutina.txt.
+- Type: placas (weight stack), polea (cable), discos (plates).
+- Weights: the ones it has, separated by spaces (10 15 20), or how much they go up by (cada 2,5 means every 2.5).
+- Extra: a small add-on weight, 0 if there is none. Empty: what the machine weighs with nothing on. It is shown, not added.
+- Kilos: total, or lado if you log one side only.
+- Bars, for plate machines: 1, or 2 if there is one below and one above.
+- Drawing: declinado (decline press), triceps, prensa (leg press), cuadriceps (leg extension), femoral (leg curl), abductores
+  (abductors), gluteos (glutes), jalon (pulldown), remo (row), pajaros (reverse fly), crunch, or - for none.
 
 ROUTINES
 The app comes with sample routines: change or remove them. On the workout list, at the bottom, "Create or edit routines". Up
