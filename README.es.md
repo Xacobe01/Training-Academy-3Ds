@@ -255,4 +255,4 @@ Todo el de la versión 1.0 está en la carpeta [`code`](code/README.es.md), con 
 - **Probada hasta ahora:** en un emulador configurado como la consola original de 2011. Le falta pasar la prueba en una consola de verdad.
 - **No es consejo médico.** El entrenador es un dibujo. Si algo duele, para.
 - **No oficial.** Es una app casera hecha por aficionados; Nintendo no la ha hecho, aprobado ni respaldado. Nintendo 3DS es una marca de Nintendo.
-- **Los dibujos, la música y los sonidos** se han hecho para esta app. La letra es [Fredoka](https://github.com/hafontia/Fredoka-One), con licencia SIL Open Font.
+- **Licencia:** © 2026 Xacobe01, [GPL 3.0](LICENSE). Puedes usar la app, cambiarla y compartirla. Si compartes tu versión, comparte su código con la misma licencia. Cubre también los dibujos, la música y los sonidos, que se han hecho para esta app. La letra, [Fredoka](https://github.com/hafontia/Fredoka-One), conserva su licencia SIL Open Font.

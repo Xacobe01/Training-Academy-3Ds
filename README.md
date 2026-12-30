@@ -255,4 +255,4 @@ All of version 1.0 is in the [`code`](code/README.md) folder, with a map of what
 - **Tested so far:** on an emulator set up like the original 2011 console. It still has to pass its test on real hardware.
 - **Not medical advice.** The coach is a drawing. If something hurts, stop.
 - **Unofficial.** This is a fan-made homebrew app, not made, approved or supported by Nintendo. Nintendo 3DS is a trademark of Nintendo.
-- **Drawings, music and sounds** were made for this app. The typeface is [Fredoka](https://github.com/hafontia/Fredoka-One), under the SIL Open Font License.
+- **Licence:** © 2026 Xacobe01, [GPL 3.0](LICENSE). You can use the app, change it and share it. If you share your own version, share its code under the same licence. It covers the drawings, the music and the sounds too, which were made for this app. The typeface, [Fredoka](https://github.com/hafontia/Fredoka-One), keeps its SIL Open Font License.
