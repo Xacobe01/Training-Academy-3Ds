@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  <a href="../../releases/download/v1.0/training-academy-3ds-1.0.zip"><img src="assets/en/download.png" width="310" alt="Download version 1.0"></a>
+</p>
+
+<p align="center">
   <a href="video/training-academy-3ds.en.mp4"><img src="assets/en/video.gif" width="100%" alt="Play the video: Training Academy 3DS in 45 seconds"></a>
 </p>
 
@@ -23,7 +27,7 @@
 </p>
 
 <p align="center">
-  <b><a href="../../releases">Download</a></b> ·
+  <b><a href="../../releases/tag/v1.0">Version 1.0 page</a></b> ·
   <b><a href="docs/install.md">How to install</a></b> ·
   <b><a href="CHANGELOG.md">What changed</a></b>
 </p>
@@ -206,6 +210,8 @@ There is more to do with them:
 <h2><img src="assets/en/h-install.png" height="46" alt="Install"></h2>
 
 You need a 3DS or 2DS that can already run homebrew. If yours can't, start with [this guide](https://3ds.hacks.guide).
+
+**[Download version 1.0](../../releases/download/v1.0/training-academy-3ds-1.0.zip)** (zip, 32 MB) and unzip it. It has these two files. You only need one:
 
 | | On the HOME menu | From Homebrew Launcher |
 | --- | --- | --- |

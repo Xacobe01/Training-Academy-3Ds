@@ -8,6 +8,10 @@
 > [!WARNING]
 > Your training is in the `3ds/bigtrain` folder of the SD card. Never delete or replace it. New versions install on top of the old one, so don't uninstall first.
 
+## Download it
+
+**[Download version 1.0](../../../releases/download/v1.0/training-academy-3ds-1.0.zip)** (zip, 32 MB) and unzip it. It is also on the [version 1.0 page](../../../releases/tag/v1.0), under *Assets*.
+
 ## On the HOME menu
 
 You need Luma3DS and FBI. [The guide for your console](https://3ds.hacks.guide) sets up both.
