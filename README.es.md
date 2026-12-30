@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  <a href="video/training-academy-3ds.es.mp4"><img src="assets/es/video.gif" width="100%" alt="Ver el vídeo: Training Academy 3DS en 45 segundos"></a>
+</p>
+
+<p align="center">
   <img src="assets/es/home.gif" width="49%" alt="Pantalla de título e inicio">
   <img src="assets/es/rest.gif" width="49%" alt="Apuntar una serie y el descanso">
 </p>

@@ -14,6 +14,10 @@
 </p>
 
 <p align="center">
+  <a href="video/training-academy-3ds.en.mp4"><img src="assets/en/video.gif" width="100%" alt="Play the video: Training Academy 3DS in 45 seconds"></a>
+</p>
+
+<p align="center">
   <img src="assets/en/home.gif" width="49%" alt="Title screen and home menu">
   <img src="assets/en/rest.gif" width="49%" alt="Logging a set, then the rest timer">
 </p>
