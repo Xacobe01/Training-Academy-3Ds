@@ -33,6 +33,19 @@ int stackPos(const Machine *m, int w, bool *extra); // extra: lleva puesta la pe
 // El siguiente peso que se puede poner, hacia arriba (1) o hacia abajo (-1). El mismo si no hay mas.
 int nextWeight(const Exercise *e, int w, int dir);
 
+// Pesos propios: los que no salen con + y -, guardados para otras veces en pesos.txt, en la carpeta de la app y para todos los perfiles.
+// Mancuernas, kettlebells y discos sueltos son los del gimnasio y valen en todos sus ejercicios; los demas, solo en el suyo.
+// Los kilos van como en las series: en mancuernas, la suma de las dos. No tocan ninguna serie.
+#define MAX_OWN 24 // en cada lista
+typedef enum { OWN_BELLS, OWN_KETTLE, OWN_PLATE, OWN_ONE, OWN_MACHINE } OwnFor;
+typedef enum { OWN_OK, OWN_FULL, OWN_FAIL } OwnResult; // FAIL: no se ha podido escribir
+OwnFor ownFor(const Exercise *e);
+bool usualWeight(const Exercise *e, int w);      // ya sale con + y - sin guardarlo
+int ownList(const Exercise *e, int out[MAX_OWN]); // de menor a mayor
+bool ownHas(const Exercise *e, int w);
+OwnResult ownPut(const Exercise *e, int w);
+bool ownDrop(const Exercise *e, int w);
+
 // Discos. En SetRec.pins:
 //   prime    [inicio, medio, final] de un brazo
 //   barra    [un lado]

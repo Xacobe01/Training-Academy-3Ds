@@ -1230,6 +1230,7 @@ static void dConcCurl(const ArtLoad *l, float t) { // sentado, el codo contra el
     mqLeg(hip, (P2){101, 68}, (P2){96, 82}, 0);
     mqArm(sh, (P2){90, 50}, (P2){99, 62}); // la otra mano, en su rodilla
 }
+#include "dib_remo_muneca.h"
 static void dHack(const ArtLoad *l, float t) { // t: 1 arriba. El respaldo resbala por los railes; los pies, quietos en la plataforma
     const float gy = 114, A = -128, N = -38; // el eje del cuerpo y la perpendicular
     P2 B = {150, 106}, an = mqPolar(B, 9, N), hip = mqPolar(B, 20 + 17.5f * t, A), sh = mqPolar(hip, 26, A), hd = mqPolar(sh, 18, A);
@@ -1661,7 +1662,7 @@ void artIcon(const char *code, float x, float y) {
 }
 
 typedef enum { A_NONE, A_WALK, A_NECK, A_ROLL, A_CATCOW, A_SEATLEG, A_PULLUP, A_INVROW, A_BENCH, A_CALF, A_ICURL, A_PREACH, A_TUCK_SIDE, A_TUCK_X, A_MACH, A_DIP, A_PUSH, A_PIKE, A_HAND, A_HANGLEG, A_KNEES, A_MUSCLE, A_LEVER, A_LSIT, A_DRAGON, A_PISTOL, A_NORDIC, A_LPULL, A_SHRIMP, A_ARCHER, A_FROG, A_PLANCHE, A_CAT, A_BACKLEV, A_FLAG, A_SQUAT, A_DEAD, A_SUMO, A_CURLF, A_CURLS, A_LATERAL, A_OVER, A_ROW, A_HINGE, A_ROW1, A_CABLEC, A_CROSS, A_PEC, A_CHEST, A_BRIDGE, A_LUNGE, A_BULGAR, A_PLANK, A_CRUNCH, A_SKULL, A_OVEXT, A_FLY, A_LYCURL, A_SHMACH, A_CALFM, A_FACEP, A_SWING, A_GENERAL,
-    A_ROWM, A_RFLY, A_CABLEO, A_ARMM, A_BDIP, A_CONC, A_HACK, A_STCURL, A_THRUST, A_KICKM, A_SCALF, A_CCRUNCH, A_SDOWN, A_LATM, A_CLAT, A_SHRUG, A_UPRIGHT, A_FRAISE, A_SPLANK, A_TWIST, A_KICKB, A_PULLO, A_STEP, A_BEXT, A_LRAISE, A_WHEEL, A_BURPEE } Art;
+    A_ROWM, A_RFLY, A_CABLEO, A_ARMM, A_BDIP, A_CONC, A_HACK, A_STCURL, A_THRUST, A_KICKM, A_SCALF, A_CCRUNCH, A_SDOWN, A_LATM, A_CLAT, A_SHRUG, A_UPRIGHT, A_FRAISE, A_SPLANK, A_TWIST, A_KICKB, A_PULLO, A_STEP, A_BEXT, A_LRAISE, A_WHEEL, A_BURPEE, A_INCROW, A_WRIST } Art;
 typedef enum { M_REP, M_NEG, M_HANG, M_CALF, M_TUCK, M_TUCK2, M_DIP, M_HOLD, M_FLAG, M_NORDIC, M_LPULL, M_CAT, M_ALT, M_ZOT, M_LUNGE, M_SWING, M_BURPEE, M_STILL, M_WALK, M_NECK, M_ROLL, M_COW, M_MARCH, M_ANKLE } Move;
 #define MV(m, v) ((m) << 4 | (v))
 // Que dibujo usa cada ejercicio, con que cambio y a que ritmo.
@@ -1702,9 +1703,9 @@ static const struct { char code[5]; u8 art, var, move; } ARTS[] = {
     // Los de «Durante el dia» que no estan en el catalogo
     {"MO01", A_WALK, 0, M_WALK}, {"MO02", A_NECK, 0, M_NECK}, {"MO03", A_ROLL, 0, M_ROLL}, {"MO04", A_CATCOW, 0, M_COW}, {"MO05", A_SEATLEG, 0, M_MARCH}, {"MO06", A_SEATLEG, 1, M_ANKLE},
     // Los que aun no tienen dibujo propio: el aparato y el musculo
-    {"BA30", A_GENERAL, MU_FORE, M_STILL}, {"BA31", A_GENERAL, MU_ALL, M_STILL},
+    {"BA30", A_WRIST, 0, M_CALF}, {"BA31", A_GENERAL, MU_ALL, M_STILL},
     {"BA32", A_GENERAL, MU_ALL, M_STILL}, {"BA33", A_GENERAL, MU_ALL, M_STILL},
-    {"MA16", A_GENERAL, MU_BACK, M_STILL}, {"MA17", A_GENERAL, MU_BACK, M_STILL},
+    {"MA16", A_INCROW, 0, M_REP}, {"MA17", A_GENERAL, MU_BACK, M_STILL},
     {"MA35", A_GENERAL, MU_ABS, M_STILL},
     {"MA36", A_GENERAL, MU_ALL, M_STILL}, {"KD02", A_GENERAL, MU_ALL, M_STILL}, {"KD03", A_GENERAL, MU_ALL, M_STILL}, {"KD04", A_GENERAL, MU_ALL, M_STILL}, {"KD05", A_GENERAL, MU_DELT, M_STILL},
     {"KD06", A_GENERAL, MU_ALL, M_STILL}, {"KD07", A_GENERAL, MU_DELT, M_STILL}, {"KD08", A_GENERAL, MU_CHEST, M_STILL},
@@ -1816,6 +1817,8 @@ void artDraw(const char *code, float x, float y, const ArtLoad *l, int f) {
     case A_CABLEO: bodyAt(x, y, 0.721f, NULL); bodyShift(22); dCableOver(l, t); break;
     case A_ARMM: bodyShift(-14); dArmMach(var, l, t); break;
     case A_BDIP: bodyShift(8); dBenchDip(1 - t); break;
+    case A_INCROW: bodyAt(x, y, 0.95f, NULL); bodyShift(10); dInclineRow(l, t); break;
+    case A_WRIST: bodyShift(8); dWristCurl(l, t); break;
     case A_CONC: bodyShift(6); dConcCurl(l, t); break;
     case A_HACK: bodyAt(x, y, 0.78f, NULL); bodyShift(14); dHack(l, 1 - t); break;
     case A_STCURL: bodyAt(x, y, 0.815f, NULL); bodyShift(-8); dStandCurl(l->other, l, t); break;

@@ -881,6 +881,75 @@ def flexiones():
     return s, 'una vez'
 
 
+def medalla():
+    """Record en mitad del entreno: redoble y tres acordes que suben, con trompetas y platillo."""
+    s = Song(144, 2)
+    for text, vol, pan in (("r:.5 C6':.5 D6':.5 E6>:2 r:.5 | r:4", .34, -.3), ("r:.5 A5':.5 B5':.5 G5>:2 r:.5 | r:4", .26, .35), ("r:.5 F5':.5 G5':.5 C5>:2 r:.5 | r:4", .2, 0)):
+        s.line(0, text, trumpet, vol, pan)
+    s.line(0, "r:1.5 G6:.25 C7:.25 E7:1.5 r:.5 | r:4", glock, .16, .5)
+    for t, n, d in ((.5, 'F2', .4), (1, 'G2', .4), (1.5, 'C2', 1.8)):
+        s.note(0, t, slap, midi(n), d, .5)
+    for m, p in zip(voicing('C', 57), (-.8, .8, -.8)):
+        s.note(0, 1.5, strings, m, 1.9, .1, p)
+    s.beat(0, 'xXx.x.X.........', 'snare', .3)
+    s.beat(0, '..x.x.X.........', 'kick', .5)
+    s.beat(0, '......x.........', 'crash', .22, .4)
+    return s, .84
+
+
+def logro():
+    """Logro desbloqueado: campanitas que bajan y saltan arriba, con un brillo que se apaga. Nada de metales ni redoble."""
+    s = Song(120, 2)
+    s.line(0, "C7':.25 G6':.25 E7:2.5 r:1 | r:4", glock, .4, -.2)
+    s.line(0, "C6':.25 G5':.25 E6:1 r:2.5 | r:4", marimba, .45, .25)
+    for k in range(8):  # brillo
+        s.note(0, .75 + k * .25, xylo, midi(('G7', 'E7', 'C8', 'G7')[k % 4]), .2, .17 * .8 ** k, .7 if k % 2 else -.7)
+    for i, m in enumerate(voicing('Cmaj7', 57)):
+        s.note(0, .5 + i * .03, nylon, m, 2, .26, .5)
+        s.note(0, .5, strings, m, 2.2, .06, -.8 if i % 2 else .8)
+    s.note(0, .5, upright, midi('C3'), 1.5, .4)
+    s.beat(0, '..x.x.x.o.......', 'tamb', .1, .6)
+    return s, .8
+
+
+def logros():
+    """Pantalla de logros: la sala de trofeos. Solemne pero alegre; empieza con las tres notas que suben del record y la
+    campanita contesta con las del logro."""
+    s = Song(104, 16)
+    ch = 'C Em7 F G Am7 F Dm7,G7 C F G Em7 Am7 Dm7 G7 C,F G7'
+    a = ("C5:.5 D5:.5 E5:2 G5:1 | B5:1.5 A5:.5 G5:2 | A5:1 C6:1 F5:1 A5:1 | G5:2.5 r:.5 G5':.5 A5':.5 |"
+         "C6:1.5 B5:.5 A5:1 E5:1 | F5:1 A5:1 C6:2 | D6:1 C6:1 B5:1 D6:1 | C6:3 r:1")
+    b = ("A5:1.5 C6:.5 F6:2 | D6:1.5 B5:.5 G5:2 | G5:1 B5:1 E6:1 D6:1 | C6:2 A5:1 r:1 |"
+         "F5:1 A5:1 D6:1 C6:1 | B5:1.5 D6:.5 G6:2 | E6:1 G5:1 A5:1 C6:1 | D6:1 B5:1 G5:1 r:1")
+    s.line(0, a, trumpet, .25, -.25)
+    s.line(0, a, rhodes, .2, .3)
+    s.line(8, b, trumpet, .2, -.35, -12)
+    s.line(8, b, melodica, .24, .25)
+    for bar, t, notes in ((3, 1.5, 'D7 B6 G6'), (7, 1.5, 'C7 G6 E7'), (11, 2, 'C7 A6 E7'), (15, 2.5, 'D7 B6 G7')):
+        for k, n in enumerate(notes.split()):
+            s.note(bar, t + k * .25, glock, midi(n), .2 if k < 2 else .9, .26, .5)
+    for bar, at, d, c in each(ch):
+        r, f = low(c, 33)
+        s.note(bar, at, upright, r, .9, .44)
+        s.note(bar, at + d / 2, upright, f, .7, .34)
+        if d == 4:
+            s.note(bar, 3.5, upright, r + 12, .3, .24)
+        v = voicing(c, 55)
+        for k in range(int(d * 2)):  # arpa de guitarra
+            s.note(bar, at + k / 2, nylon, v[(0, 1, 2, 3, 2, 1, 2, 3)[k] % len(v)] + (12 if bar >= 8 and k % 4 == 3 else 0), .5, .2, .6 if k % 2 else -.6)
+        for m, p in zip(v, (-.8, .8, -.8, .8)):
+            s.note(bar, at, strings, m, d * .95, .05 if bar < 8 else .065, p)
+    for bar in range(16):
+        end = bar % 8 == 7
+        s.beat(bar, 'x.......x.......', 'kick', .32)
+        s.beat(bar, 'x...............', 'tom', .16, -.3)
+        s.beat(bar, '....x..ox.x.x...' if not end else '....x..oxoxoxoXX', 'brush', .17, .2)
+        s.beat(bar, '..x...x...x...x.', 'tamb', .07, -.6)
+        if bar in (0, 8):
+            s.beat(bar, 'x...............', 'crash', .1, .4)
+    return s, None
+
+
 def level(x, rms, peak=.95):
     """Mismo volumen para todas; solo se redondean los golpes que pasan de .7."""
     x = x * (rms / np.sqrt(np.mean(x ** 2)))
@@ -913,8 +982,8 @@ def save(name, x, intro, listen):
             w.writeframes(pcm.tobytes())
 
 
-SONGS = titulo, rutinas, entreno, final, arcade, accion, cabeza, presenta, resultado, record, crear, diario, flexiones
-LEVELS = .15, .13, .16, .15, .15, .16, .115, .16, .15, .16, .14, .11, .135
+SONGS = titulo, rutinas, entreno, final, arcade, accion, cabeza, presenta, resultado, record, crear, diario, flexiones, medalla, logro, logros
+LEVELS = .15, .13, .16, .15, .15, .16, .115, .16, .15, .16, .14, .11, .135, .14, .12, .13
 
 
 def make(fn, rms, listen):

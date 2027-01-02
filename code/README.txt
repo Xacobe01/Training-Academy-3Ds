@@ -1,10 +1,11 @@
-TRAINING ACADEMY 3DS (version 1.0)
+TRAINING ACADEMY 3DS (version 1.1)
 A gym app for Nintendo 3DS. Español: LEEME.txt
 
 INSTALL
 1. You need a 3DS or 2DS that can already run homebrew (guide: https://3ds.hacks.guide).
 2. Pick one of the two; both read the same data:
-   - bigtrain-1.0.cia: copy it to the SD card and install it with FBI. The app appears on the HOME Menu.
+   - bigtrain-1.1.cia: copy it to the SD card and install it with FBI. The app appears on the HOME Menu. The "iconos" folder
+     has five more, which are the same app with a different icon. Install only one.
    - bigtrain.3dsx: copy it into the "3ds" folder on the SD card and open it from Homebrew Launcher.
 3. Never delete or replace the 3ds/bigtrain folder: your workouts are there.
 To change the language: Settings.
@@ -15,6 +16,9 @@ File names and column headings are in Spanish.
 - series.csv    Every set. Opens in Excel, Numbers or Google Sheets.
 - maquinas.txt  How each machine is loaded and which weights it has. Shared by all profiles. Edit it in the app
                 (START on a machine's set) or on a computer: see EDITING THE FILES.
+- pesos.txt     The weights you saved with "Other weight". Shared by all profiles.
+- hoy.txt       What you change in a workout just for that day.
+- logros.txt    The achievements it has already shown you. They are earned from series.csv, not from this file.
 - diario.csv    The diary.
 - tiempos.csv   How long each workout takes.
 - bloques.csv   How each block of your calisthenics days went.
@@ -68,7 +72,13 @@ The app comes with sample routines: change or remove them. On the workout list, 
 to 12, with exercises from a catalogue of 207. Each has a card: how to do it, what it works and what to avoid. During a
 workout, open the card with R on the map or with "?" on a set. Removing a routine or exercise doesn't erase what you've done.
 
+CHANGING YOUR WORKOUT AS YOU GO
+On the workout map, the + at the end adds an exercise, and Edit (Y) changes the ones you have. It counts only for that day:
+when you finish, the app asks whether to save it to the routine. You can also do more sets than planned.
+
 SETS AND REST
+If + and - don't reach your weight, tap the number: "Other weight" opens a keypad and can save it for next time.
+If you log a weight far above your best, the app asks first, in case it's a mistake.
 Timed exercises have a stopwatch: five seconds to get in place, and any button stops it. You can correct the seconds before
 saving them. Saving a set starts the rest: 90 seconds, changed with -15 and +15 on that screen. When you close the lid the
 console sleeps, as with any game: time keeps counting, but there is no alert until you open it.
@@ -104,6 +114,11 @@ YOUR STRENGTH
 In Progress, X opens your strength month by month. The first month is 100 and the rest are compared with it, counting only
 exercises you had done before. Y shows it by muscle. Timed exercises don't count.
 
+MEDALS, ACHIEVEMENTS AND LEVEL
+Beating a record for weight, reps or seconds earns a medal on the spot. Workouts, records and achievements give experience,
+which raises your level and rank. In Progress, Y opens the achievements: your level, the general ones and those for each
+exercise. What you had logged with earlier versions counts too.
+
 MINIGAMES
 From the main menu, or with X while you rest between sets: you get one that fits in the rest, and left and right change it.
 When the rest ends, an alert sounds, the game closes and it's time for your set. START pauses. The physical test (X in
@@ -111,6 +126,10 @@ Minigames) is a set of 20-second trials and gives its score in kilos.
 Y dresses your character: medals unlock prizes. Party (the last tile) is for several people on one console: Tug of war and
 Blind hold, two at a time; Relay and Plate tower, 2 to 6 taking turns. Party saves nothing.
 Records belong to each profile.
+
+THEMES
+In Settings, "Theme" changes the look of the app: the original, neighborhood gym, commercial gym, calisthenics park, home gym
+or school gym. Each profile picks its own. The icon on the HOME Menu doesn't change with the theme.
 
 MUSIC
 Each part of the app has its own tune. Change the volume in Settings. If there is no sound, the file 3ds/dspfirm.cdc is

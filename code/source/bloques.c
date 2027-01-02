@@ -293,6 +293,12 @@ void nuStep(NumRow r, int d) {
     if (r.what == NR_REPS) fill(e, e->timed ? clampI(asked(e, 1) + 5 * d, 5, e->fmt == FM_CIRC ? 300 : e->every * 60) : clampI(asked(e, 1) + d, 1, 99), kg(e));
     else fill(e, asked(e, 1), clampI(nextWeight(e, kg(e), d), 0, 99900));
 }
+void nuWeight(int i, int w) {
+    Exercise *e = &nu.ex[i];
+    if (i < 0 || i >= nu.n) return;
+    w = clampI(w, 0, 99900);
+    if (e->fmt == FM_LADDER) climb(e, e->sets / e->every, e->every, w); else fill(e, asked(e, 1), w);
+}
 bool nuPut(void) {
     int was = nu.at < 0 ? 0 : blockLen(&ruWork, nu.at), at = nu.at < 0 ? ruWork.n : nu.at;
     if (!nu.n || ruWork.n - was + nu.n > MAX_EX) return false;

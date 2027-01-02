@@ -5,6 +5,7 @@
 #include "textos.h"
 
 #define MAX_ROUTINES 12
+#define MAX_KG 99900 // centesimas: lo mas que se lee de una rutina
 #define MAX_EX 12
 #define NAME_LEN 48
 #define NDISC 7
@@ -74,7 +75,7 @@ typedef struct {
     char with[MAX_GROUP - 1][NAME_LEN]; // los demas ejercicios del bloque, como en exKey
 } BlockRec;
 
-typedef struct { int step, bar, music, sfx, rest, lang, given, tuned; } Settings; // tuned: ya se le ha preguntado si la quiere por bloques; given: ya no hay que ofrecerle la rutina nueva; centesimas de kg; volumen de 0 a 100; segundos de descanso; -1, el idioma de la consola
+typedef struct { int step, bar, music, sfx, rest, lang, given, tuned; char theme[12]; } Settings; // theme: la clave de tema.c, vacia con el original. // tuned: ya se le ha preguntado si la quiere por bloques; given: ya no hay que ofrecerle la rutina nueva; centesimas de kg; volumen de 0 a 100; segundos de descanso; -1, el idioma de la consola
 // bar: la unica que habia en Ajustes antes de la 0.9. Vale para los ejercicios sin barra elegida
 
 #define MAX_PROFILES 6
@@ -82,6 +83,13 @@ typedef struct { int id; char name[NAME_LEN]; } Person;
 
 extern const int DISC[NDISC];
 extern Routine routines[MAX_ROUTINES];
+// El entreno r tal como se hace ese dia: la rutina, o lo que se cambio solo para ese dia (hoy.txt). Todo lo que cuenta series pregunta aqui.
+Routine *planOf(int day, int r);
+bool planChanged(int day, int r);                   // ese dia no es como la rutina: al acabar se pregunta
+bool planFit(int day, int r, Routine *q);           // arregla q para que no quite nada ya hecho; false si no cabe o repite un ejercicio
+bool sameExercise(const Exercise *a, const Exercise *b);
+int lastDone(int day, const char *routine, const char *key); // hasta que serie se ha llegado
+bool planPut(int day, int r, const Routine *q);     // lo guarda, pasado por planFit. false: no cabe o no se ha podido guardar, y todo sigue igual
 extern int nRoutines;
 extern SetRec *sets;
 extern int nSets;
@@ -166,8 +174,11 @@ int weekTrainings(int start);
 int routineIndex(const char *name);              // -1 si no esta en rutina.txt
 int dayRoutines(int day, const char *out[], int max); // entrenos distintos de ese dia, tal como se guardaron
 typedef struct { int days, sets, secs, by[MAX_ROUTINES]; double vol; } Totals; // by: dias de cada rutina
+void dataTouched(int day);                       // ha cambiado algo de ese dia que cuenta para los logros; 0, todo
+int dataChanged(void);                           // el primer dia que ha cambiado desde la ultima vez que se pregunto; INT_MAX, nada
 Totals totals(int from, int to);                 // de from a to, sin contar to
 int weekStreak(int today);                       // semanas seguidas con algun entreno; la actual cuenta si ya hay
+int leftHalf(int day, int r);                       // series hechas de un entreno a medias; 0 si no lo hay, esta completo o se finalizo a mano
 int nextRoutine(int today);
 int pinsTotal(const Pins *p);
 int pinTotal(const Pins *p, int pin);
@@ -177,6 +188,7 @@ int platesPerSide(int side, int count[NDISC]); // devuelve lo que no se puede ca
 int exerciseNames(const char *out[], int max); // los que tienen series, del mas reciente al mas antiguo
 int exerciseHistory(const char *ex, SetRec **out, int max);
 const Exercise *findExercise(const char *name);
+const Exercise *exerciseOf(const SetRec *s); // el de su rutina, o el que mas se le parece
 double setVolume(const SetRec *r);              // kg x reps
 
 #include "carga.h"
@@ -227,6 +239,9 @@ bool diaryPending(void);
 bool diaryFlush(void);
 int diaryFirst(void);              // el primer dia apuntado; -1, ninguno
 int diaryCount(const Diary *d);
+typedef struct { int i, kg; } WeightAt; // kg: centesimas; 0, no hay ninguno
+WeightAt weightStart(void);
+int weightOn(WeightAt *w, int day);
 
 // Lo hecho durante el dia (extras.csv), aparte de los entrenos: no cuenta para marcas, fuerza ni rutinas.
 typedef struct { int day; char code[6]; bool late; int total /*reps, segundos o minutos; 0, quitado*/, taps /*un toque, una serie*/; } Extra;

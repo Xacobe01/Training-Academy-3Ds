@@ -89,7 +89,7 @@ static void top(void) {
     float fl = FLOOR + cam;
     // la pared: marcas de altura cada cinco discos
     for (int i = 5; i < MAXD; i += 5) { float q = fl - i * HD; if (q < 30 || q > 214) continue; for (int k = 0; k < 9; k++) rect(118 + k * 19, q - 1, 9, 2, C2D_Color32(142, 94, 56, 90)); textf(F13, 112, q - 9, R, SOFT, "%d", i); }
-    if (fl < 240) { rect(0, fl - 1, 400, 2, INK); rect(0, fl + 1, 400, 215 - fl > 0 ? 215 - fl : 0, RGB(222, 172, 96)); }
+    if (fl < 240) { rect(0, fl - 1, 400, 2, INK); rect(0, fl + 1, 400, 215 - fl > 0 ? 215 - fl : 0, th->gym); }
     // la plataforma de quien juega sube con la torre
     float py = 190 + 1.5f * sinf(tick * 0.05f) * clamp01(cam / 20);
     for (int s = -1; s <= 1; s += 2) { line(45 + s * 33, 26, 45 + s * 33, py, 4, INK); line(45 + s * 33, 26, 45 + s * 33, py, 1.8f, TRACK); }
@@ -103,7 +103,7 @@ static void top(void) {
     // la cuerda, el gancho y el disco
     float hx = hangX() - camX, hyy = HANGY - 30;
     float up = st == HANG ? (1 - ease(clamp01(age / (float)NEWT))) * -86 : 0;
-    line(200, 10, hx, hyy + up, 5, INK); line(200, 10, hx, hyy + up, 2.4f, RGB(206, 158, 92));
+    line(200, 10, hx, hyy + up, 5, INK); line(200, 10, hx, hyy + up, 2.4f, th->gymL);
     disc(hx, hyy + up, 6.5f, INK); disc(hx, hyy + up, 4, SUN);
     if (st == HANG) {
         float w = width(cur) / 2 - 8;

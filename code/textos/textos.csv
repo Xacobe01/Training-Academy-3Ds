@@ -1570,3 +1570,327 @@ EXP_EN_MARCHA;1.0;Tu entreno de hoy saldrá cuando lo finalices;Today's workout 
 PIE_DIA;1.0;Día;Day;13;
 PIE_TIPO;1.0;Tipo;Type;13;
 PIE_PARTE;1.0;Parte;Section;13;
+TM_TEMA;1.1;Tema;Theme;13;60
+TM_TITULO;1.1;Elige el tema;Choose a theme;16;200
+TM_PONER;1.1;Poner;Use it;20;120
+TM_YA;1.1;Es el que llevas;Already in use;20;204
+TM_ES_ESTE;1.1;Puesto;In use;13;70
+TM_PUESTO;1.1;Tema cambiado. Es solo para tu perfil.;Theme changed. It only affects your profile.;16;
+TM_ORIGINAL;1.1;Original;Original;20;250
+TM_ORIGINAL_L;1.1;La academia de siempre;The academy you know;16;304
+TM_BARRIO;1.1;Barrio;Neighborhood;16;115
+TM_BARRIO_L;1.1;Gimnasio de barrio: metal, ladrillo y hierro;Neighborhood gym: metal, brick and iron;16;304
+TM_COMERCIAL;1.1;Comercial;Big chain;16;115
+TM_COMERCIAL_L;1.1;Gimnasio comercial: plástico, goma y luces;Big-chain gym: plastic, rubber and lights;16;304
+TM_PARQUE;1.1;Calistenia;Outdoors;16;115
+TM_PARQUE_L;1.1;Parque de calistenia, con buen tiempo;Calisthenics park, in good weather;16;304
+TM_CASA;1.1;En casa;At home;16;115
+TM_CASA_L;1.1;Gimnasio de casa: garaje, goma y madera;Home gym: garage, rubber and wood;16;304
+TM_INSTITUTO;1.1;Instituto;School;16;115
+TM_INSTITUTO_L;1.1;Educación física, en el polideportivo;PE class, in the school sports hall;16;304
+EE_ANADIR;1.1;Añadir;Add;13;76
+EE_EDITAR;1.1;Editar;Edit;13;50
+EE_SERIE;1.1;+ Serie;+ Set;16;70
+EE_DE_MAS;1.1;Serie %d, de más;Extra set, no. %d;20;171
+EE_HOY;1.1;Entreno de hoy;Today's workout;16;144
+EE_HECHAS;1.1;%d de %d hechas · ;%d of %d done · ;13;120
+EE_EMPEZADO;1.1;Empezado · ;Started · ;13;90
+EE_ANADIR_HOY;1.1;Añadir a hoy;Add to today;20;246
+EE_ANADIDO;1.1;Añadido solo para hoy;Added just for today;16;300
+EE_TODO;1.1;¡Todo hecho!;All done!;20;240
+EE_SOLO_EN;1.1;Se finaliza solo en %d s;Finishes by itself in %d s;13;220
+EE_SIGUE_EN;1.1;Si no eliges, sigues en %d s;If you don't pick, you keep going in %d s;13;236
+EE_OTRA;1.1;Otra serie de este;One more set;16;200
+EE_OTRA_V2;1.1;Otra serie;One more set;13;84
+EE_OTRO;1.1;Añadir un ejercicio;Add an exercise;16;200
+EE_BLOQUE;1.1;Añadir un bloque;Add a block;16;200
+EE_GUARDAR;1.1;¿Lo guardo en %s?;Save it to %s?;16;236
+EE_SOLO_HOY;1.1;No, solo hoy;No, just today;13;106
+EE_SIEMPRE;1.1;Sí, para otros días;Yes, for next time;13;106
+EE_D_SERIES;1.1;%s: %d series, antes %d;%s: %d sets, was %d;13;230
+EE_D_QUITADO;1.1;%s: quitado;%s: removed;13;230
+EE_D_CAMBIADO;1.1;%s: cambiado;%s: changed;13;230
+EE_D_ORDEN;1.1;Otro orden;New order;13;230
+EE_Y_MAS;1.1;y %d más;and %d more;13;80
+EE_QUITAR_HOY;1.1;¿Quitar «%s» del entreno de hoy?;"Remove ""%s"" from today's workout?";16;258
+EE_QUITAR_RESTO;1.1;%s: lo que ya has hecho se queda. ¿Quito lo que falta?;%s: what you've done stays. Remove the rest?;16;258
+EE_YA_HECHO;1.1;Ya lo has hecho: se queda;Already done, so it stays;16;300
+EE_BLOQUE_YA;1.1;Ese bloque ya está empezado: se queda como está;You've started that block, so it stays as it is;16;300
+EE_LLENO;1.1;Doce ejercicios: no caben más;Twelve exercises is the limit;13;220
+EE_NO_BAJA;1.1;Ya has hecho %d;You've already done %d;16;300
+EE_ANADIR_L;1.1;Solo para hoy. Al finalizar te pregunto si lo guardo en la rutina.;Just for today. When you finish, I'll ask whether to save it to your routine.;16;226
+EE_SERIE_ANTERIOR;1.1;Serie anterior;Previous set;16;140
+EE_PREVISTO;1.1;Para hoy;For today;16;140
+PE_TITULO;1.1;Otro peso;Other weight;13;70
+PE_CADA_UNA;1.1;Cada mancuerna;Each dumbbell;13;122
+PE_LAS_DOS;1.1;Las dos;Both;13;122
+PE_UNA;1.1;La mancuerna;Dumbbell;13;122
+PE_BARRA;1.1;Con la barra;Including the bar;13;122
+PE_LADO;1.1;Un lado;One side;13;122
+PE_BRAZO;1.1;Cada brazo;Each arm;13;122
+PE_LASTRE;1.1;Lastre;Added weight;13;122
+PE_GOMA;1.1;Ayuda de la goma;Band assistance;13;122
+PE_PESO;1.1;Peso;Weight;13;122
+PE_ANTES;1.1;Antes;Before;13;122
+PE_EN_MANCUERNAS;1.1;Si lo guardas, saldrá con + y - en todos los ejercicios de mancuernas.;If you save it, + and - will offer it in every dumbbell exercise.;16;
+PE_EN_KETTLEBELLS;1.1;Si lo guardas, saldrá con + y - en todos los ejercicios de kettlebell.;If you save it, + and - will offer it in every kettlebell exercise.;16;
+PE_EN_DISCOS;1.1;Si lo guardas, saldrá con + y - en todos los ejercicios de disco suelto.;If you save it, + and - will offer it in every single-plate exercise.;16;
+PE_EN_EJERCICIO;1.1;Si lo guardas, saldrá con + y - solo en este ejercicio.;If you save it, + and - will offer it in this exercise only.;16;
+PE_EN_MAQUINA;1.1;Si lo guardas, saldrá con + y - solo en esta máquina.;If you save it, + and - will offer it on this machine only.;16;
+PE_YA_SALE;1.1;Este ya sale con + y -, no hace falta guardarlo.;+ and - already offer this one. No need to save it.;16;
+PE_YA_GUARDADO;1.1;Lo tienes guardado. Si lo quitas, tus series no cambian.;You have it saved. Removing it won't change your sets.;16;
+PE_YA_CORTO;1.1;Ya sale con + y -;+ and - have it;13;
+PE_NO_SALE;1.1;Con tus discos no sale exacto: se llega a %s kg. Se apunta %s igual.;Your plates can't match it: they reach %s kg. It still logs %s.;16;
+PE_MENOS;1.1;La barra sola ya pesa %s kg.;The bar alone weighs %s kg.;16;
+PE_GUARDAR;1.1;Guardarlo para otras veces;Save it for next time;13;
+PE_QUITAR;1.1;Quitar de los guardados;Remove from saved;13;
+PE_GUARDADOS;1.1;Guardados;Saved;13;80
+PE_NINGUNO;1.1;Aún no has guardado;Nothing saved yet;13;146
+PE_PONER;1.1;Poner %s;Use %s;20;200
+PE_ESCRIBE;1.1;Escribe los kilos;Type the weight;16;280
+PE_BORRAR;1.1;Borrar;Delete;13;60
+PE_QUITADO;1.1;Quitado. Tus series no cambian;Removed. Your sets stay the same;16;300
+PE_LLENO;1.1;No caben más guardados: quita alguno;No room for more: remove one first;16;300
+PE_TOPE;1.1;Como mucho, %s kg;%s kg at most;16;280
+LG_N_01;1.1;Aquí empieza todo;Day one;20;186
+LG_N_02;1.1;No es casualidad;Not by accident;20;186
+LG_N_03;1.1;Cara conocida;Familiar face;20;186
+LG_N_04;1.1;Tres cifras;Triple digits;20;186
+LG_N_05;1.1;Parte del mobiliario;Part of the furniture;20;186
+LG_N_06;1.1;Con taquilla propia;Your own locker;20;186
+LG_N_07;1.1;Leyenda del gimnasio;Gym legend;20;186
+LG_N_08;1.1;Un mes sin fallar;A month straight;20;186
+LG_N_09;1.1;Esto ya es costumbre;It is a habit now;20;186
+LG_N_10;1.1;Medio año en pie;Half a year strong;20;186
+LG_N_11;1.1;Un año entero;A whole year;20;186
+LG_N_12;1.1;Dos años, cero excusas;Two years, no excuses;20;186
+LG_N_13;1.1;Un par de elefantes;A pair of elephants;20;186
+LG_N_14;1.1;Una ballena azul;A blue whale;20;186
+LG_N_15;1.1;Un avión gigante;A giant plane;20;186
+LG_N_16;1.1;Un tren de mercancías;A freight train;20;186
+LG_N_17;1.1;Un barco entero;A whole ship;20;186
+LG_N_18;1.1;Primera marca;First record;20;186
+LG_N_19;1.1;Le coges el gusto;You like this;20;186
+LG_N_20;1.1;Cien veces mejor;A hundred times better;20;186
+LG_N_21;1.1;Rompemarcas;Record breaker;20;186
+LG_N_22;1.1;Curiosidad sana;Healthy curiosity;20;186
+LG_N_23;1.1;De todo un poco;A bit of everything;20;186
+LG_N_24;1.1;Sin aburrirse;Never bored;20;186
+LG_N_25;1.1;Enciclopedia andante;Walking encyclopedia;20;186
+LG_N_26;1.1;Por encima de la barra;Over the bar;20;186
+LG_N_27;1.1;Repóker;High five;20;186
+LG_N_28;1.1;Diez de diez;Ten out of ten;20;186
+LG_N_29;1.1;Con alas;Wings;20;186
+LG_N_30;1.1;Suelo firme;Solid ground;20;186
+LG_N_31;1.1;El suelo te teme;The floor fears you;20;186
+LG_N_32;1.1;El minuto más largo;The longest minute;20;186
+LG_N_33;1.1;Estatua;Statue;20;186
+LG_N_34;1.1;Buen empujón;Good push;20;186
+LG_N_35;1.1;Te empujas a ti;Pushing yourself;20;186
+LG_N_36;1.1;Tú y medio más;You and a half;20;186
+LG_N_37;1.1;Te llevas a cuestas;Carrying yourself;20;186
+LG_N_38;1.1;Piernas de acero;Legs of steel;20;186
+LG_N_39;1.1;Doble de ti;Two of you;20;186
+LG_N_40;1.1;Del suelo al cielo;Off the floor;20;186
+LG_N_41;1.1;La grúa;The crane;20;186
+LG_N_42;1.1;Arrancarraíces;Root puller;20;186
+LG_N_43;1.1;Motor en marcha;Engine running;20;186
+LG_N_44;1.1;Turbo;Turbo;20;186
+LG_N_45;1.1;Mueve montañas;Mountain mover;20;186
+LG_N_46;1.1;A la pata coja;On one leg;20;186
+LG_N_47;1.1;Por fin arriba;Up and over;20;186
+LG_N_48;1.1;El mundo al revés;Upside down;20;186
+LG_N_49;1.1;Tabla en el aire;Flat in the air;20;186
+LG_N_50;1.1;Flotando;Floating;20;186
+LG_N_51;1.1;Bandera al viento;Flag in the wind;20;186
+LG_N_52;1.1;El regreso;The comeback;20;186
+LG_N_53;1.1;Antes que el gallo;Before the rooster;20;186
+LG_N_54;1.1;Último peldaño;Top rung;20;186
+LG_N_55;1.1;Como un reloj;Like clockwork;20;186
+LG_N_56;1.1;Ni una menos;Not one less;20;186
+LG_N_57;1.1;Manos de oro;Golden hands;20;186
+LG_C_01;1.1;El más difícil es este. Ya lo tienes.;This one is the hardest. You have it.;13;492
+LG_C_02;1.1;Diez veces has venido. Ya no cuela lo de «estoy probando».;Ten visits. “Just trying it out” no longer works.;13;492
+LG_C_03;1.1;Cincuenta. Ya sé cómo te gusta el café.;Fifty. I know how you take your coffee.;13;492
+LG_C_04;1.1;Cien entrenos. Las excusas han dejado de llamarte.;A hundred workouts. Excuses stopped calling you.;13;492
+LG_C_05;1.1;Si un día faltas, pensaré que han robado algo.;If you skip a day, I will think we got robbed.;13;492
+LG_C_06;1.1;Quinientos. Las pesas ya te saludan a ti primero.;Five hundred. The weights greet you first now.;13;492
+LG_C_07;1.1;Mil entrenos. Ahora los consejos me los das tú.;A thousand workouts. Now you coach me.;13;492
+LG_C_08;1.1;Cuatro semanas. El sofá empieza a preocuparse.;Four weeks. Your couch is getting worried.;13;492
+LG_C_09;1.1;Doce semanas. Ya te cuesta más no venir.;Twelve weeks. Skipping is harder than coming.;13;492
+LG_C_10;1.1;Ni vacaciones, ni frío, ni lunes.;No holidays, no cold, no Mondays.;13;492
+LG_C_11;1.1;Los propósitos de enero no suelen llegar aquí.;New Year resolutions rarely get this far.;13;492
+LG_C_12;1.1;No tengo nada que enseñarte sobre venir.;Nothing left to teach you about showing up.;13;492
+LG_C_13;1.1;Diez toneladas. Nadie les preguntó a los elefantes.;Ten tons. Nobody asked the elephants.;13;492
+LG_C_14;1.1;Cien toneladas. Y sin mojarte.;A hundred tons. And you stayed dry.;13;492
+LG_C_15;1.1;Lo que pesa uno de los más grandes, cargado.;What one of the biggest weighs, fully loaded.;13;492
+LG_C_16;1.1;Dos mil toneladas. Y sin salir de la estación.;Two thousand tons. Never left the station.;13;492
+LG_C_17;1.1;Cinco mil toneladas. Avisa al puerto.;Five thousand tons. Call the harbor.;13;492
+LG_C_18;1.1;Ya tienes a quién ganar: a ti.;Now you have someone to beat: you.;13;492
+LG_C_19;1.1;Veinticinco. Batirte se te da bien.;Twenty-five. You are good at beating yourself.;13;492
+LG_C_20;1.1;A tu yo del primer día no le hablaría así.;Go easy on the you from day one.;13;492
+LG_C_21;1.1;Trescientos. Me he quedado sin medallas.;Three hundred. I ran out of medals.;13;492
+LG_C_22;1.1;Diez ejercicios distintos. El cuerpo lo nota.;Ten different exercises. Your body can tell.;13;492
+LG_C_23;1.1;Treinta. Ningún músculo se libra.;Thirty. No muscle gets away.;13;492
+LG_C_24;1.1;Setenta y cinco. Y aún quedan.;Seventy-five. And there are more.;13;492
+LG_C_25;1.1;Ciento cincuenta. El catálogo te pide consejo.;A hundred and fifty. The catalog asks you.;13;492
+LG_C_26;1.1;La primera es la que más cuesta. Bien.;The first one is the hardest. Good.;13;492
+LG_C_27;1.1;Cinco seguidas. La gravedad toma nota.;Five in a row. Gravity is taking notes.;13;492
+LG_C_28;1.1;Diez seguidas. Aquí no regalo notas.;Ten in a row. I do not give grades away.;13;492
+LG_C_29;1.1;Veinte seguidas. Cuidado con el techo.;Twenty in a row. Watch the ceiling.;13;492
+LG_C_30;1.1;Veinte. El suelo y tú ya os tuteáis.;Twenty. You and the floor are on good terms.;13;492
+LG_C_31;1.1;Cincuenta. No eres tú quien baja: es él.;Fifty. You do not go down. It does.;13;492
+LG_C_32;1.1;Sesenta segundos. Parecían más, lo sé.;Sixty seconds. Felt like more, I know.;13;492
+LG_C_33;1.1;Tres minutos. He mirado si respirabas.;Three minutes. I checked you were breathing.;13;492
+LG_C_34;1.1;La barra ya sabe quién manda.;The bar knows who is in charge.;13;492
+LG_C_35;1.1;Tu propio peso, arriba. Con razón pesas eso.;Your own weight, up. Well earned.;13;492
+LG_C_36;1.1;Una vez y media tu peso. Se acabó pedir ayuda.;One and a half of you. No more asking for help.;13;492
+LG_C_37;1.1;Tu peso en la espalda. Y te has levantado.;Your weight on your back. And you stood up.;13;492
+LG_C_38;1.1;Las escaleras ya no son un problema.;Stairs are no longer a problem.;13;492
+LG_C_39;1.1;Dos como tú a la espalda. No los sueltes.;Two of you on your back. Do not drop them.;13;492
+LG_C_40;1.1;Estaba en el suelo. Ya no.;It was on the floor. Not anymore.;13;492
+LG_C_41;1.1;El doble de tu peso. Y sin permiso de obra.;Twice your weight. And no building permit.;13;492
+LG_C_42;1.1;Dos veces y media tu peso. Deja los árboles.;Two and a half of you. Leave the trees alone.;13;492
+LG_C_43;1.1;La prensa ya ha entrado en calor.;The press is warmed up now.;13;492
+LG_C_44;1.1;Dos veces y media tu peso. Sin gasolina.;Two and a half of you. No fuel needed.;13;492
+LG_C_45;1.1;Cuatro veces tu peso. La montaña se aparta.;Four times your weight. The mountain moves.;13;492
+LG_C_46;1.1;Una pierna sola. La otra, de público.;One leg works. The other one watches.;13;492
+LG_C_47;1.1;Ya estás encima de la barra. Saluda.;You are above the bar. Wave.;13;492
+LG_C_48;1.1;Desde ahí abajo también te veo bien.;I can see you fine down there too.;13;492
+LG_C_49;1.1;Recto y de frente al techo. Ni un pelo fuera.;Straight, facing the ceiling. Not a hair off.;13;492
+LG_C_50;1.1;Los pies no tocan el suelo. Lo he mirado.;Your feet are off the floor. I checked.;13;492
+LG_C_51;1.1;Solo falta que sople.;All we need is some wind.;13;492
+LG_C_52;1.1;Te guardaba el sitio. No se lo digas a nadie.;I saved your spot. Do not tell anyone.;13;492
+LG_C_53;1.1;El gallo ha presentado una queja.;The rooster has filed a complaint.;13;492
+LG_C_54;1.1;Arriba del todo. Ahora, a bajar con cuidado.;All the way up. Now, mind your step down.;13;492
+LG_C_55;1.1;Ni un minuto fallado. El reloj eres tú.;Not one missed minute. You are the clock.;13;492
+LG_C_56;1.1;Diez entrenos sin dejarte nada. Me gusta.;Ten workouts with nothing left out. I like it.;13;492
+LG_C_57;1.1;Todos los juegos en oro. ¿Y las series?;Gold in every game. And your sets?;13;492
+LG_F_01;1.1;Entrenos;Workouts;13;76
+LG_F_02;1.1;Semanas seguidas;Weeks in a row;13;76
+LG_F_03;1.1;Toneladas movidas;Tons lifted;13;76
+LG_F_04;1.1;Récords;Records;13;76
+LG_F_05;1.1;Ejercicios distintos;Different exercises;13;76
+LG_F_06;1.1;Dominadas seguidas;Pull-ups in a row;13;76
+LG_F_07;1.1;Flexiones seguidas;Push-ups in a row;13;76
+LG_F_08;1.1;Plancha;Plank;13;76
+LG_F_09;1.1;Press banca;Bench press;13;76
+LG_F_10;1.1;Sentadilla;Squat;13;76
+LG_F_11;1.1;Peso muerto;Deadlift;13;76
+LG_F_12;1.1;Prensa de piernas;Leg press;13;76
+LG_F_13;1.1;Calistenia difícil;Hard calisthenics;13;76
+LG_F_14;1.1;Curiosos;Odd ones;13;76
+LG_R_DIAS_1;1.1;Tu primer entreno;Your first workout;13;186
+LG_R_DIAS_N;1.1;%s entrenos en total;%s workouts in total;13;186
+LG_R_SEMANAS;1.1;%s semanas, 2 días en cada una;%s weeks, 2 days in each;13;186
+LG_R_TONELADAS;1.1;%s toneladas en total;%s tons in total;13;186
+LG_R_RECORDS_1;1.1;Tu primer récord;Your first record;13;186
+LG_R_RECORDS_N;1.1;%s récords batidos;%s records broken;13;186
+LG_R_DISTINTOS;1.1;%s ejercicios distintos;%s different exercises;13;186
+LG_R_DOMINADAS_1;1.1;1 dominada sin ayuda;1 pull-up, no help;13;186
+LG_R_DOMINADAS_N;1.1;%s dominadas seguidas;%s pull-ups in a row;13;186
+LG_R_FLEXIONES;1.1;%s flexiones seguidas;%s push-ups in a row;13;186
+LG_R_PLANCHA;1.1;Plancha de %s min;%s min plank;13;186
+LG_R_BANCA;1.1;Press banca: %s;Bench press: %s;13;186
+LG_R_SENTADILLA;1.1;Sentadilla: %s;Squat: %s;13;186
+LG_R_MUERTO;1.1;Peso muerto: %s;Deadlift: %s;13;186
+LG_R_PRENSA;1.1;Prensa: %s;Leg press: %s;13;186
+LG_R_TU_PESO;1.1;tu peso;your weight;13;186
+LG_R_VECES;1.1;%s veces tu peso;%s × your weight;13;186
+LG_R_DIFICIL;1.1;%s, 2 días;%s, 2 days;13;186
+LG_R_VUELTA;1.1;Vuelve tras 3 semanas o más;Come back after 3 weeks or more;13;186
+LG_R_PRONTO;1.1;Empieza entre las 4 y las 7;Start between 4 and 7 a.m.;13;186
+LG_R_ESCALERA;1.1;Una escalera completa;One full ladder;13;186
+LG_R_EMOM;1.1;Un EMOM sin fallar un minuto;An EMOM with no missed minute;13;186
+LG_R_COMPLETOS;1.1;%s entrenos con todas las series;%s workouts with every set done;13;186
+LG_R_JUEGOS;1.1;Oro en todos los minijuegos;Gold in every mini-game;13;186
+LG_TERCER_DIA;1.1;Cuenta desde el tercer día que haces el ejercicio.;Counts from the third day you do the exercise.;13;246
+LG_SIN_PESO;1.1;Apunta tu peso en el diario para que cuente.;Log your weight in the diary so it counts.;13;246
+LG_T_1;1.1;Común;Common;13;80
+LG_T_2;1.1;Poco común;Uncommon;13;80
+LG_T_3;1.1;Raro;Rare;13;80
+LG_T_4;1.1;Épico;Epic;13;80
+LG_T_5;1.1;Legendario;Legendary;13;80
+LG_E_1;1.1;Estreno;First time;16;186
+LG_E_2;1.1;Habitual;Regular;16;186
+LG_E_3;1.1;Veterano;Veteran;16;186
+LG_E_4;1.1;Más fuerte;Stronger;16;186
+LG_E_5;1.1;Mucho más fuerte;Much stronger;16;186
+LG_EQ_1;1.1;Dos series;Two sets;13;236
+LG_EQ_2;1.1;10 días;10 days;13;236
+LG_EQ_3;1.1;50 días;50 days;13;236
+LG_EQ_4;1.1;10 días y un 25 % más que al empezar;10 days and 25% up from your start;13;236
+LG_EQ_5;1.1;10 días y un 75 % más que al empezar;10 days and 75% up from your start;13;236
+LG_K_01;1.1;Madera;Wood;20;106
+LG_K_02;1.1;Hierro;Iron;20;106
+LG_K_03;1.1;Bronce;Bronze;20;106
+LG_K_04;1.1;Plata;Silver;20;106
+LG_K_05;1.1;Oro;Gold;20;106
+LG_K_06;1.1;Titanio;Titanium;20;106
+LG_K_07;1.1;Adamantio;Adamant;20;106
+LG_K_08;1.1;Héroe;Hero;20;106
+LG_K_09;1.1;Semidiós;Demigod;20;106
+LG_K_10;1.1;Dios del Olimpo;God of Olympus;20;106
+LG_TITULO;1.1;Logros;Achievements;20;160
+LG_TU_NIVEL;1.1;Tu nivel;Your level;20;200
+LG_NIVEL_TAB;1.1;Nivel;Level;16;90
+LG_GENERALES;1.1;Generales;General;16;90
+LG_POR_EJERCICIO;1.1;Por ejercicio;By exercise;16;90
+LG_CUENTA;1.1;%d de %d;%d of %d;16;90
+LG_NIVEL;1.1;Nivel %d;Level %d;16;106
+LG_DE_XP;1.1;de experiencia;experience;13;106
+LG_FALTAN;1.1;Te faltan %s para el nivel %d;%s more for level %d;13;236
+LG_NO_BAJAN;1.1;Ni el nivel ni el rango bajan por descansar;Resting never lowers your level or rank;13;380
+LG_MAS_XP;1.1;+%s de experiencia;+%s experience;13;150
+LG_SIN_XP;1.1;Sin experiencia;No experience;13;150
+LG_EL_DIA;1.1;Conseguido el %d %s %d;Earned on %d %s %d;16;220
+LG_YA;1.1;Conseguido;Earned;16;220
+LG_POR_COSTE;1.1;Por lo que cuesta conseguirlos, de más fácil a más difícil;By how hard they are to get, easiest first;13;380
+LG_DIAS_MAS_1;1.1;%d día · %d %% más que al empezar;%d day · %d%% up from your start;13;380
+LG_DIAS_MAS_N;1.1;%d días · %d %% más que al empezar;%d days · %d%% up from your start;13;380
+LG_DIAS_SOLO_1;1.1;%d día con este ejercicio;%d day with this exercise;13;380
+LG_DIAS_SOLO_N;1.1;%d días con este ejercicio;%d days with this exercise;13;380
+LG_LO_SIGUIENTE;1.1;Lo siguiente;Up next;13;140
+LG_EN_EL_NIVEL;1.1;%s %s, en el nivel %d;%s %s, at level %d;16;180
+LG_RANGO_TOPE;1.1;El rango más alto;The highest rank;16;180
+LG_PROXIMO;1.1;Próximo rango;Next rank;13;110
+LG_V_ENTRENAR;1.1;Entrenar;Training;16;135
+LG_V_RECORDS;1.1;Récords;Records;16;135
+LG_V_GENERALES;1.1;Logros generales;General ones;16;135
+LG_V_EJERCICIO;1.1;Logros de ejercicio;Exercise ones;16;135
+LG_PESTANA;1.1;Pestaña;Tab;13;60
+LG_VACIO;1.1;Haz dos series de un ejercicio y saldrá aquí.;Do two sets of an exercise and it will show up here.;16;300
+LG_PESO_MAS;1.1;¡Peso más alto!;Heaviest yet!;28;240
+LG_MENOS_GOMA;1.1;¡Menos ayuda!;Less help!;28;240
+LG_MAS_REPS;1.1;¡Más repeticiones!;More reps!;28;240
+LG_MAS_SEGS;1.1;¡Más segundos!;More seconds!;28;240
+LG_RECORDS;1.1;¡%d récords!;%d records!;28;240
+LG_ANTES;1.1;Antes, %s;Before, %s;16;110
+LG_ANTES_CON;1.1;Antes, %d con ese peso;Before, %d with that weight;16;238
+LG_Y_MAS;1.1;y %d más;and %d more;20;110
+LG_CONSEGUIDO;1.1;¡Logro conseguido!;Achievement earned!;13;186
+LG_CONSEGUIDOS;1.1;¡%d logros!;%d achievements!;13;186
+LG_W_CIRCUITO;1.1;Circuito;Circuit;13;70
+LG_W_ESCALERA;1.1;Escalera;Ladder;13;70
+LG_SALTO;1.1;Es mucho más que tu mejor marca, %s. ¿Está bien apuntado?;That is a lot more than your best, %s. Is it right?;16;492
+LG_SALTO_SI;1.1;Sí;Yes;20;90
+LG_GANADO;1.1;Lo que has ganado;What you earned;20;300
+LG_HOY_XP;1.1;de experiencia hoy;experience today;13;106
+LG_SUBES;1.1;¡Subes!;Level up!;16;106
+LG_MEDALLA_NUEVA;1.1;¡Medalla nueva!;New medal!;16;106
+LG_RANGO_NUEVO;1.1;¡Nuevo rango!;New rank!;16;106
+LG_G_SERIES_1;1.1;%d serie;%d set;20;180
+LG_G_SERIES_N;1.1;%d series;%d sets;20;180
+LG_G_SERIES_L;1.1;3 por serie, hasta 20;3 per set, up to 20;13;190
+LG_G_SEMANA;1.1;Semana cumplida;Week done;20;180
+LG_G_SEMANA_L;1.1;Dos días esta semana;Two days this week;13;190
+LG_G_RECORDS_1;1.1;%d récord;%d record;20;180
+LG_G_RECORDS_N;1.1;%d récords;%d records;20;180
+LG_G_RECORDS_L;1.1;15 por récord, hasta 3 al día;15 per record, up to 3 a day;13;190
+LG_G_LOGROS;1.1;Logros;Achievements;20;104
+LG_NUEVO_TITULO;1.1;Tus medallas ya estaban aquí;Your medals were already here;20;300
+LG_NUEVO_L;1.1;He repasado todos tus entrenos. Esto ya te lo habías ganado.;I went over all your workouts. You had already earned all this.;13;380
+LG_N_GENERALES;1.1;logros generales;general achievements;13;120
+LG_N_EJERCICIO;1.1;logros de ejercicio;exercise achievements;13;120
+LG_N_RECORDS;1.1;récords;records;13;120
+LG_DICE_NUEVO;1.1;Te lo debía. Yo no regalo nada.;I owed you this. I never give gifts.;16;452

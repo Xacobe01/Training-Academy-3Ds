@@ -9,7 +9,7 @@ typedef struct { int what, i, v; } Act; // what: 0, nada
 #endif
 
 // ---------- Ajustes ----------
-typedef enum { AJ_NADA, AJ_IDIOMA /*v: Lang*/, AJ_MUSICA /*v: 0 a 100*/, AJ_EFECTOS /*v: 0 a 100*/, AJ_PASO /*v: centesimas de kg*/, AJ_COPIAR, AJ_VER_COPIAS, AJ_BORRAR, AJ_ATRAS } AjWhat;
+typedef enum { AJ_NADA, AJ_IDIOMA /*v: Lang*/, AJ_MUSICA /*v: 0 a 100*/, AJ_EFECTOS /*v: 0 a 100*/, AJ_PASO /*v: centesimas de kg*/, AJ_COPIAR, AJ_VER_COPIAS, AJ_BORRAR, AJ_TEMA, AJ_ATRAS } AjWhat;
 typedef struct {
     Lang lang;
     int music, sfx;     // 0, 25, 50, 75 o 100
@@ -21,6 +21,13 @@ typedef struct {
 void pSettingsTop(const SettingsView *s);
 Act pSettingsBottom(const SettingsView *s); // se llama en cada cuadro; la fila elegida la lleva ella
 void pSettingsEnter(void);                  // al entrar: vuelve a la primera fila
+
+// ---------- Tema ----------
+typedef enum { TE_NADA, TE_PONER /*i: cual*/, TE_ATRAS } TeWhat;
+void pThemeEnter(int on);   // on: el que lleva puesto
+void pThemeTop(int on);
+Act pThemeBottom(int on);
+int pThemeLooking(void);    // el que se esta mirando, para cargar su muestra
 
 // ---------- Borrar datos ----------
 typedef enum { BO_NADA, BO_ENTRENOS, BO_CERO, BO_ATRAS } BoWhat; // ya confirmado, manteniendo pulsado

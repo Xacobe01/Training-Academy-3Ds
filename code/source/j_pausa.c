@@ -87,7 +87,7 @@ static void squatter(int s, float x) {
 }
 static void top(void) {
     char b[48], w[16];
-    rect(0, 176, 400, 38, RGB(222, 172, 96)); rect(0, 175, 400, 2, INK);
+    rect(0, 176, 400, 38, th->gym); rect(0, 175, 400, 2, INK);
     float cx = 200, cy = 84;
     if (np > 1) {
         squatter(0, 62); squatter(1, 338);
@@ -138,7 +138,7 @@ static void bottom(void) {
     for (int i = 0; i < ROUNDS; i++) { // las cinco rondas, con lo que se fue cada una
         float x = 10 + i * 60.5f; bool now_ = i == rnd_, has = got[0][i] >= 0 && (i < rnd_ || (st == SHOW && age > TOWEL + SWEEP));
         int e = got[0][i] - goal[i] * 60;
-        card(x, 7, 56, 42, 8, 3, has ? (abs(e) < 24 ? LEAF : abs(e) < 60 ? SUN : HOT) : now_ ? SUN : CARD, has ? (abs(e) < 24 ? LEAF_E : SUN_E) : now_ ? SUN_E : CARD_E);
+        card(x, 7, 56, 42, 8, 3, has ? (abs(e) < 24 ? LEAF : abs(e) < 60 ? SUN : HOT) : now_ ? SUN : CARD, has ? (abs(e) < 24 ? LEAF_E : abs(e) < 60 ? SUN_E : WARN) : now_ ? SUN_E : CARD_E);
         u32 c = has && (abs(e) < 24 || abs(e) >= 60) ? WHITE : INK;
         textf(F16, x + 28, has ? 7 : 16, C, c, "%d s", goal[i]);
         if (has) { int q = (abs(e) * 10 + 30) / 60; textf(F16, x + 28, 25, C, c, q ? "%s%d%c%d" : "0", e < 0 ? "-" : "+", q / 10, lang ? '.' : ',', q % 10); }

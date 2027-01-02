@@ -5,7 +5,7 @@
 
 # El código
 
-Este es el código completo de la versión 1.0, escrito en C con libctru, citro2d y citro3d.
+Este es el código completo de la versión 1.1, escrito en C con libctru, citro2d y citro3d.
 
 > [!NOTE]
 > © 2026 Xacobe01. Licencia: [GPL 3.0](../LICENSE). Puedes usar este código, cambiarlo y compartirlo. Si compartes tu versión, comparte su código con la misma licencia. Cubre también los dibujos y la música. La letra Fredoka conserva su [licencia SIL Open Font](fonts/OFL.txt), y libctru, citro2d y citro3d, las suyas.

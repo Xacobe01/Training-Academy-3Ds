@@ -1,5 +1,6 @@
 #include "core.h"
 #include "copias.h"
+#include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -10,6 +11,12 @@
 const int DISC[NDISC] = {2500, 2000, 1500, 1000, 500, 250, 125};
 Routine routines[MAX_ROUTINES];
 int nRoutines;
+enum { MAX_PLANS = 8 };
+typedef struct { int day; Routine r; } DayPlan;
+static DayPlan dayPlan[MAX_PLANS]; // los dias en que se cambio el entreno sobre la marcha
+static int nPlans;
+static bool savePlans(void);
+static int exIn(const Routine *r, const char *key);
 SetRec *sets;
 int nSets;
 static int capSets;
@@ -28,6 +35,9 @@ static bool looseIn[100];          // perfiles, por numero, que se dejaron asi
 typedef struct { char key[NAME_LEN], name[NAME_LEN]; const Exercise *ex; int best, ver; } Known; // key: el codigo, o el nombre si no tiene
 static Known *known;
 static int nKnown, capKnown, dataVer = 1;
+static int firstTouched;          // el primer dia que ha cambiado desde la ultima vez que se pregunto
+void dataTouched(int day) { if (day < firstTouched) firstTouched = day; }
+int dataChanged(void) { int d = firstTouched; firstTouched = INT_MAX; return d; }
 static short *exId;                // el de cada serie, en el mismo orden que sets
 #define CFG0 (Settings){.step = 250, .bar = 0, .music = 75, .sfx = 75, .rest = 90, .lang = -1}
 Settings cfg = {250, 0, 75, 75, 90, -1, 0, 0};
@@ -531,7 +541,7 @@ static bool parsePlan(const char *s, Exercise *e) {
         memcpy(w, s, n);
         w[n] = 0;
         long reps = strtol(s + n + 1, &end, 10);
-        if (!parseDec(w, &e->planW[e->nPlan]) || e->planW[e->nPlan] > 99900 || end == s + n + 1 || (*end && *end != ' ' && *end != '\t') || reps < 1 || reps > (e->timed ? MAX_SECS : 99)) return false;
+        if (!parseDec(w, &e->planW[e->nPlan]) || e->planW[e->nPlan] > MAX_KG || end == s + n + 1 || (*end && *end != ' ' && *end != '\t') || reps < 1 || reps > (e->timed ? MAX_SECS : 99)) return false;
         e->planR[e->nPlan++] = reps;
         s = end;
     }
@@ -632,7 +642,7 @@ static void writeExercise(FILE *f, const Exercise *e) {
     fputs(" | ", f);
     for (const char *p = e->note; *p; p++) if (*p == '\n') fputs("\\n", f); else fputc(*p == '|' ? '/' : *p, f);
     fputs(" |", f);
-    for (int i = 0; i < e->nPlan; i++) fprintf(f, " %sx%d", fileW(e->planW[i], w), e->planR[i]);
+    for (int i = 0; i < e->nPlan; i++) fprintf(f, " %sx%d", fileW(e->planW[i] > MAX_KG ? MAX_KG : e->planW[i], w), e->planR[i]); // nunca uno que parsePlan no lea: se perderian todas las rutinas
     if (e->timed) fputs(" | tiempo", f);
     if (e->sides) fputs(" | por lado", f);
     if (e->bar == BAR_OFF) fprintf(f, " | barra %s", BARS[BAR_OFF]);
@@ -652,9 +662,8 @@ static bool isTotal(const char *s) { // con # delante, la 0.8.1 la toma por una 
     s += strspn(s, "# ");
     return !strncasecmp(s, "mancuernas", 10) && !strcasecmp(s + strcspn(s, "="), "=total");
 }
-bool parseRoutines(const char *text, char *err, size_t en) {
-    static Routine tmp[MAX_ROUTINES];
-    memset(tmp, 0, sizeof tmp);
+static int parseList(const char *text, Routine tmp[MAX_ROUTINES], bool *sum, char *err, size_t en) { // cuantas rutinas; 0, no se entiende
+    memset(tmp, 0, MAX_ROUTINES * sizeof *tmp);
     int n = 0, lineNo = 0;
     bool total = false;
     char line[640];
@@ -668,7 +677,7 @@ bool parseRoutines(const char *text, char *err, size_t en) {
         if (!*s || *s == '#' || isTotal(s)) continue;
         if (*s == '[') {
             char *e = strchr(s, ']');
-            if (!e || n == MAX_ROUTINES) { snprintf(err, en, T(TX_RUTINA_TXT_LINEA_ENTRENO_NO), lineNo); return false; }
+            if (!e || n == MAX_ROUTINES) { snprintf(err, en, T(TX_RUTINA_TXT_LINEA_ENTRENO_NO), lineNo); return 0; }
             *e = 0;
             copyText(tmp[n++].name, NAME_LEN, trim(s + 1));
             how = (Exercise){0};
@@ -677,7 +686,7 @@ bool parseRoutines(const char *text, char *err, size_t en) {
         Exercise e;
         if (!n || tmp[n - 1].n == MAX_EX || !parseExercise(s, &e)) {
             snprintf(err, en, T(TX_RUTINA_TXT_LINEA_NO_SE), lineNo);
-            return false;
+            return 0;
         }
         for (int i = 0; i < e.nPlan && e.eq == EQ_DUMBBELL && !total; i++) e.planW[i] *= 2;
         e.fmt = how.fmt; e.every = how.every; e.link = how.link;
@@ -685,12 +694,21 @@ bool parseRoutines(const char *text, char *err, size_t en) {
         tmp[n - 1].ex[tmp[n - 1].n++] = e;
     }
     for (int i = 0; i < n; i++) fixBlocks(&tmp[i]);
-    for (int i = 0; i < n; i++) if (!tmp[i].n) { snprintf(err, en, T(TX_RUTINA_TXT_NO_TIENE), tmp[i].name); return false; }
-    if (!n) { snprintf(err, en, T(TX_RUTINA_TXT_NO_TIENE_ENTRENOS)); return false; }
+    for (int i = 0; i < n; i++) if (!tmp[i].n) { snprintf(err, en, T(TX_RUTINA_TXT_NO_TIENE), tmp[i].name); return 0; }
+    if (!n) { snprintf(err, en, T(TX_RUTINA_TXT_NO_TIENE_ENTRENOS)); return 0; }
+    *sum = total;
+    return n;
+}
+static void knowAgain(void) { for (int i = 0; i < nKnown; i++) known[i].ex = findExercise(known[i].key); }
+bool parseRoutines(const char *text, char *err, size_t en) {
+    static Routine tmp[MAX_ROUTINES];
+    bool total;
+    int n = parseList(text, tmp, &total, err, en);
+    if (!n) return false;
     memcpy(routines, tmp, sizeof tmp);
     nRoutines = n;
     planOld = !total;
-    for (int i = 0; i < nKnown; i++) known[i].ex = findExercise(known[i].key);
+    knowAgain();
     return true;
 }
 // Vuelve a escribir rutina.txt con lo que hay en memoria. Solo cambian las lineas de key, o las de mancuernas al pasar a la
@@ -722,7 +740,7 @@ static bool saveRoutines(const char *key) {
 }
 
 // ---------- Cambiar las rutinas desde la app ----------
-static bool sameExercise(const Exercise *a, const Exercise *b) {
+bool sameExercise(const Exercise *a, const Exercise *b) {
     return !strcmp(a->name, b->name) && !strcmp(a->note, b->note) && !strcmp(a->code, b->code) && a->eq == b->eq && a->sets == b->sets
         && a->repMin == b->repMin && a->repMax == b->repMax && a->rirMin == b->rirMin && a->rirMax == b->rirMax && a->timed == b->timed && a->sides == b->sides
         && a->fmt == b->fmt && a->every == b->every && a->link == b->link
@@ -868,21 +886,156 @@ int putRoutines(const Routine *list, int n, const int *from) {
         any[2] |= renameDiary(was, list[i].name);
         for (int k = 0; k < nBlocks; k++) if (!strcmp(blocks[k].routine, was)) { strcpy(blocks[k].routine, list[i].name); any[3] = true; }
     }
+    static char names[MAX_PLANS][NAME_LEN]; // de una vez, por si dos se cambian el nombre
+    bool plans = false;
+    for (int k = 0; k < nPlans; k++) {
+        strcpy(names[k], dayPlan[k].r.name);
+        for (int i = 0; i < n; i++) if (from[i] >= 0 && !strcmp(routines[from[i]].name, names[k])) { plans |= strcmp(names[k], list[i].name) != 0; strcpy(dayPlan[k].r.name, list[i].name); break; }
+    }
     static Routine tmp[MAX_ROUTINES];
     memset(tmp, 0, sizeof tmp);
     memcpy(tmp, list, n * sizeof *tmp);
     memcpy(routines, tmp, sizeof tmp);
     nRoutines = n;
-    for (int i = 0; i < nKnown; i++) known[i].ex = findExercise(known[i].key);
+    knowAgain();
     dataVer++;
     bool ok = !any[0] || rewriteSets();
     ok &= !any[1] || saveTimes();
     ok &= !any[2] || saveDiary();
     ok &= !any[3] || saveBlocks();
+    ok &= !plans || savePlans();
     if (!cfg.given) { cfg.given = 1; ok &= saveSettings(); } // desde ahora la lista es cosa suya
     return ok ? PUT_OK : PUT_LATE;
 }
 bool plansMine(void) { return planMine; }
+// ---------- El plan de un dia ----------
+// Lo que se cambia durante un entreno vale solo para ese dia. hoy.txt guarda los ultimos MAX_PLANS dias cambiados, para que tambien
+// despues se sepa cuantas series tocaban; lo demas sigue saliendo de la rutina. Las versiones de antes no miran este archivo.
+Routine *planOf(int day, int r) {
+    for (int i = 0; i < nPlans; i++) if (dayPlan[i].day == day && !strcmp(dayPlan[i].r.name, routines[r].name)) return &dayPlan[i].r;
+    return &routines[r];
+}
+static bool savePlans(void) {
+    FILE *f = beginSave("hoy.txt");
+    if (!f) return false;
+    fputs("# Training Academy 3DS: entrenos cambiados para un solo dia\n", f);
+    for (int i = 0; i < nPlans; i++) {
+        const Routine *r = &dayPlan[i].r;
+        char d[16];
+        dateText(dayPlan[i].day, d, sizeof d);
+        fprintf(f, "# dia %s\n# mancuernas=total\n[%s]\n", d, r->name);
+        if (r->cali) fputs("# calistenia\n", f);
+        for (int k = 0; k < r->n; k++) { writeBlock(f, &r->ex[k]); writeExercise(f, &r->ex[k]); }
+    }
+    return endSave(f, "hoy.txt");
+}
+static void loadPlans(void) {
+    static Routine tmp[MAX_ROUTINES];
+    char *t = readFile("hoy.txt"), err[160];
+    nPlans = 0;
+    for (char *p = t ? strstr(t, "# dia ") : NULL; p && nPlans < MAX_PLANS;) { // uno estropeado se salta: ese dia vale la rutina
+        char *next = strstr(p + 1, "\n# dia "), *body = strchr(p, '\n'), d[16];
+        bool total;
+        int day;
+        if (next) *next++ = 0;
+        snprintf(d, sizeof d, "%.*s", (int)strcspn(p + 6, "\r\n"), p + 6);
+        if (body && parseDate(d, &day) && parseList(body, tmp, &total, err, sizeof err) == 1) {
+            DayPlan *q = &dayPlan[nPlans++];
+            *q = (DayPlan){day, tmp[0]};
+            for (int m = 0; m < moves.nWas && routineIndex(q->r.name) < 0; m++) if (!strcmp(moves.was[m][0], q->r.name)) strcpy(q->r.name, moves.was[m][1]); // se corto al cambiarle el nombre
+        }
+        p = next;
+    }
+    free(t);
+}
+int lastDone(int day, const char *routine, const char *key) { // hasta que serie ha llegado
+    int k = MAX_SETS;
+    while (k && !findSet(day, routine, key, k)) k--;
+    return k;
+}
+static int exIn(const Routine *r, const char *key) { for (int i = 0; i < r->n; i++) if (!strcmp(exKey(&r->ex[i]), key)) return i; return -1; }
+static bool sameRoutine(const Routine *a, const Routine *b) {
+    bool same = a->n == b->n && a->cali == b->cali;
+    for (int i = 0; i < a->n && same; i++) same = sameExercise(&a->ex[i], &b->ex[i]);
+    return same;
+}
+static void takeOut(Routine *r, int i) {
+    if (i + 1 < r->n && !r->ex[i].link) r->ex[i + 1].link = false; // el siguiente abre el bloque
+    memmove(&r->ex[i], &r->ex[i + 1], (--r->n - i) * sizeof *r->ex);
+}
+static bool putIn(Routine *r, int at, const Exercise *e, int n) {
+    if (r->n + n > MAX_EX) return false;
+    if (at > r->n) at = r->n;
+    while (at < r->n && r->ex[at].link) at++; // no parte ningun bloque
+    memmove(&r->ex[at + n], &r->ex[at], (r->n - at) * sizeof *e);
+    memcpy(&r->ex[at], e, n * sizeof *e);
+    r->n += n;
+    return true;
+}
+bool planFit(int day, int r, Routine *q) { // lo ya hecho no se quita
+    const Routine *was = planOf(day, r);
+    fixBlocks(q); // antes de mirar lo hecho: puede unir uno suelto al bloque de delante
+    for (int i = 0; i < q->n; i++) {
+        Exercise *e = &q->ex[i];
+        if (!*e->name || exIn(q, exKey(e)) != i) return false; // dos iguales compartirian las series
+        if (e->sets > MAX_SETS) e->sets = MAX_SETS;
+        if (e->sets < 1) e->sets = 1;
+        if (e->nPlan > e->sets) e->nPlan = e->sets;
+    }
+    for (int i = 0, len; i < was->n; i += len) {
+        const Exercise *e = &was->ex[i];
+        len = blockLen(was, i);
+        if (e->fmt) { // un bloque empezado se queda como estaba
+            bool begun = findBlock(day, was->name, exKey(e)) != NULL, same;
+            for (int k = i; k < i + len; k++) begun |= lastDone(day, was->name, exKey(&was->ex[k])) > 0;
+            if (!begun) continue;
+            int at = exIn(q, exKey(e));
+            same = at >= 0 && at + len <= q->n && blockLen(q, at) == len;
+            for (int k = 0; k < len && same; k++) same = sameExercise(&q->ex[at + k], &e[k]);
+            if (same) continue;
+            for (int k = 0, j; k < len; k++) if ((j = exIn(q, exKey(&e[k]))) >= 0) takeOut(q, j);
+            if (!putIn(q, at < 0 ? i : at, e, len)) return false;
+            continue;
+        }
+        int done = lastDone(day, was->name, exKey(e)), at = exIn(q, exKey(e));
+        if (!done) continue;
+        if (at >= 0 && q->ex[at].fmt) { takeOut(q, at); at = -1; }
+        if (at < 0) {
+            Exercise left = *e; // se quita lo que faltaba
+            left.sets = done;
+            if (left.nPlan > done) left.nPlan = done;
+            if (!putIn(q, i, &left, 1)) return false;
+        } else if (q->ex[at].sets < done) q->ex[at].sets = done;
+    }
+    if (q->n < 1 || q->n > MAX_EX) return false;
+    strcpy(q->name, routines[r].name);
+    fixBlocks(q);
+    return true;
+}
+bool planChanged(int day, int r) { const Routine *q = planOf(day, r); return q != &routines[r] && !sameRoutine(q, &routines[r]); }
+bool planPut(int day, int r, const Routine *in) {
+    static Routine q;
+    static DayPlan was[MAX_PLANS];
+    int n = nPlans, i = 0;
+    q = *in;
+    if (!planFit(day, r, &q)) return false;
+    memcpy(was, dayPlan, sizeof was);
+    while (i < nPlans && (dayPlan[i].day != day || strcmp(dayPlan[i].r.name, q.name))) i++;
+    if (sameRoutine(&q, &routines[r])) { // como la rutina: no hace falta
+        if (i == n) return true;
+        memmove(&dayPlan[i], &dayPlan[i + 1], (--nPlans - i) * sizeof *dayPlan);
+    } else {
+        if (i == MAX_PLANS) { // sobra el dia mas viejo
+            for (int k = i = 0; k < nPlans; k++) if (dayPlan[k].day < dayPlan[i].day) i = k;
+        } else if (i == nPlans) nPlans++;
+        dayPlan[i] = (DayPlan){day, q};
+    }
+    bool ok = savePlans();
+    if (!ok) { memcpy(dayPlan, was, sizeof was); nPlans = n; } // ni en la SD ni en pantalla
+    knowAgain();
+    dataVer++;
+    return ok;
+}
 // La que la version personal ofrece por bloques: «# por bloques | NOMBRE | ejercicio=formato | ...», en la primera linea.
 static Routine model;
 const Routine *factoryDay(void) { return model.n ? &model : NULL; }
@@ -954,7 +1107,7 @@ const char *nameOf(const char *key) {
     int id = e ? -1 : knownId(key, NULL);
     return e ? e->name : id >= 0 ? known[id].name : key;
 }
-static const Exercise *exerciseOf(const SetRec *s) {
+const Exercise *exerciseOf(const SetRec *s) {
     return s >= sets && s < sets + nSets ? known[exId[s - sets]].ex : findExercise(setKey(s));
 }
 // Las series se guardan en memoria ordenadas por dia: asi se encuentra una fecha sin mirarlas todas.
@@ -983,6 +1136,7 @@ static bool pushSet(const SetRec *r) {
     exId[i] = id;
     nSets++;
     dataVer++;
+    dataTouched(r->day);
     return true;
 }
 static bool loadSets(void) {
@@ -1063,6 +1217,7 @@ bool putSet(const SetRec *in) {
     if (old) *old = *r;
     else if (!pushSet(r)) return false;
     dataVer++;
+    dataTouched(r->day);
     if (setsDirty || (old && adopted)) return rewriteSets();
     FILE *f = beginAppend("series.csv");
     if (!f) return rewriteSets();
@@ -1073,6 +1228,7 @@ bool putSet(const SetRec *in) {
 }
 bool deleteSet(SetRec *r) {
     int i = r - sets;
+    dataTouched(r->day);
     memmove(r, r + 1, (nSets - i - 1) * sizeof *r);
     memmove(&exId[i], &exId[i + 1], (nSets - i - 1) * sizeof *exId);
     nSets--;
@@ -1196,6 +1352,12 @@ int weekTrainings(int start) {
         for (int r = 0; r < nRoutines; r++) n += trained(d, routines[r].name);
     return n;
 }
+int leftHalf(int day, int r) {
+    const Routine *q = planOf(day, r);
+    int n = routineSetsDone(day, q);
+    const Session *s = n ? sessionOn(day, q->name) : NULL;
+    return n >= plannedSets(q) || (s && s->secs > s->last && s->last > 0) ? 0 : n; // acabado a mano: no quedo a medias. El que se cierra solo acaba en su ultima serie
+}
 int nextRoutine(int today) {
     int best = -1, bestDay = 0;
     Session *live = runningSession();
@@ -1204,7 +1366,7 @@ int nextRoutine(int today) {
         for (int r = 0; r < nRoutines; r++)
             if (!strcmp(routines[r].name, sets[i].routine)) { best = r; bestDay = sets[i].day; }
     if (best < 0) return 0;
-    if (bestDay == today && routineSetsDone(today, &routines[best]) < plannedSets(&routines[best])) return best;
+    if (bestDay == today && leftHalf(today, best)) return best;
     return (best + 1) % nRoutines;
 }
 int pinTotal(const Pins *p, int pin) {
@@ -1223,6 +1385,7 @@ int platesPerSide(int side, int count[NDISC]) {
 const Exercise *findExercise(const char *key) {
     for (int r = 0; r < nRoutines; r++)
         for (int i = 0; i < routines[r].n; i++) if (!strcmp(exKey(&routines[r].ex[i]), key)) return &routines[r].ex[i];
+    for (int d = nPlans - 1; d >= 0; d--) { int i = exIn(&dayPlan[d].r, key); if (i >= 0) return &dayPlan[d].r.ex[i]; } // añadido solo para un dia
     return NULL;
 }
 double setVolume(const SetRec *r) {
@@ -1476,6 +1639,7 @@ bool putBlock(const BlockRec *b) {
     if (old && !memcmp(old, b, sizeof *b)) return true;
     if (old) *old = *b; else if (!pushBlock(b)) return false;
     dataVer++;
+    dataTouched(b->day);
     FILE *f = blocksDirty || adopted || !exists("bloques.csv") ? NULL : beginAppend("bloques.csv");
     if (!f) return saveBlocks();
     writeBlockRec(f, b);
@@ -1512,14 +1676,25 @@ static bool loadBlocks(void) {
 }
 bool planWeight(const char *routine, const char *key, int w) {
     int r = routineIndex(routine);
+    bool ok = true, found = false;
     for (int i = 0; r >= 0 && i < routines[r].n; i++) {
         Exercise *e = &routines[r].ex[i];
         if (strcmp(exKey(e), key)) continue;
         bool same = true;
         for (int k = 0; k < e->nPlan; k++) { same &= e->planW[k] == w; e->planW[k] = w; }
-        return same || !planMine || saveRoutines(key);
+        ok = same || !planMine || saveRoutines(key);
+        found = true;
+        break;
     }
-    return false;
+    bool any = false;
+    for (int d = 0; d < nPlans; d++) {
+        int i = strcmp(dayPlan[d].r.name, routine) ? -1 : exIn(&dayPlan[d].r, key);
+        if (i < 0) continue;
+        found = true;
+        Exercise *e = &dayPlan[d].r.ex[i];
+        for (int k = 0; k < e->nPlan; k++) { any |= e->planW[k] != w; e->planW[k] = w; }
+    }
+    return found && (!any || savePlans()) && ok;
 }
 
 static SetRec *topSet(int day, const char *routine, const Exercise *e) {
@@ -1691,12 +1866,21 @@ Diary diaryGet(int day) {
     int i = diaryAt(day);
     return sameDay(i, day) ? diary[i] : emptyDiary(day);
 }
+// El peso de un dia es el ultimo apuntado hasta entonces; antes del primero, el primero. Se pregunta con dias cada vez mayores.
+static int diaryWeights(void) { for (int i = 0; i < nDiary; i++) if (diary[i].weight > 0) return diary[i].weight; return 0; }
+static int firstWeight(void) { for (int i = 0; i < nDiary; i++) if (diary[i].weight > 0) return diary[i].day; return INT_MAX; }
+WeightAt weightStart(void) { return (WeightAt){0, diaryWeights()}; }
+int weightOn(WeightAt *w, int day) {
+    for (; w->i < nDiary && diary[w->i].day <= day; w->i++) if (diary[w->i].weight > 0) w->kg = diary[w->i].weight;
+    return w->kg;
+}
 bool diaryLater(const Diary *in) {
     if (lateDay != in->day && !diaryFlush()) return false;
     Diary d = *in;
     copyText(d.notes, sizeof d.notes, in->notes);
     int i = diaryAt(d.day);
     bool old = sameDay(i, d.day);
+    if (d.weight != (old ? diary[i].weight : -1)) dataTouched(firstWeight() < d.day ? d.day : 0); // el primer peso vale tambien para los dias de antes
     if (old) diary[i] = d;
     else if (!pushDiary(&d)) return false;
     if (lateDay != d.day) lateOld = old;
@@ -2014,8 +2198,8 @@ static int listStep(const int *v, int n, int w, int dir) {
     for (int i = n - 1; i >= 0; i--) if (v[i] < w) return v[i];
     return 0;
 }
-int nextWeight(const Exercise *e, int w, int dir) {
-    static const int BELLS[] = {400, 600, 800, 1000, 1200, 1400, 1600, 2000, 2400, 2800, 3200, 3600, 4000, 4400, 4800}, PLATES[] = {125, 250, 500, 1000, 1500, 2000, 2500, 3000, 4000, 5000};
+static const int BELLS[] = {400, 600, 800, 1000, 1200, 1400, 1600, 2000, 2400, 2800, 3200, 3600, 4000, 4400, 4800}, PLATES[] = {125, 250, 500, 1000, 1500, 2000, 2500, 3000, 4000, 5000};
+static int usualNext(const Exercise *e, int w, int dir) {
     if (e->eq == EQ_DUMBBELL) return 2 * dumbbellStep(w / 2, dir); // de mancuerna en mancuerna, en las dos manos
     if (e->eq == EQ_SINGLE) return dumbbellStep(w, dir);
     if (e->eq == EQ_KETTLE) return listStep(BELLS, sizeof BELLS / sizeof *BELLS, w, dir);
@@ -2039,6 +2223,156 @@ int nextWeight(const Exercise *e, int w, int dir) {
         if (v >= 0 && v <= 99900 && (best < 0 || (dir > 0 ? v < best : v > best))) best = v;
     }
     return best < 0 ? w : best;
+}
+// ---------- Pesos propios ----------
+// pesos.txt: «mancuernas | 11,5 13», «kettlebells | …», «discos | …» y «ejercicio | BA01 | 41». En mancuernas, lo que pesa una.
+typedef struct { char key[NAME_LEN]; int n, w[MAX_OWN]; } Own; // key vacia: es de todos los ejercicios de su tipo
+enum { NOWN = 3 + MAX_MACHINES };
+static const char *const OWN_KEY[3] = {"mancuernas", "kettlebells", "discos"};
+static Own own[NOWN]; // las tres primeras, las de tipo
+static int nOwn = 3;
+OwnFor ownFor(const Exercise *e) {
+    return e->eq == EQ_DUMBBELL || e->eq == EQ_SINGLE ? OWN_BELLS : e->eq == EQ_KETTLE ? OWN_KETTLE : e->eq == EQ_PLATE ? OWN_PLATE : e->eq == EQ_MACHINE || e->eq == EQ_PRIME ? OWN_MACHINE : OWN_ONE;
+}
+static Own *ownOf(const Exercise *e) {
+    OwnFor f = ownFor(e);
+    if (f <= OWN_PLATE) return &own[f];
+    for (int i = 3; i < nOwn; i++) if (!strcmp(own[i].key, e->name) || (e->code[0] && !strcmp(own[i].key, e->code))) return &own[i];
+    return NULL;
+}
+static int ownUnit(const Exercise *e) { return e->eq == EQ_DUMBBELL ? 2 : 1; } // se guarda lo de una
+static bool ownAdd(Own *o, int w) { // en su sitio; false si ya estaba o no cabe
+    int i = 0;
+    while (i < o->n && o->w[i] < w) i++;
+    if (o->n == MAX_OWN || (i < o->n && o->w[i] == w)) return false;
+    memmove(&o->w[i + 1], &o->w[i], (o->n++ - i) * sizeof *o->w);
+    o->w[i] = w;
+    return true;
+}
+static bool parseOwn(char *s, Own *o, int *type) { // cambia s
+    char *f[3];
+    int k = 0;
+    for (char *p = s; p && k < 3; k++) { f[k] = p; p = strchr(p, '|'); if (p) *p++ = 0; }
+    *type = -1;
+    for (int i = 0; i < 3 && k == 2; i++) if (!strcasecmp(trim(f[0]), OWN_KEY[i])) *type = i;
+    if (*type < 0 && (k != 3 || strcasecmp(trim(f[0]), "ejercicio") || !*trim(f[1]))) return false;
+    memset(o, 0, sizeof *o);
+    if (*type < 0) copyText(o->key, NAME_LEN, trim(f[1]));
+    char *save = NULL;
+    for (char *t = strtok_r(f[k - 1], " \t\r", &save); t; t = strtok_r(NULL, " \t\r", &save)) {
+        int w;
+        if (!parseDec(t, &w) || w <= 0 || w > 99900) return false;
+        ownAdd(o, w);
+    }
+    return true;
+}
+static bool saveOwn(void) { // lo que no se entiende se queda
+    char cur[sizeof dataDir], x[16];
+    strcpy(cur, dataDir);
+    strcpy(dataDir, baseDir);
+    char *old = readFile("pesos.txt");
+    bool ok = false;
+    FILE *f = !old && exists("pesos.txt") ? NULL : beginSave("pesos.txt"); // si esta y no se puede leer, no se pisa
+    if (f) {
+        if (!old) fputs("# Training Academy 3DS: tus pesos, los que salen con + y - ademas de los de siempre. En mancuernas, lo que pesa una.\n", f);
+        for (const char *t = old ? old : ""; *t;) {
+            char line[640];
+            size_t len = strcspn(t, "\n"), c = len < sizeof line - 1 ? len : sizeof line - 1;
+            memcpy(line, t, c);
+            line[c] = 0;
+            Own o;
+            int type;
+            char *s = trim(line);
+            if (*s == '#' || (*s && !parseOwn(s, &o, &type))) { fwrite(t, 1, len, f); fputc('\n', f); }
+            t += len + (t[len] == '\n');
+        }
+        for (int i = 0; i < nOwn; i++) {
+            if (!own[i].n) continue;
+            if (i < 3) fprintf(f, "%s |", OWN_KEY[i]); else fprintf(f, "ejercicio | %s |", own[i].key);
+            for (int k = 0; k < own[i].n; k++) fprintf(f, " %s", fileW(own[i].w[k], x));
+            fputc('\n', f);
+        }
+        ok = endSave(f, "pesos.txt");
+    }
+    free(old);
+    strcpy(dataDir, cur);
+    return ok;
+}
+static void loadOwn(void) {
+    char cur[sizeof dataDir], *save = NULL;
+    memset(own, 0, sizeof own);
+    nOwn = 3;
+    strcpy(cur, dataDir);
+    strcpy(dataDir, baseDir);
+    char *t = readFile("pesos.txt");
+    strcpy(dataDir, cur);
+    for (char *l = t ? strtok_r(t, "\n", &save) : NULL; l; l = strtok_r(NULL, "\n", &save)) {
+        Own o;
+        int type;
+        char *s = trim(l);
+        if (!strncmp(s, "\xEF\xBB\xBF", 3)) s += 3;
+        if (*s == '#' || !*s || !parseOwn(s, &o, &type)) continue;
+        Own *to = type >= 0 ? &own[type] : NULL;
+        for (int i = 3; i < nOwn && !to; i++) if (!strcmp(own[i].key, o.key)) to = &own[i];
+        if (!to) { if (nOwn == NOWN) continue; to = &own[nOwn++]; strcpy(to->key, o.key); }
+        for (int i = 0; i < o.n; i++) ownAdd(to, o.w[i]);
+    }
+    free(t);
+}
+int ownList(const Exercise *e, int out[MAX_OWN]) {
+    const Own *o = ownOf(e);
+    for (int i = 0; o && i < o->n; i++) out[i] = o->w[i] * ownUnit(e);
+    return o ? o->n : 0;
+}
+bool ownHas(const Exercise *e, int w) {
+    const Own *o = ownOf(e);
+    for (int i = 0; o && i < o->n; i++) if (o->w[i] * ownUnit(e) == w) return true;
+    return false;
+}
+OwnResult ownPut(const Exercise *e, int w) {
+    Own *o = ownOf(e), was;
+    if (w <= 0 || w % ownUnit(e) || ownHas(e, w)) return OWN_OK; // nada que guardar
+    if (!o) {
+        for (int i = 3; i < nOwn && !o; i++) if (!own[i].n) o = &own[i]; // una que se quedo vacia
+        if (!o) { if (nOwn == NOWN) return OWN_FULL; o = &own[nOwn++]; }
+        memset(o, 0, sizeof *o);
+        copyText(o->key, NAME_LEN, exKey(e));
+    }
+    was = *o;
+    if (!ownAdd(o, w / ownUnit(e))) return OWN_FULL;
+    if (saveOwn()) return OWN_OK;
+    *o = was;
+    return OWN_FAIL;
+}
+bool ownDrop(const Exercise *e, int w) {
+    Own *o = ownOf(e), was;
+    if (!o || !ownHas(e, w)) return true;
+    was = *o;
+    for (int i = 0; i < o->n; i++) if (o->w[i] * ownUnit(e) == w) { memmove(&o->w[i], &o->w[i + 1], (--o->n - i) * sizeof *o->w); break; }
+    if (saveOwn()) return true;
+    *o = was;
+    return false;
+}
+static bool isIn(const int *v, int n, int w) { for (int i = 0; i < n; i++) if (v[i] == w) return true; return false; }
+bool usualWeight(const Exercise *e, int w) {
+    if (!w) return true;
+    if (ownFor(e) == OWN_BELLS) { if (w % ownUnit(e)) return false; for (int i = 0; i < NDUMB; i++) if (dumbbellAt(i) * ownUnit(e) == w) return true; return false; }
+    if (e->eq == EQ_KETTLE) return isIn(BELLS, sizeof BELLS / sizeof *BELLS, w);
+    if (e->eq == EQ_PLATE) return isIn(PLATES, sizeof PLATES / sizeof *PLATES, w);
+    const Machine *m = e->eq == EQ_MACHINE ? machineOf(e->name) : NULL;
+    if (!m) return w >= barOf(e) && (w - barOf(e)) % cfg.step == 0;
+    if (m->n) return isIn(m->w, m->n, w) || (m->extra && isIn(m->w, m->n, w - m->extra));
+    return w % m->step == 0 || (m->extra && w > m->extra && (w - m->extra) % m->step == 0);
+}
+int nextWeight(const Exercise *e, int w, int dir) {
+    int v, list[MAX_OWN], n = ownList(e, list);
+    if (n && ownFor(e) >= OWN_ONE && !(e->eq == EQ_MACHINE && machineOf(e->name)) && isIn(list, n, w) && !usualWeight(e, w)) { // de uno propio se vuelve a los de siempre, no se arrastra su pico
+        int least = barOf(e), q = w > least ? (w - least) / cfg.step : 0;
+        v = w < least ? (dir > 0 ? least : w) : least + (dir > 0 ? q + 1 : q) * cfg.step;
+        if (v > 99900) v = w;
+    } else v = usualNext(e, w, dir);
+    for (int i = 0; i < n; i++) if (dir > 0 ? list[i] > w && (v <= w || list[i] < v) : list[i] < w && (v >= w || list[i] > v)) v = list[i];
+    return v;
 }
 
 // ---------- Discos de cada serie ----------
@@ -2140,6 +2474,7 @@ bool barChoose(Exercise *in, BarKind kind, int w, bool had) {
     }
     if (any) { // primero las series: si se corta aqui, al volver a elegir ya no hay ninguna sin barra
         dataVer++;
+        dataTouched(0);
         ok = rewriteSets();
     }
     for (int r = 0; r < nRoutines; r++)
@@ -2150,6 +2485,17 @@ bool barChoose(Exercise *in, BarKind kind, int w, bool had) {
             e->bar = kind;
             e->barW = w;
         }
+    bool plans = false;
+    for (int d = 0; d < nPlans; d++) {
+        int i = exIn(&dayPlan[d].r, key);
+        if (i < 0) continue;
+        Exercise *e = &dayPlan[d].r.ex[i];
+        for (int k = 0; k < e->nPlan && !had; k++) e->planW[k] += w;
+        e->bar = kind;
+        e->barW = w;
+        plans = true;
+    }
+    if (plans) ok &= savePlans();
     return saveRoutines(key) && ok;
 }
 void fixLoad(const Exercise *in, SetRec *r) {
@@ -2191,6 +2537,7 @@ bool saveSettings(void) {
     if (cfg.lang >= 0) fprintf(f, "idioma=%s\n", cfg.lang == EN ? "en" : "es");
     if (cfg.given) fputs("rutina ofrecida=1\n", f);
     if (cfg.tuned) fputs("bloques ofrecidos=1\n", f);
+    if (cfg.theme[0]) fprintf(f, "tema=%s\n", cfg.theme);
     return endSave(f, "ajustes.txt");
 }
 // Si en rutina.txt se cambia el nombre de un entreno, lo guardado con el nombre viejo pasa al nuevo.
@@ -2288,6 +2635,7 @@ bool loadAll(char *err, size_t en) {
     err[0] = 0;
     nSets = nDiary = nTimes = nKnown = 0;
     dataVer++;
+    dataTouched(0);
     lateDay = -1;
     nBlocks = nExtras = 0;
     extrasDirty = extrasLoose = extrasLate = blocksDirty = blocksLoose = setsDirty = diaryDirty = timesDirty = setsLoose = diaryLoose = timesLoose = adopted = false;
@@ -2337,6 +2685,7 @@ bool loadAll(char *err, size_t en) {
     planMine = mine;
     memset(&moves, 0, sizeof moves);
     if (t && mine) for (const char *p = t; *p;) { char line[640]; moveLine(nextLine(&p, line, sizeof line), &moves); }
+    loadPlans();
     free(t);
     t = readFile("ajustes.txt");
     if (t) {
@@ -2349,6 +2698,7 @@ bool loadAll(char *err, size_t en) {
             for (int i = 0; i < 5; i++) if (!strncmp(s, K[i], strlen(K[i]))) *v[i] = atoi(s + strlen(K[i]));
             if (!strncmp(s, "rutina ofrecida=", 16)) c.given = atoi(s + 16) != 0;
             if (!strncmp(s, "bloques ofrecidos=", 18)) c.tuned = atoi(s + 18) != 0;
+            if (!strncmp(s, "tema=", 5)) strncpy(c.theme, s + 5, sizeof c.theme - 1);
             if (!strncmp(s, "idioma=", 7)) c.lang = !strcmp(s + 7, "en") ? EN : !strcmp(s + 7, "es") ? ES : -1;
         }
         if (c.step < 50 || c.step > 2000) c.step = 250;
@@ -2474,6 +2824,7 @@ bool loadProfiles(const char *first, char *err, size_t en) {
     profileDir(profiles[active].id, dataDir, sizeof dataDir);
     if (!loadAll(err, en)) return false;
     loadMachines(err, en);
+    loadOwn();
     profilesText(b, sizeof b); // al arrancar se escribe solo si ha cambiado algo: en la SD cuesta
     if (strcmp(b, was) && !saveProfiles() && !err[0]) snprintf(err, en, T(TX_NO_SE_PUEDE_ESCRIBIR_EN_LA));
     return true;
@@ -2612,6 +2963,7 @@ int addHistory(const char *t) {
     if (!ok || !saveTimes() || !rewriteSets()) return -1;
     adoptRenamed();
     dataVer++;
+    dataTouched(0);
     snprintf(b, sizeof b, "entrenos=%d\n", added);
     return dataSave(HISTORY, b) ? added : -1;
 }

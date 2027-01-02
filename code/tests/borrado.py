@@ -23,11 +23,11 @@ new=lambda n:(shutil.rmtree(f'{T}/{n}',ignore_errors=True),os.makedirs(f'{T}/{n}
 def clone(a,n): d=f'{T}/{n}'; shutil.rmtree(d,ignore_errors=True); shutil.copytree(a,d); return d
 def same(x,y): return x=={k:v for k,v in y.items()}
 # ---- borrar
-b=new('base'); run(b,'fill',60); open(A(b)+'/bloques.csv','w').write('fecha;entreno;ejercicio;codigo;formato;cada;reps previstas;reps hechas;completos;de;reps de mas;segundos;con pausa;junto a\n2026-06-01;A;B;CA04;emom;1;36;36;9;9;0;540;0;\n'); run(b,'make'); f0=files(b)
+b=new('base'); run(b,'fill',60); open(A(b)+'/bloques.csv','w').write('fecha;entreno;ejercicio;codigo;formato;cada;reps previstas;reps hechas;completos;de;reps de mas;segundos;con pausa;junto a\n2026-06-01;A;B;CA04;emom;1;36;36;9;9;0;540;0;\n'); [open(A(b)+'/'+s+f,'w').write('#\n') for s in('','perfil2/') for f in('hoy.txt','logros.txt')]; run(b,'make'); f0=files(b)
 print(sorted(f0))
 for what,sub in(('0',''),('perfil2','perfil2/'),('todo',None)):
     d=clone(b,'w'+what); assert run(d,'wipe',what,b='san').stdout.strip()=='0'
-    want={} if sub is None else {k:v for k,v in f0.items() if k not in(sub+'series.csv',sub+'tiempos.csv',sub+'bloques.csv')}
+    want={} if sub is None else {k:v for k,v in f0.items() if k not in(sub+'series.csv',sub+'tiempos.csv',sub+'bloques.csv',sub+'hoy.txt',sub+'logros.txt')}
     assert files(d)==want,(what,sorted(files(d))); cop=os.listdir(A(d)+'/copias'); assert any(x.startswith('antes-de-borrar') for x in cop),cop
     assert not os.path.exists(d+'/Training Academy/datos.zip')
     v=clone(b,'v'+what); os.rename(v+'/Training Academy',v+'/Big Training Academy'); o=open(v+'/Big Training Academy/datos.zip','rb').read(); assert run(v,'wipe',what,b='san').stdout.strip()=='0' and run(v,'offer').stdout.split()[0]=='0' and open(v+'/Big Training Academy/datos.zip','rb').read()==o # la de cuando se llamaba «Big», intacta y sin ofrecerse

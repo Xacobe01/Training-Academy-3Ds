@@ -14,7 +14,7 @@ void star(float x, float y, float z, bool on) {
 // La medalla de un juego, con sus puntos. m: 0 sin medalla, 1 bronce, 2 plata, 3 oro.
 void award(float cx, float cy, int m, int points, float z) {
     u32 in_ = m ? rankC(m - 1) : TRACK, ed = m ? rankE(m - 1) : SOFT;
-    if (m) for (int s = -1; s <= 1; s += 2) tri3(cx + s * 4 * z, cy + 14 * z, HOT, cx + s * 26 * z, cy + 16 * z, HOT, cx + s * 18 * z, cy + 43 * z, SUN_E);
+    if (m) for (int s = -1; s <= 1; s += 2) tri3(cx + s * 4 * z, cy + 14 * z, HOT, cx + s * 26 * z, cy + 16 * z, HOT, cx + s * 18 * z, cy + 43 * z, WARN);
     disc(cx, cy, 33 * z, INK); disc(cx, cy, 31 * z, ed); disc(cx, cy, 26 * z, in_);
     if (z < 1.05f) textf(points > 99 ? F20 : F28, cx, cy - (points > 99 ? 15 : 20), C, INK, "%d", points);
 }

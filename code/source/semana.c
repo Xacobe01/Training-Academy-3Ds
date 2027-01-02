@@ -125,9 +125,10 @@ void weekOf(int today, Week *w) {
     }
     for (int t = 0; t < w->nTrain; t++) {
         int r = routineIndex(w->train[t].routine);
-        for (int i = 0; r >= 0 && i < routines[r].n; i++) {
-            const Exercise *e = &routines[r].ex[i];
-            int done = setsDone(w->train[t].day, &routines[r], e);
+        const Routine *q = r < 0 ? NULL : planOf(w->train[t].day, r);
+        for (int i = 0; q && i < q->n; i++) {
+            const Exercise *e = &q->ex[i];
+            int done = setsDone(w->train[t].day, q, e);
             if (e->fmt || done >= e->sets) continue;
             if (!w->nPart++) { w->part = exKey(e); w->partDone = done; w->partOf = e->sets; }
         }
@@ -163,12 +164,13 @@ int dayRows(const Train *t, int weekFrom, Row *r, int max) {
         if (k == n) r[n++] = (Row){.key = setKey(s), .c = changeOf(setKey(s), t->routine, t->day, t->day + 1, weekFrom)};
         if (r[k].n < MAX_SETS) r[k].set[r[k].n++] = s;
     }
+    const Routine *q = ro < 0 ? NULL : planOf(t->day, ro);
     int at[64]; // en el orden de la rutina; lo que ya no este en ella, detras
     for (int k = 0; k < n && k < 64; k++) {
         at[k] = 1000 + k;
-        for (int i = 0; ro >= 0 && i < routines[ro].n; i++) if (!strcmp(exKey(&routines[ro].ex[i]), r[k].key)) { at[k] = i; if (!r[k].block) r[k].of = r[k].n && r[k].set[0]->set == TRY_SET ? 1 : routines[ro].ex[i].sets; }
+        for (int i = 0; q && i < q->n; i++) if (!strcmp(exKey(&q->ex[i]), r[k].key)) { at[k] = i; if (!r[k].block) r[k].of = r[k].n && r[k].set[0]->set == TRY_SET ? 1 : q->ex[i].sets; }
     }
-    for (int i = 1; i < n && i < 64; i++) for (int j = i; j && at[j] < at[j - 1]; j--) { Row q = r[j]; r[j] = r[j - 1]; r[j - 1] = q; int a = at[j]; at[j] = at[j - 1]; at[j - 1] = a; }
+    for (int i = 1; i < n && i < 64; i++) for (int j = i; j && at[j] < at[j - 1]; j--) { Row w = r[j]; r[j] = r[j - 1]; r[j - 1] = w; int a = at[j]; at[j] = at[j - 1]; at[j - 1] = a; }
     return n;
 }
 bool dayCali(const Row *r, int n) { for (int i = 0; i < n; i++) if (r[i].block) return true; return false; }

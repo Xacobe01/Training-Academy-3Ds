@@ -5,7 +5,7 @@
 
 # The code
 
-This is the full code of version 1.0, written in C with libctru, citro2d and citro3d.
+This is the full code of version 1.1, written in C with libctru, citro2d and citro3d.
 
 > [!NOTE]
 > © 2026 Xacobe01. Licence: [GPL 3.0](../LICENSE). You can use this code, change it and share it. If you share your own version, share its code under the same licence. It covers the drawings and the music too. The Fredoka typeface keeps its [SIL Open Font License](fonts/OFL.txt), and libctru, citro2d and citro3d keep their own licences.

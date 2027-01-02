@@ -54,7 +54,7 @@ static void track(const Work *k) { // hechos, el de ahora y los que faltan. En l
         bool done = i < at, here = i == at && k->state != WK_DONE, bad = false;
         for (int q = i * per; q < (i + 1) * per; q++) bad |= k->state == WK_DONE ? q < k->round && k->reps[q] < k->goal[q] : q < k->round + (here && per == 1) && k->miss[q];
         float x = x0 + gap * i, r = here ? r0 + 2 : r0;
-        if (i < n - 1 && gap > 36) for (int q = 0; q < 3; q++) disc(x + gap * (0.36f + 0.14f * q), y, 2.5f, done ? LEAF : SUN_E);
+        if (i < n - 1 && gap > 36) for (int q = 0; q < 3; q++) disc(x + gap * (0.36f + 0.14f * q), y, 2.5f, done ? LEAF : PEND);
         disc(x + 1.5f, y + 1.5f, r, SHADOW); disc(x, y, r, here ? HOT : bad ? RED_E : done ? LEAF_E : CARD_E);
         disc(x, y, r - 2, bad ? HOT : done ? LEAF : here ? SUN : CARD);
         if (r0 < 8) continue; // muchos: solo el color
@@ -104,6 +104,7 @@ static int stepRow(float y, const char *label, const char *val, bool sel, bool k
     }
     int f = textW(F20, val) > 52 ? F16 : F20;
     textFit(f, 233, y + (f == F16 ? 6 : 3), C, HOT, val, 56);
+    if (kg && tap(207, y - 1, 53, 32)) return 2;
     if (sel && (in.rep & (KEY_LEFT | KEY_RIGHT))) r = in.rep & KEY_RIGHT ? 1 : -1;
     return r;
 }
@@ -272,7 +273,7 @@ static void nextCard(const WorkView *v) {
 }
 static bool bienButton(const WorkView *v) {
     btnKey = KEY_A;
-    float o = confirmButton(!v->calm, 40, 162, 238, 40, 18, pulse(SUN, RGB(255, 240, 140)), SUN_E);
+    float o = confirmButton(!v->calm, 40, 162, 238, 40, 18, pulse(SUN, SUN_HI), SUN_E);
     btnKey = 0;
     keyText(F20, 159 + o, 168 + o, v->calm ? SOFT : HOT, T(TX_BK_BIEN), "A", false);
     return !v->calm && (tap(36, 159, 246, 48) || (in.down & KEY_A));
@@ -371,7 +372,7 @@ Act pWorkBottom(const WorkView *v) {
         animate();
         card(8, 8, 302, 112, 10, 3, BOARD, CARD_E);
         stairs(k, 20, 20, 278, 84);
-        bigButton(56, 134, 206, 44, pulse(SUN, RGB(255, 240, 140)), SUN_E, HOT, T(TX_BK_EMPEZAR_YA), "A", false, KEY_A);
+        bigButton(56, 134, 206, 44, pulse(SUN, SUN_HI), SUN_E, HOT, T(TX_BK_EMPEZAR_YA), "A", false, KEY_A);
         textFit(F13, 159, 188, C, SOFT, T(TX_BK_SUENA), 290);
         u32 key = in.down | footer((Hint[]){{"START", T(TX_MJ_PAUSA_BOTON), KEY_START}}, 1);
         if (key & KEY_START) { cue(SFX_OK, 1); return (Act){BK_PAUSA, 0, 0}; }
@@ -393,11 +394,12 @@ Act pWorkBottom(const WorkView *v) {
             kgText(&k->ex[which], k->w[which], w, sizeof w);
             d = stepRow(76, T(k->ex[which].eq == EQ_ASSIST ? TX_BK_GOMA : TX_BK_KILOS), *w ? w : "0 kg", true, true);
         }
-        bigButton(8, kgs ? 118 : 94, 302, kgs ? 64 : 84, pulse(SUN, RGB(255, 240, 140)), SUN_E, HOT, T(TX_BK_EMPEZAR_YA), "A", false, KEY_A);
+        bigButton(8, kgs ? 118 : 94, 302, kgs ? 64 : 84, pulse(SUN, SUN_HI), SUN_E, HOT, T(TX_BK_EMPEZAR_YA), "A", false, KEY_A);
         char note[NOTE_LEN] = "";
         if (kgs) noteAt(&k->ex[wkEx(k, k->round)], wkSet(k, k->round) - 1, note, sizeof note); // arriba su sitio es de los kilos
         textFit(F13, 159, 188, C, *note ? INK : SOFT, *note ? note : T(k->fmt == FM_EMOM ? TX_BK_NO_TOQUES : TX_BK_SUENA), 290);
-        u32 key = in.down | footer((Hint[]){{"B", T(TX_MAPA), KEY_B}, {"START", T(TX_MJ_PAUSA_BOTON), KEY_START}}, 2);
+        u32 key = in.down | footer((Hint[]){{"B", T(TX_MAPA), KEY_B}, {"START", T(TX_MJ_PAUSA_BOTON), KEY_START}, {"Y", T(TX_PE_TITULO), KEY_Y}}, kgs ? 3 : 2);
+        if (kgs && (d == 2 || (key & KEY_Y))) { cue(SFX_OK, 1); return (Act){BK_KG_TECLADO, which, 0}; }
         if (d) { cue(SFX_WEIGHT, d > 0 ? 1.06f : 0.94f); return (Act){BK_KG, which, d}; }
         if (key & KEY_B) { cue(SFX_BACK, 1); return (Act){BK_ATRAS, 0, 0}; }
         if (key & KEY_START) { cue(SFX_OK, 1); return (Act){BK_PAUSA, 0, 0}; }
@@ -481,7 +483,7 @@ Act pTryBottom(int reps, bool calm) {
     }
     if (in.rep & (KEY_LEFT | KEY_RIGHT)) d = in.rep & KEY_RIGHT ? 1 : -1;
     btnKey = KEY_A;
-    float o = confirmButton(!calm, 40, 122, 238, 42, 18, pulse(SUN, RGB(255, 240, 140)), SUN_E);
+    float o = confirmButton(!calm, 40, 122, 238, 42, 18, pulse(SUN, SUN_HI), SUN_E);
     btnKey = 0;
     keyText(F20, 159 + o, 129 + o, calm ? SOFT : HOT, T(TX_APUNTAR), "A", false);
     textWrap(F13, 159, 174, C, SOFT, T(TX_PR_LUEGO), 290, 15);
@@ -599,6 +601,7 @@ void pNumsTop(void) {
     else if (p->fmt == FM_CIRC) textf(F16, 24, 183, L, HOT, T(TX_BK_TOTAL_MIN), p->every);
     else if (all) textf(F16, 24, 183, L, HOT, T(TX_BK_TOTAL_REPS), reps, mins); else textf(F16, 24, 183, L, HOT, T(TX_BK_TOTAL_MIN), mins);
 }
+bool nuToday;
 Act pNumsBottom(void) {
     Act a = {0};
     NumRow r[2 + 2 * MAX_GROUP];
@@ -624,21 +627,25 @@ Act pNumsBottom(void) {
         if (!live) in.tap = in.touching = false;
         int d = stepRow(y, l, b, i == nl.sel, r[i].what == NR_KG);
         if (!live) in = keep;
-        if (d && !a.what) { a = (Act){NU_CAMBIA, i, d}; nl.sel = i; cue(r[i].what == NR_KG ? SFX_WEIGHT : SFX_PICK, d > 0 ? 1.06f : 0.94f); }
+        if (d == 2 && !a.what) { a = (Act){NU_TECLADO, i, 0}; nl.sel = i; cue(SFX_OK, 1); }
+        else if (d && !a.what) { a = (Act){NU_CAMBIA, i, d}; nl.sel = i; cue(r[i].what == NR_KG ? SFX_WEIGHT : SFX_PICK, d > 0 ? 1.06f : 0.94f); }
     }
     nWho = r[nl.sel].what >= NR_REPS ? r[nl.sel].i : nWho < nu.n ? nWho : 0;
     listBar(&nl, n, H, Y0, Y1);
     stripe(Y1 + 4, 213);
-    bigButton(40, 164, 238, 38, LEAF, LEAF_E, WHITE, T(nu.at < 0 ? TX_BK_ANADIR_BLOQUE : TX_LISTO), "A", true, KEY_A);
+    bigButton(40, 164, 238, 38, LEAF, LEAF_E, WHITE, T(nu.at >= 0 ? TX_LISTO : nuToday ? TX_EE_ANADIR_HOY : TX_BK_ANADIR_BLOQUE), "A", true, KEY_A);
     bool ok = tap(36, 160, 246, 46) || (in.down & KEY_A);
-    Hint hs[3];
+    Hint hs[4];
     int nh = 0;
     bool more = nu.n < MAX_GROUP && nu.ex[0].fmt != FM_LADDER;
     if (more) hs[nh++] = (Hint){"X", T(TX_BK_OTRO), KEY_X};
     if (nu.n > 1) hs[nh++] = (Hint){"Y", T(TX_QUITAR), KEY_Y};
     hs[nh++] = (Hint){"B", T(TX_ATRAS), KEY_B};
+    bool kilos = r[nl.sel].what == NR_KG;
+    if (kilos) hs[nh++] = (Hint){"START", T(TX_PE_TITULO), KEY_START};
     u32 k = in.down | footer(hs, nh);
     if (a.what) return a;
+    if (kilos && (k & KEY_START)) { cue(SFX_OK, 1); return (Act){NU_TECLADO, nl.sel, 0}; }
     if (ok) { cue(SFX_OK, 1); return (Act){NU_LISTO, 0, 0}; }
     if (k & KEY_B) { cue(SFX_BACK, 1); return (Act){NU_ATRAS, 0, 0}; }
     if ((k & KEY_X) && more) { cue(SFX_OK, 1); return (Act){NU_OTRO, 0, 0}; }

@@ -2,7 +2,7 @@
 #include <math.h>
 #include "cuerpo.h"
 #define FIXED(r, g, b) ((u32)(r) | (u32)(g) << 8 | (u32)(b) << 16 | 255u << 24) // como RGB, pero vale fuera de una funcion
-const Look COACH = {FIXED(190, 98, 56), FIXED(156, 74, 42), FIXED(250, 132, 30), FIXED(70, 76, 96), 0, true};
+Look COACH = {FIXED(190, 98, 56), FIXED(156, 74, 42), FIXED(250, 132, 30), FIXED(70, 76, 96), 0, true};
 static float ox, oy, k = 1; // origen y escala
 static const Look *lk = &COACH;
 void bodyAt(float x, float y, float scale, const Look *l) { ox = x; oy = y; k = scale; lk = l ? l : &COACH; }

@@ -33,6 +33,7 @@
 #undef at
 #include "../source/juego.c"
 #include <assert.h>
+static const Theme PLAIN; const Theme *th = &PLAIN; // los colores no cuentan en los juegos
 Input in; bool tapHit, repHit; int tick;
 u64 osGetTime(void) { static u64 t = 1; return t += 7919; }
 bool tap(float x, float y, float w, float h) { return in.tap && in.x >= x && in.x < x + w && in.y >= y && in.y < y + h; }

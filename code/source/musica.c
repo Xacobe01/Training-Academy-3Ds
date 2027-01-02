@@ -23,8 +23,8 @@ typedef struct {
 enum { NFIXED = M_END + 1, NTRACK = NSONG + NJINGLE, NV = 3, JV = NV }; // tres voces de tema y una de melodias
 static const char *FILES[NTRACK] = {
     "romfs:/titulo.adp", "romfs:/rutinas.adp", "romfs:/entreno.adp", "romfs:/final.adp",
-    "romfs:/crear.adp", "romfs:/diario.adp", "romfs:/arcade.adp", "romfs:/accion.adp", "romfs:/cabeza.adp", "romfs:/flexiones.adp",
-    "romfs:/presenta.adp", "romfs:/resultado.adp", "romfs:/record.adp"};
+    "romfs:/crear.adp", "romfs:/diario.adp", "romfs:/arcade.adp", "romfs:/accion.adp", "romfs:/cabeza.adp", "romfs:/flexiones.adp", "romfs:/logros.adp",
+    "romfs:/presenta.adp", "romfs:/resultado.adp", "romfs:/record.adp", "romfs:/medalla.adp", "romfs:/logro.adp"};
 static Track tracks[NTRACK];
 static bool on;
 static volatile bool stopLoad, held;
@@ -43,6 +43,10 @@ static bool paused[NV];
 static volatile Order order[NV + 1]; // lo que hara el hilo del sonido en el bloque siguiente
 static volatile bool begun[NV];
 static int jingle = -1, jingleLeft; // cual suena y cuadros que le quedan
+enum { PRIZE_IN = 10, PRIZE_GAP = 24, PRIZE_OUT = 36 }; // cuadros de silencio antes de un premio, entre dos y despues
+static int prizes[2], nPrizes;     // premios que esperan
+static int quiet;                  // cuadros de silencio que quedan
+static float prizeVol;
 static Song want = M_NONE, soon = M_NONE, target = M_NONE; // lo pedido, lo que vendra y lo que toca oir ahora
 static float master = 1;
 static float top = 1;   // tope de la musica mientras suena un efecto fuerte
@@ -256,7 +260,7 @@ void musicStart(Song s) {
 bool musicReady(Song s) { return on && s > M_NONE && s < NSONG && tracks[s].state == READY; }
 
 static void mix(int v) {
-    float g = (v == JV ? 1 : gain[v] * under) * fminf(master, top), l[12] = {g, 0}, r[12] = {0, g};
+    float g = v == JV && jingle >= J_MEDAL ? fminf(0.85f * prizeVol, top) : (v == JV ? 1 : gain[v] * under) * fminf(master, top), l[12] = {g, 0}, r[12] = {0, g};
     ndspChnSetMix(2 * v, l);
     ndspChnSetMix(2 * v + 1, r);
 }
@@ -287,6 +291,15 @@ void musicJingle(Jingle j) {
     jingleLeft = t->h[0].loop * 60 / t->h[0].rate;
     mix(JV);
     order[JV] = DO_START;
+}
+// Los premios son efectos: se oyen aunque la musica este a cero. La musica se calla del todo, antes y despues; un record y
+// un logro en la misma serie suenan uno detras de otro, con un silencio en medio.
+void musicPrize(Jingle j, float vol) {
+    if (!on || vol <= 0) return;
+    prizeVol = vol;
+    if (jingle == (int)j || nPrizes == 2 || (nPrizes && prizes[0] == (int)j)) return; // pedido dos veces
+    if (jingle < J_MEDAL && !nPrizes) quiet = PRIZE_IN;
+    prizes[nPrizes++] = j;
 }
 static void lower(float to, int ms) {
     if (to < top) top = to;
@@ -329,8 +342,18 @@ void musicTick(void) {
     if (!on) return;
     if (topWait) topWait--;
     else if (top < 1) top = fminf(1, top + 1 / 60.0f);
-    if (jingleLeft && !--jingleLeft) silence(JV);
-    under = jingleLeft ? fmaxf(0.3f, under - 0.12f) : fminf(1, under + 0.02f);
+    if (jingleLeft && !--jingleLeft) {
+        if (jingle >= J_MEDAL) quiet = nPrizes ? PRIZE_GAP : PRIZE_OUT;
+        silence(JV);
+    }
+    if (quiet && !--quiet && nPrizes) {
+        int j = prizes[0];
+        prizes[0] = prizes[1];
+        nPrizes--;
+        musicJingle(j);
+    }
+    bool hush = quiet || jingle >= J_MEDAL;
+    under = hush || jingleLeft ? fmaxf(hush ? 0 : 0.3f, under - 0.12f) : fminf(1, under + 0.02f);
     if (jingle >= 0) mix(JV);
 
     if (want == M_NONE || musicReady(want)) target = want; // si aun no ha llegado, sigue la de antes

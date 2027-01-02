@@ -94,7 +94,7 @@ static void skipper(const Who *w, float x, float gy, float z, float th, float up
 static float hopOf(int t, int n, float h) { float k = t / (float)n; return k <= 0 || k >= 1 ? 0 : 4 * h * k * (1 - k); }
 static void top(void) {
     char b[24];
-    rect(0, 176, 400, 38, RGB(222, 172, 96)); rect(0, 175, 400, 2, INK);
+    rect(0, 176, 400, 38, th->gym); rect(0, 175, 400, 2, INK);
     for (int s = 0; s < 2; s++) { // los de fondo, que tambien se enredan
         const Who w = whoStart(s ? 2 : 5);
         int n = s ? 52 : 64, c = (tick + s * 97) % (n * 9), t = c % n;

@@ -225,8 +225,9 @@ Act pEditBottom(const EditView *v) {
     if (ed.l.sel >= n) ed.l.sel = n - 1;
     int i = ed.l.sel, step = 0, touched = -1;
     if (ed.ask) {
-        if (ed.ask == 1 && i >= 0 && blockLen(r, ROW(i)) > 1) snprintf(b, sizeof b, "%s", T(TX_BK_QUITAR_BLOQUE));
-        else if (ed.ask == 1) snprintf(b, sizeof b, T(TX_ED_QUITAR_PREGUNTA), exName(&r->ex[i < 0 ? 0 : ROW(i)])); else snprintf(b, sizeof b, "%s", T(TX_ED_LLENA));
+        if (ed.ask == 1 && i >= 0 && ruBegun(ROW(i))) snprintf(b, sizeof b, T(TX_EE_QUITAR_RESTO), exName(&r->ex[ROW(i)]));
+        else if (ed.ask == 1 && i >= 0 && blockLen(r, ROW(i)) > 1) snprintf(b, sizeof b, "%s", T(TX_BK_QUITAR_BLOQUE));
+        else if (ed.ask == 1) snprintf(b, sizeof b, T(v->day ? TX_EE_QUITAR_HOY : TX_ED_QUITAR_PREGUNTA), exName(&r->ex[i < 0 ? 0 : ROW(i)])); else snprintf(b, sizeof b, "%s", T(TX_ED_LLENA));
         int q = question(b, ed.ask == 1 ? T(TX_QUITAR) : NULL);
         if (q == 1 && i >= 0) a = (Act){ED_QUITAR, i, 0};
         if (q) ed.ask = 0;
@@ -255,7 +256,14 @@ Act pEditBottom(const EditView *v) {
         if (len > 1) { if (len == 2) snprintf(two, sizeof two, "%s + %s", nm, exName(e + 1)); else snprintf(two, sizeof two, "%s +%d", nm, len - 1); nm = two; }
         textFit(textW(F16, nm) > (mine ? 160 : 236) ? F13 : F16, 64, y + 5, L, INK, nm, mine ? 162 : 236);
         if (e->fmt) { int z = snprintf(b, sizeof b, "%s · ", T(e->fmt == FM_EMOM ? TX_BK_FMT_EMOM : e->fmt == FM_CIRC ? TX_BK_FMT_CIRC : TX_BK_FMT_LADDER)); blkText(e, len, b + z, sizeof b - z); } else goal(e, b, sizeof b);
-        textFit(F13, 64, y + 24, L, HOT, b, mine ? 160 : 236);
+        int did = v->day < 0 ? 0 : setsDone(v->day, r, e);
+        if (did || (v->day >= 0 && e->fmt && ruBegun(ROW(k)))) { // en el entreno de hoy, lo que se lleva
+            char g[160];
+            snprintf(g, sizeof g, "%s", b);
+            int z = e->fmt ? snprintf(b, sizeof b, "%s", T(TX_EE_EMPEZADO)) : snprintf(b, sizeof b, T(TX_EE_HECHAS), did, e->sets);
+            snprintf(b + z, sizeof b - z, "%s", g);
+        }
+        textFit(F13, 64, y + 24, L, did >= e->sets ? LEAF_E : HOT, b, mine ? 160 : 236);
     }
     if (ed.carry && yc > Y0 - 12) step = carryArrows(yc + 13 + swapOff(&ed.sw, i) * H); else ed.carry = false;
     listBar(&ed.l, n, H, Y0, 213);
@@ -267,8 +275,9 @@ Act pEditBottom(const EditView *v) {
         if (i < 0) { if (ed.top) focus(195, 3, 117, 38, 15); else focus(5, 3, 188, 38, 11); }
         if (i < 0 && !ed.top) btnKey = KEY_A;
         float d = button(9, 7, 180, 29, 8, CARD, CARD_E);
-        pencil(22 + d, 14 + d, HOT); { bool big = textW(F16, r->name) <= 144; textFit(big ? F16 : F13, 36 + d, (big ? 13 : 15) + d, L, INK, r->name, 144); }
-        if (tap(7, 3, 184, 38) || (i < 0 && !ed.top && (in.down & KEY_A))) { a.what = ED_NOMBRE; cue(SFX_OK, 1); }
+        if (v->day >= 0) textFit(F16, 99 + d, 13 + d, C, INK, T(TX_EE_HOY), 164);
+        else { pencil(22 + d, 14 + d, HOT); bool big = textW(F16, r->name) <= 144; textFit(big ? F16 : F13, 36 + d, (big ? 13 : 15) + d, L, INK, r->name, 144); }
+        if (v->day < 0 && (tap(7, 3, 184, 38) || (i < 0 && !ed.top && (in.down & KEY_A)))) { a.what = ED_NOMBRE; cue(SFX_OK, 1); }
         if (i < 0 && ed.top) btnKey = KEY_A;
         d = button(199, 7, 109, 29, 13, full ? TRACK : LEAF, full ? CARD_E : LEAF_E);
         textFit(F16, 253 + d, 13 + d, C, full ? SOFT : WHITE, T(r->cali ? TX_BK_MAS_BLOQUE : TX_ED_EJERCICIO), 100);
@@ -289,6 +298,7 @@ Act pEditBottom(const EditView *v) {
     if (k & KEY_B) { a.what = ED_ATRAS; cue(SFX_BACK, 1); return a; }
     if (i < 0) return a;
     if (k & KEY_A) { a = (Act){ED_ABRIR, i, 0}; cue(SFX_OK, 1); }
+    else if ((k & KEY_X) && ruBegun(ROW(i)) && (r->ex[ROW(i)].fmt || lastDone(v->day, r->name, exKey(&r->ex[ROW(i)])) >= r->ex[ROW(i)].sets)) a = (Act){ED_HECHO, i, 0};
     else if (k & KEY_X) { ed.ask = 1; askSide = 0; cue(SFX_PICK, 0.8f); }
     else if (k & KEY_Y) { if (n > 1) { ed.carry = true; listGo(&ed.l, i); cue(SFX_PICK, 1); } else cue(SFX_EDGE, 1); }
     return a;
@@ -378,7 +388,7 @@ Act pItemBottom(const ItemView *v) {
     if (row < 0 && itAt != pk) btnKey = KEY_A; // con A se acepta desde cualquier fila que no use la A para otra cosa
     if (itAt == last) focus(26, 172, 266, 39, 17);
     float o = button(30, 175, 258, 32, 14, LEAF, LEAF_E);
-    const char *ok = T(v->fresh ? TX_IT_ANADIR : TX_LISTO);
+    const char *ok = T(!v->fresh ? TX_LISTO : v->today ? TX_EE_ANADIR_HOY : TX_IT_ANADIR);
     if (row < 0 && itAt != pk) keyText(F20, 159 + o, 179 + o, WHITE, ok, "A", true); else textFit(F20, 159 + o, 179 + o, C, WHITE, ok, 246);
     bool done = tap(26, 172, 266, 40) || (row < 0 && itAt != pk && (in.down & KEY_A));
     u32 k;

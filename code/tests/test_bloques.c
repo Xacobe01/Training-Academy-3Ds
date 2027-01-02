@@ -98,6 +98,8 @@ static void done_(void) {
     free(t); free(w); free(o);
     // Kilos cambiados al hacerlo.
     assert(planWeight("Martes", "CA04", 1500)); loadProfiles("a", err, sizeof err); assert(routines[1].ex[2].planW[8] == 1500 && routines[1].ex[2].fmt == FM_EMOM && routines[1].ex[3].every == 2);
+    assert(planWeight("Martes", "CA04", 105000)); loadProfiles("a", err, sizeof err); assert(nRoutines > 1 && routines[1].ex[2].planW[8] == MAX_KG); // un peso imposible no se lleva por delante las rutinas
+    assert(planWeight("Martes", "CA04", 1500)); loadProfiles("a", err, sizeof err);
 }
 static void ladder(void) {
     Work k; long long t = 5000000; int reps, full;

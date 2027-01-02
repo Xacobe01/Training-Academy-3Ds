@@ -93,7 +93,9 @@ Act pSettingsBottom(const SettingsView *s) {
         textFit(F13, x + d + 46, 187 + d, C, on ? HOT : INK, T(i == 2 ? TX_BO_TITULO : i ? TX_BO_RECUPERAR : TX_AJ_COPIAR_AHORA), 88);
         if (press(on ? KEY_A : 0, tap(x, 182, 92, 27))) { col = i; a = act(i == 2 ? AJ_BORRAR : i ? AJ_VER_COPIAS : AJ_COPIAR, 0, 0); cue(SFX_OK, 1); }
     }
-    if (press(KEY_B, footer((Hint[]){{"B", T(TX_ATRAS), KEY_B}}, 1))) { a = act(AJ_ATRAS, 0, 0); cue(SFX_BACK, 1); }
+    u32 k = in.down | footer((Hint[]){{"B", T(TX_ATRAS), KEY_B}, {"X", T(TX_TM_TEMA), KEY_X}}, 2);
+    if (k & KEY_B) { a = act(AJ_ATRAS, 0, 0); cue(SFX_BACK, 1); }
+    else if (k & KEY_X) { a = act(AJ_TEMA, 0, 0); cue(SFX_OK, 1); }
     return a;
 }
 

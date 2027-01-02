@@ -111,7 +111,7 @@ static void top(void) {
         char t[80];
         if (ok_) snprintf(t, sizeof t, "%s", T(TX_MJ_BIEN)); else snprintf(t, sizeof t, T(half ? TX_MJ_MU_CASI : TX_MJ_MU_ES), muscleName[c->muscle][lang]);
         float w = textW(F20, t) + 34, y = 208 + 32 * (1 - back(clamp01((SHOW - show) / 10.0f)));
-        outline(200 - w / 2, y, w, 25, 12, 2, WHITE, ok_ ? LEAF : half ? SUN_E : HOT);
+        outline(200 - w / 2, y, w, 25, 12, 2, WHITE, ok_ ? LEAF : half ? WARN : HOT);
         text(F20, 200, y - 1, C, WHITE, t);
     }
     animate();

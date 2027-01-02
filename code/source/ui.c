@@ -7,7 +7,91 @@ float fscale[NF], fbase[NF]; // fbase: de la parte de arriba de la linea a la ba
 C2D_TextBuf tbuf;
 
 float tk = 1; // escala del texto, para los numeros que botan
+
+// ---------- Dibujo directo ----------
+// citro2d prepara cada pieza con mucho calculo, y la pantalla de la serie lleva mas de mil: aqui se escriben sus puntos directamente
+// en la lista de citro2d, con la misma cuenta. La estructura es la de citro2d 1.7.0 (internal.h); si al abrir no cuadra, se dibuja por el camino de siempre.
+typedef struct { float x, y, z, u, v, p, q; u32 c; } Vtx;
+typedef struct {
+    DVLB_s *shader;
+    shaderProgram_s program;
+    C3D_AttrInfo attrInfo;
+    C3D_BufInfo bufInfo;
+    C3D_ProcTex ptBlend, ptCircle;
+    C3D_ProcTexLut ptBlendLut, ptCircleLut;
+    u32 sceneW, sceneH;
+    Vtx *vtx;
+    u16 *idx;
+    size_t vtxSize, vtxPos, idxSize, idxPos, idxLast;
+    u32 flags;
+    C3D_Mtx proj, mdlv;
+    C3D_Tex *tex;
+    u32 fade;
+} Ctx;
+extern Ctx __C2Di_Context;
+void C2Di_Update(void);
+#define G (&__C2Di_Context)
+enum { G_ON = 1, G_TEX = 8, G_MODE = 16, G_DIRTY = 62, G_MODES = 0xf00, G_IMAGE = 0x300 }; // G_IMAGE: imagen teñida del todo; vale tambien para las letras
+static bool direct;
+static void directInit(void) {
+    direct = (G->flags & G_ON) && G->vtxSize == 4 * C2D_QUADS && G->idxSize == 6 * C2D_QUADS && G->vtx && G->idx && !G->vtxPos && !G->idxPos && (G->flags >> 16 & 0xf) == 3;
+}
+static inline bool gReady(C3D_Tex *t, unsigned quads) { // textura y modo puestos, y sitio de sobra
+    if (!direct || G->vtxPos + 4 * quads > G->vtxSize || G->idxPos + 6 * quads > G->idxSize) return false;
+    if (G->tex != t) { G->tex = t; G->flags |= G_TEX; }
+    if ((G->flags & G_MODES) != G_IMAGE) G->flags = (G->flags & ~G_MODES) | G_IMAGE | G_MODE;
+    if (G->flags & G_DIRTY) C2Di_Update();
+    return true;
+}
+static inline void gQuad(float x, float y, float x1, float y1, float u, float v, float u1, float v1, u32 c) {
+    u16 *i = G->idx + G->idxPos;
+    unsigned n = G->vtxPos;
+    Vtx *p = G->vtx + n;
+    G->idxPos += 6;
+    G->vtxPos = n + 4;
+    i[0] = n; i[1] = n + 2; i[2] = n + 1; i[3] = n + 1; i[4] = n + 2; i[5] = n + 3;
+    p[0] = (Vtx){x, y, 0, u, v, 0, 1, c};
+    p[1] = (Vtx){x1, y, 0, u1, v, 0, 1, c};
+    p[2] = (Vtx){x, y1, 0, u, v1, 0, 1, c};
+    p[3] = (Vtx){x1, y1, 0, u1, v1, 0, 1, c};
+}
+
+// Medir y colocar las letras de un texto es lo mas caro de una pantalla: se guardan los ultimos textos ya colocados.
+enum { TC = 256, TCS = 40, TCG = 40 }; // los mas largos no se guardan
+typedef struct { float x, w, u, v, u1, v1; } Glyph;
+typedef struct { char s[TCS]; u8 f, n, lines; float width; Glyph g[TCG]; } Laid;
+typedef struct { CFNT_s *cfnt; C3D_Tex *sheets; float scale; } FontIn; // lo de dentro de C2D_Font
+static Laid *laid;
+static Laid *lay(int f, const char *s) { // NULL: es largo, lleva varias lineas o no hay memoria
+    if (!direct) return NULL;
+    if (!laid && !(laid = calloc(TC, sizeof *laid))) return NULL;
+    u32 h = 2166136261u + f;
+    const char *q = s;
+    for (; *q; q++) { if (*q == '\n') return NULL; h = (h ^ (u8)*q) * 16777619u; }
+    if (q - s >= TCS) return NULL;
+    Laid *l = &laid[(h ^ h >> 13) % TC];
+    if (l->lines && l->f == f && !strcmp(l->s, s)) return l;
+    if (!l->lines) l->lines = 1;
+    strcpy(l->s, s);
+    l->f = f;
+    l->n = 0;
+    float w = 0;
+    for (const u8 *p = (const u8 *)s; *p;) {
+        u32 cp;
+        int n = decode_utf8(&cp, p);
+        if (n < 0) { cp = 0xFFFD; n = 1; }
+        p += n;
+        fontGlyphPos_s d;
+        C2D_FontCalcGlyphPos(font[f], &d, C2D_FontGlyphIndexFromCodePoint(font[f], cp), 0, 1, 1);
+        if (d.width > 0) l->g[l->n++] = (Glyph){w + d.xOffset, d.width, d.texcoord.left, d.texcoord.top, d.texcoord.right, d.texcoord.bottom};
+        w += d.xAdvance;
+    }
+    l->width = w * ((FontIn *)font[f])->scale;
+    return l;
+}
 float textW(int f, const char *s) {
+    Laid *l = lay(f, s);
+    if (l) return fscale[f] * l->width;
     C2D_Text t;
     float w = 0;
     C2D_TextFontParse(&t, font[f], tbuf, s);
@@ -15,15 +99,35 @@ float textW(int f, const char *s) {
     return w;
 }
 void text(int f, float x, float y, int al, u32 col, const char *s) {
+    Laid *l = lay(f, s);
+    float k = fscale[f] * tk, w = 0, lift = y + fbase[f] + (tk - 1) * fbase[f] * 0.35f;
+    if (l) {
+        FontIn *in_ = (FontIn *)font[f];
+        if (!l->n) return;
+        if (al != L) { w = k * l->width; x -= al == C ? w / 2 : w; }
+        if (gReady(in_->sheets, l->n)) { // las mismas cuentas que C2D_DrawText
+            x = roundf(x);
+            k *= in_->scale;
+            TGLP_s *g = in_->cfnt->finf.tglp;
+            float h = k * g->cellHeight;
+            y = roundf(lift) - k * g->baselinePos;
+            for (int i = 0; i < l->n; i++) {
+                const Glyph *q = &l->g[i];
+                float gx = x + k * q->x;
+                gQuad(gx, y, gx + k * q->w, y + h, q->u, q->v, q->u1, q->v1, col);
+            }
+            return;
+        }
+        x += al == L ? 0 : al == C ? w / 2 : w;
+    }
     C2D_Text t;
-    float w = 0;
     C2D_TextFontParse(&t, font[f], tbuf, s);
     C2D_TextOptimize(&t);
     if (al != L) {
-        C2D_TextGetDimensions(&t, fscale[f] * tk, fscale[f] * tk, &w, NULL);
+        C2D_TextGetDimensions(&t, k, k, &w, NULL);
         x -= al == C ? w / 2 : w;
     }
-    C2D_DrawText(&t, C2D_WithColor | C2D_AtBaseline, roundf(x), roundf(y + fbase[f] + (tk - 1) * fbase[f] * 0.35f), 0, fscale[f] * tk, fscale[f] * tk, col);
+    C2D_DrawText(&t, C2D_WithColor | C2D_AtBaseline, roundf(x), roundf(lift), 0, k, k, col);
 }
 void textf(int f, float x, float y, int al, u32 col, const char *fmt, ...) {
     char b[256];
@@ -68,6 +172,7 @@ enum { DOTS = 20 };
 // En la mitad de abajo: tiras de borde suave para las lineas inclinadas, de 1 a 24 pixeles de grueso, y dos
 // cuartos de circulo para los discos grandes, que se estiran al tamaño que toque.
 enum { SHH = 512, SOFTS = 24, BIG = 72, MID = 36, BIG_X = 24, MID_X = 104, BIG_Y = 260 };
+enum { MAT_X = 24, MAT_Y = 336, MAT_W = 232, MAT_H = 66 }; // y debajo, el relieve del tema: capa clara, capa oscura y remache
 static void softAt(int k, int *u, int *v) { // k filas llenas entre dos vacias
     int a = k > 12 ? SOFTS : 12, y = 260;
     for (int i = a; i > k; i--) y += i + 2;
@@ -80,7 +185,21 @@ static void dotAt(int k, int *u, int *v) { // donde esta el circulo de k pixeles
     *u = x;
     *v = k <= 13 ? 211 : 225;
 }
+// Lo que dice que un numero se puede escribir: un lapiz y la flecha de arriba. Dos dibujos en la misma textura, porque la pantalla de la serie va justa.
+enum { MARK_X = 160, MARK_Y = 264, MARK = 18 };
+static float sideOf(float x, float y, float x0, float y0, float x1, float y1) { return (x1 - x0) * (y - y0) - (y1 - y0) * (x - x0); }
+static bool inTri(float x, float y, const float *t) {
+    float a = sideOf(x, y, t[0], t[1], t[2], t[3]), b = sideOf(x, y, t[2], t[3], t[4], t[5]), c = sideOf(x, y, t[4], t[5], t[0], t[1]);
+    return (a >= 0 && b >= 0 && c >= 0) || (a <= 0 && b <= 0 && c <= 0);
+}
+static bool inMark(int k, float x, float y) {
+    static const float TIP[] = {1.5f, 15.5f, 3, 9.8f, 7.2f, 14}, UP[] = {8.5f, 3.5f, 13.3f, 11, 3.7f, 11};
+    if (!k) { float along = (x - y) / 1.4142f, off = (x + y - 17) / 1.4142f; return inTri(x, y, TIP) || (along > -5.6f && along < 8.4f && fabsf(off) < 2.9f); }
+    float dx = fmaxf(fabsf(x - 8.5f) - 1.5f, 0), dy = fmaxf(fabsf(y - 7.5f) - 0.5f, 0); // pastilla de 17 por 15
+    return dx * dx + dy * dy < 49 && !inTri(x, y, UP);
+}
 bool shapeInit(void) {
+    directInit();
     if (!C3D_TexInit(&shapeTex, 256, SHH, GPU_A8)) return false;
     C3D_TexSetFilter(&shapeTex, GPU_LINEAR, GPU_LINEAR);
     u8 *px = shapeTex.data;
@@ -117,17 +236,46 @@ bool shapeInit(void) {
             PX(u + 1 + j, BIG_Y + 1 + i) = (u8)(fminf(fmaxf(n + 0.5f - sqrtf(dx * dx + dy * dy), 0), 1) * 255);
         }
     }
-#undef PX
+    for (int k = 0; k < 2; k++) for (int y = 0; y < MARK; y++) for (int x = 0; x < MARK; x++) {
+        int n = 0;
+        for (int i = 0; i < 16; i++) n += inMark(k, x + (i % 4 + 0.5f) / 4, y + (i / 4 + 0.5f) / 4);
+        PX(MARK_X + k * 24 + x, MARK_Y + y) = n * 255 / 16;
+    }
     C3D_TexFlush(&shapeTex);
     return true;
 }
+// El relieve del tema, en el hueco libre de la misma textura. Solo sin nada a medio dibujar.
+bool shapeMat(const char *path) {
+    FILE *f = fopen(path, "rb");
+    if (!f) return false;
+    static u8 row[MAT_W];
+    u8 *px = shapeTex.data;
+    bool good = true;
+    for (int i = 0; i < 2 * MAT_H + 20 && good; i++) { // las dos capas y, detras, los dos remaches
+        int w = i < 2 * MAT_H ? MAT_W : 10, at = i < 2 * MAT_H ? 0 : (i - 2 * MAT_H) / 10 * 12, y = MAT_Y + (i < 2 * MAT_H ? i : 2 * MAT_H + (i - 2 * MAT_H) % 10);
+        good = fread(row, 1, w, f) == (size_t)w;
+        for (int x = 0; x < w; x++) PX(MAT_X + at + x, y) = row[x];
+    }
+    fclose(f);
+    C3D_TexFlush(&shapeTex);
+    return good;
+}
+#undef PX
 void shapeExit(void) { if (shapeTex.data) C3D_TexDelete(&shapeTex); }
 static void shape(int u, int v, int n, float x, float y, float w, float h, u32 c) { // w o h negativos: volteado
+    if (gReady(&shapeTex, 1)) {
+        float u0 = u / 256.0f, v0 = 1 - v / (float)SHH, u1 = (u + n) / 256.0f, v1 = 1 - (v + n) / (float)SHH, t;
+        if (w < 0) { w = -w; t = u0; u0 = u1; u1 = t; }
+        if (h < 0) { h = -h; t = v0; v0 = v1; v1 = t; }
+        gQuad(x, y, x + w, y + h, u0, v0, u1, v1, c);
+        return;
+    }
     Tex3DS_SubTexture sub = {n, n, u / 256.0f, 1 - v / (float)SHH, (u + n) / 256.0f, 1 - (v + n) / (float)SHH};
     C2D_ImageTint t;
     C2D_PlainImageTint(&t, c, 1);
     C2D_DrawImageAt((C2D_Image){&shapeTex, &sub}, x, y, 0, &t, w / n, h / n);
 }
+void writeMark(float x, float y, float kx, float ky) { shape(MARK_X, MARK_Y, MARK, x, y, MARK, MARK, HOT); shape(MARK_X + 24, MARK_Y, MARK, kx, ky, MARK, MARK, INK); }
 void rect(float x, float y, float w, float h, u32 c) { if (w > 0 && h > 0) shape(248, 248, 4, x, y, w, h, c); }
 void rrect(float x, float y, float w, float h, float r, u32 c) {
     float x1 = ceilf(x + w - 0.5f), y1 = ceilf(y + h - 0.5f); // a pixel entero, para que no se vean las juntas
@@ -150,6 +298,20 @@ void rrect(float x, float y, float w, float h, float r, u32 c) {
     rect(x + n, y + h - n, w - 2 * n, n, c);
     rect(x, y + n, w, h - 2 * n, c);
 }
+// La sombra dura de un boton o una tarjeta, movida a la derecha y abajo: lo que queda tapado, la esquina y la tira de arriba, no se dibuja.
+static void hardShadow(float x, float y, float w, float h, float r, u32 c) {
+    float x1 = ceilf(x + w - 0.5f), y1 = ceilf(y + h - 0.5f);
+    x = ceilf(x - 0.5f); y = ceilf(y - 0.5f);
+    w = x1 - x; h = y1 - y;
+    int k = (int)roundf(fminf(r, fminf(w, h) / 2) * 2);
+    if (k < 1 || k > SHR || w - 2 * r < 2) { rrect(x, y, w, h, r, c); return; }
+    int n = (k + 1) / 2, u = (k - 1) % 8 * SHC, v = (k - 1) / 8 * SHC;
+    shape(u, v, n, x + w - n, y, -n, n, c);
+    shape(u, v, n, x, y + h - n, n, -n, c);
+    shape(u, v, n, x + w - n, y + h - n, -n, -n, c);
+    rect(x + n, y + h - n, w - 2 * n, n, c);
+    rect(x, y + n, w, h - 2 * n, c);
+}
 void outline(float x, float y, float w, float h, float r, float t, u32 line, u32 fill) {
     rrect(x, y, w, h, r, line);
     rrect(x + t, y + t, w - 2 * t, h - 2 * t, r - t, fill);
@@ -162,6 +324,20 @@ void oval(float cx, float cy, float rx, float ry, u32 c) {
 }
 void disc(float cx, float cy, float r, u32 c) { if (r > 28) oval(cx, cy, r, r, c); /* las esquinas dibujadas llegan a 28 */ else rrect(cx - r, cy - r, 2 * r, 2 * r, r, c); }
 static bool softLines;
+// Un triangulo liso con la misma textura que las formas: sin cambiar de modo, que cuesta mas que el propio triangulo.
+void flatTri(float x0, float y0, u32 c0, float x1, float y1, u32 c1, float x2, float y2, u32 c2) {
+    if (!gReady(&shapeTex, 1)) { C2D_DrawTriangle(x0, y0, c0, x1, y1, c1, x2, y2, c2, 0); return; }
+    u16 *i = G->idx + G->idxPos;
+    unsigned n = G->vtxPos;
+    Vtx *p = G->vtx + n;
+    const float u = 250 / 256.0f, v = 1 - 250 / (float)SHH;
+    G->idxPos += 3;
+    G->vtxPos = n + 3;
+    i[0] = n; i[1] = n + 1; i[2] = n + 2;
+    p[0] = (Vtx){x0, y0, 0, u, v, 0, 1, c0};
+    p[1] = (Vtx){x1, y1, 0, u, v, 0, 1, c1};
+    p[2] = (Vtx){x2, y2, 0, u, v, 0, 1, c2};
+}
 static void line2(float x0, float y0, float x1, float y1, float t, u32 c0, u32 c1) {
     float dx = x1 - x0, dy = y1 - y0, n = sqrtf(dx * dx + dy * dy);
     int k = 4, u = 248, v = 248;
@@ -172,6 +348,21 @@ static void line2(float x0, float y0, float x1, float y1, float t, u32 c0, u32 c
         u += 2;
         k = s + 2;
         t *= k / (float)s;
+    }
+    if (n > 0 && gReady(&shapeTex, 1)) { // los cuatro picos, girados como lo hace citro2d
+        float cs = dx / n, sn = dy / n, ax = n / 2 * cs, ay = n / 2 * sn, bx = t / 2 * sn, by = t / 2 * cs, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+        float u0 = u / 256.0f, v0 = 1 - v / (float)SHH, u1 = (u + 4) / 256.0f, v1 = 1 - (v + k) / (float)SHH;
+        u16 *i = G->idx + G->idxPos;
+        unsigned m = G->vtxPos;
+        Vtx *p = G->vtx + m;
+        G->idxPos += 6;
+        G->vtxPos = m + 4;
+        i[0] = m; i[1] = m + 2; i[2] = m + 1; i[3] = m + 1; i[4] = m + 2; i[5] = m + 3;
+        p[0] = (Vtx){mx - ax + bx, my - ay - by, 0, u0, v0, 0, 1, c0};
+        p[1] = (Vtx){mx + ax + bx, my + ay - by, 0, u1, v0, 0, 1, c1};
+        p[2] = (Vtx){mx - ax - bx, my - ay + by, 0, u0, v1, 0, 1, c0};
+        p[3] = (Vtx){mx + ax - bx, my + ay + by, 0, u1, v1, 0, 1, c1};
+        return;
     }
     const Tex3DS_SubTexture sub = {4, k, u / 256.0f, 1 - v / (float)SHH, (u + 4) / 256.0f, 1 - (v + k) / (float)SHH};
     C2D_ImageTint q;
@@ -196,7 +387,7 @@ void tri3(float x0, float y0, u32 c0, float x1, float y1, u32 c1, float x2, floa
     x0 = cx + (x0 - cx) * k; y0 = cy + (y0 - cy) * k;
     x1 = cx + (x1 - cx) * k; y1 = cy + (y1 - cy) * k;
     x2 = cx + (x2 - cx) * k; y2 = cy + (y2 - cy) * k;
-    C2D_DrawTriangle(x0, y0, c0, x1, y1, c1, x2, y2, c2, 0);
+    flatTri(x0, y0, c0, x1, y1, c1, x2, y2, c2);
     line2(x0, y0, x1, y1, 2 * e, c0, c1);
     line2(x1, y1, x2, y2, 2 * e, c1, c2);
     line2(x2, y2, x0, y0, 2 * e, c2, c0);
@@ -269,18 +460,61 @@ bool tapHold(float x, float y, float w, float h) {
     return t;
 }
 
+// Relieve del material del tema, encima de un boton ya pintado. Sale de la misma textura que las formas lisas.
+static void bolts(float x, float y, float w, float h, float in_) {
+    for (int i = 0; i < 4; i++) {
+        float bx = roundf(i & 1 ? x + w - in_ - 5 : x + in_ - 5), by = roundf(i & 2 ? y + h - in_ - 5 : y + in_ - 5);
+        shape(MAT_X + 12, MAT_Y + 2 * MAT_H, 10, bx, by, 10, 10, C2D_Color32(0, 0, 0, 255));
+        shape(MAT_X, MAT_Y + 2 * MAT_H, 10, bx, by, 10, 10, WHITE);
+    }
+}
+static void skin(int v, float u, float x, float y, float w, float h, u32 c) { // un trozo del relieve; los botones mas largos que el dibujo lo estiran
+    float uw = fminf(w, MAT_W - u);
+    if (gReady(&shapeTex, 1)) {
+        float us = (MAT_X + u) / 256.0f, v0 = 1 - v / (float)SHH;
+        gQuad(x, y, x + w / uw * (u16)uw, y + (u16)h, us, v0, (MAT_X + u + uw) / 256.0f, 1 - (v + h) / (float)SHH, c);
+        return;
+    }
+    Tex3DS_SubTexture sub = {uw, h, (MAT_X + u) / 256.0f, 1 - v / (float)SHH, (MAT_X + u + uw) / 256.0f, 1 - (v + h) / (float)SHH};
+    C2D_ImageTint t;
+    C2D_PlainImageTint(&t, c, 1);
+    C2D_DrawImageAt((C2D_Image){&shapeTex, &sub}, x, y, 0, &t, w / uw, 1);
+}
+static void material(float x, float y, float w, float h, float r) {
+    if (!th->mat || w < 40 || h < 15) return;
+    if (th->mat == MT_PLASTICO) {
+        float gh = roundf(h * 0.42f);
+        u32 hi = C2D_Color32(255, 255, 255, 62);
+        if (w < 52) rect(roundf(x + 5), roundf(y + 3), roundf(w - 10), gh, hi); else rrect(x + 4, y + 3, w - 8, gh, fminf(r - 1, h * 0.21f), hi);
+        rect(roundf(x + r * 0.6f), roundf(y + h - 5), roundf(w - 1.2f * r), 2, C2D_Color32(92, 40, 46, 64));
+        return;
+    }
+    float k = ceilf(r * 0.3f) + 2;
+    float u = w < 200 ? (int)(x * 3 + y * 5) % 24 : 0, tall = fminf(h - 6, MAT_H);
+    if (th->mat == MT_DOS) skin(MAT_Y + MAT_H, u, roundf(x + k), roundf(y + 3), w - 2 * k, tall, C2D_Color32(0, 0, 0, 255));
+    skin(MAT_Y, u, roundf(x + k), roundf(y + 3), w - 2 * k, tall, WHITE);
+    // brillo y sombra, con un solo dibujo cada uno: en la serie hay mas de veinte botones
+    float l = roundf(x + r * 0.7f), q = roundf(w - 1.4f * r);
+    if (w >= 52) rect(l, roundf(y + 2), q, 1, C2D_Color32(255, 255, 255, th->mat == MT_CLARO && th->bolts ? 140 : 102));
+    rect(l, roundf(y + h - 4), q, 2, C2D_Color32(92, 40, 46, 102));
+    if (!th->bolts) return;
+    if (w >= 90 && h >= 34 && r < 16) bolts(x, y, w, h, 6);
+    else if (w >= 200 && h >= 40) bolts(x + 5, y + h / 2 - 6, w - 10, 12, 6);
+}
 // Tarjeta de papel con borde y sombra dura. Las que son botones se hunden al tocarlas.
 float card(float x, float y, float w, float h, float r, float sh, u32 fill, u32 edge) {
-    rrect(x + sh, y + sh, w, h, r, SHADOW);
+    if (sh >= 2) hardShadow(x + sh, y + sh, w, h, r, SHADOW); else rrect(x + sh, y + sh, w, h, r, SHADOW);
     outline(x, y, w, h, r, 2, edge, fill);
+    if (th->bolts && w >= 120 && h >= 60) bolts(x, y, w, h, 6);
     return 0;
 }
 u32 btnKey;             // tecla que tambien hunde el proximo boton
 float button(float x, float y, float w, float h, float r, u32 fill, u32 edge) {
     float d = !vx && ((in.touching && hit(x, y, w, h)) || (in.held & btnKey)) ? 2 : 0;
     btnKey = 0;
-    if (!d) rrect(x + 2, y + 3, w, h, r, SHADOW);
+    if (!d) hardShadow(x + 2, y + 3, w, h, r, SHADOW);
     outline(x + d, y + d, w, h, r, 2, edge, fill);
+    material(x + d, y + d, w, h, r);
     return d;
 }
 // Boton de confirmar: apagado y plano mientras no responde.
@@ -290,8 +524,8 @@ float confirmButton(bool on, float x, float y, float w, float h, float r, u32 fi
     return 0;
 }
 // Cada entreno tiene su color.
-u32 plateC(int i) { u32 c[] = {RGB(186, 84, 52), RGB(76, 58, 176), RGB(40, 122, 70), RGB(156, 48, 112), RGB(24, 124, 168), RGB(178, 110, 10)}; return c[i % 6]; }
-u32 plateE(int i) { u32 c[] = {RGB(112, 42, 24), RGB(40, 28, 108), RGB(18, 72, 38), RGB(94, 22, 66), RGB(10, 72, 104), RGB(112, 64, 0)}; return c[i % 6]; }
+u32 plateC(int i) { return th->plate[i % 6]; }
+u32 plateE(int i) { return th->plateE[i % 6]; }
 float plate(int i, float x, float y, float w, float h) {
     float d = button(x, y, w, h, 6, plateC(i), plateE(i));
     disc(x + d + 14, y + d + h / 2, 5, plateE(i));
@@ -513,7 +747,7 @@ void nameTag(float cx, float y, float max) {
     textFit(F16, cx, y + 1, C, WHITE, profiles[active].name, max);
 }
 static void drawBattery(void) {
-    outline(358, 5, 28, 14, 3, 1.5f, WHITE, RGB(150, 92, 20));
+    outline(358, 5, 28, 14, 3, 1.5f, WHITE, th->bat);
     rect(386, 9, 2, 6, WHITE);
     for (int i = 0; i < battery && i < 5; i++) rect(361 + i * 4.6f, 8, 3.6f, 8, battery < 2 ? HOT : WHITE);
 }

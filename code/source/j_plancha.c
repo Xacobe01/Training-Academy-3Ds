@@ -86,7 +86,7 @@ static void guest(int g, P2 at, int f) { // apoyado en at; llega cayendo
 static void top(void) {
     char b[24];
     const float X = 338, S = 1.95f, gy = 196, R = 27;
-    rect(0, 176, 400, 38, RGB(222, 172, 96)); rect(0, 175, 400, 2, INK);
+    rect(0, 176, 400, 38, th->gym); rect(0, 175, 400, 2, INK);
     if (since[G_LADY] >= 0) { // la que espera tu sitio
         static const Who LADY = {{1, 4, 5, 0, 1, 4, 2, 0}};
         int f = since[G_LADY];
@@ -119,7 +119,7 @@ static void top(void) {
     card(12, 36, 92, 40, 8, 3, CARD, CARD_E);
     text(F13, 58, 38, C, SOFT, T(TX_MJ_PL_AGUANTE));
     outline(20, 56, 76, 13, 6.5f, 1.5f, INK, TRACK);
-    if (stam > 0.03f) rrect(22, 58, fmaxf(9, 72 * stam), 9, 4.5f, stam < 0.35f ? (tick / 8 % 2 ? WHITE : HOT) : stam < 0.65f ? SUN_E : LEAF);
+    if (stam > 0.03f) rrect(22, 58, fmaxf(9, 72 * stam), 9, 4.5f, stam < 0.35f ? (tick / 8 % 2 ? WHITE : HOT) : stam < 0.65f ? WARN : LEAF);
     snprintf(b, sizeof b, T(TX_MJ_PL_DENTRO), inside / 60);
     gameHead((left + 59) / 60, T(TX_MJ_PLANCHA), b);
     if (fallT) gameSay(T(TX_MJ_PL_CAE), HOT, FALLT - fallT);

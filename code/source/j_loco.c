@@ -167,12 +167,12 @@ static void scene(void) {
 }
 static void top(void) {
     char b[32];
-    rect(0, 176, 400, 38, RGB(222, 172, 96)); rect(0, 175, 400, 2, INK);
+    rect(0, 176, 400, 38, th->gym); rect(0, 175, 400, 2, INK);
     scene();
     // el tiempo de esta prueba y los fallos
     float f = st == S_PLAY ? 1 - t / (float)span(done) : st == S_READ ? 1 : 0;
     outline(20, 36, 86, 13, 6.5f, 1.5f, INK, TRACK);
-    if (f > 0.1f) rrect(22, 38, 82 * f, 9, 4.5f, f < 0.3f ? HOT : SUN_E);
+    if (f > 0.1f) rrect(22, 38, 82 * f, 9, 4.5f, f < 0.3f ? HOT : WARN);
     misses(LIVES - lives, LIVES);
     snprintf(b, sizeof b, TN(TX_MJ_LO_PASADAS, passed), passed);
     gameHead((left + 59) / 60, T(TX_MJ_LOCO), b);

@@ -65,6 +65,7 @@ int dayMins(const Routine *r);         // con 1:30 entre bloques
 // Se cambia una copia: hasta que no se da por buena, la rutina sigue como estaba.
 typedef struct { int n, at; Exercise ex[MAX_GROUP]; } Nums; // at: el primero en ruWork; -1, bloque nuevo
 extern Nums nu;
+extern bool nuToday;                    // el bloque nuevo es solo para el entreno de hoy
 enum { NR_EVERY, NR_TOTAL, NR_LADDERS, NR_RUNGS, NR_REPS, NR_KG };
 typedef struct { int what, i; } NumRow;
 int nuRows(NumRow *r);                 // las filas que tiene
@@ -73,6 +74,7 @@ void nuOpen(int first);
 bool nuAdd(const Exercise *e);         // false: no caben mas
 void nuDrop(int i);
 void nuStep(NumRow r, int d);
+void nuWeight(int i, int w); // kilos escritos
 bool nuPut(void);                      // a la rutina; false si no cabe
 bool nuHas(const Exercise *e);
 int rungsMost(const Exercise *e);      // hasta que peldaño: la mitad de su mejor marca, y nunca mas de 5
@@ -107,7 +109,7 @@ typedef struct {
     bool calm;             // recien acabado: todavia no se da por bueno
     bool back;             // se ha abierto ya acabado: se puede salir sin cambiar nada
 } WorkView;
-typedef enum { BK_NADA, BK_YA, BK_ATRAS, BK_KG /*v*/, BK_FALLO, BK_BAJAR, BK_PAUSA, BK_SEGUIR, BK_ACABAR, BK_HECHO /*el ultimo turno, sin esperar*/, BK_ELEGIR /*i*/, BK_REPS /*v*/, BK_TODAS, BK_BIEN, BK_PASO /*peldaño hecho*/, BK_CORTO /*no he llegado al peldaño*/, BK_VUELTA, BK_VUELTAS /*v*/ } BkWhat;
+typedef enum { BK_NADA, BK_YA, BK_ATRAS, BK_KG /*v*/, BK_KG_TECLADO /*i*/, BK_FALLO, BK_BAJAR, BK_PAUSA, BK_SEGUIR, BK_ACABAR, BK_HECHO /*el ultimo turno, sin esperar*/, BK_ELEGIR /*i*/, BK_REPS /*v*/, BK_TODAS, BK_BIEN, BK_PASO /*peldaño hecho*/, BK_CORTO /*no he llegado al peldaño*/, BK_VUELTA, BK_VUELTAS /*v*/ } BkWhat;
 void pTryTop(const Exercise *e, int best, int f); // f: cuadros que lleva
 Act pTryBottom(int reps, bool calm);  // BK_REPS, BK_BIEN o BK_ATRAS: hoy no
 void pWorkEnter(void);
@@ -121,7 +123,7 @@ typedef enum { FR_NADA, FR_ELEGIR /*i*/, FR_ATRAS } FrWhat;
 void pFormatEnter(bool day);            // day: con que se empieza un dia nuevo: i, 0 vacio y luego los de ejemplo
 void pFormatTop(void);
 Act pFormatBottom(void);
-typedef enum { NU_NADA, NU_CAMBIA /*i: fila, v*/, NU_OTRO, NU_QUITAR /*i: ejercicio*/, NU_LISTO, NU_ATRAS } NuWhat;
+typedef enum { NU_NADA, NU_TECLADO /*i: la fila de los kilos*/, NU_CAMBIA /*i: fila, v*/, NU_OTRO, NU_QUITAR /*i: ejercicio*/, NU_LISTO, NU_ATRAS } NuWhat;
 void pNumsEnter(void);
 void pNumsTop(void);
 Act pNumsBottom(void);

@@ -24,7 +24,7 @@ void pRoutsTop(const RoutsView *v);
 Act pRoutsBottom(const RoutsView *v);
 
 // ---------- EDIT: una rutina (rank 3). Lo cambiado se guarda al salir ----------
-typedef enum { ED_NADA, ED_NOMBRE, ED_MAS /*al catalogo*/, ED_ABRIR /*i*/, ED_MOVER /*i, v*/, ED_QUITAR /*i, ya confirmado*/, ED_ATRAS } EdWhat;
+typedef enum { ED_NADA, ED_NOMBRE, ED_MAS /*al catalogo*/, ED_ABRIR /*i*/, ED_MOVER /*i, v*/, ED_QUITAR /*i, ya confirmado*/, ED_ATRAS, ED_HECHO /*i: no se puede quitar*/ } EdWhat;
 typedef struct {
     const Routine *r;       // hasta MAX_EX (12)
     int sets, mins;         // series en total y minutos que se calculan
@@ -32,6 +32,7 @@ typedef struct {
     int sel;
     int blocks, reps;       // de calistenia: cada fila es un bloque, y sel e i van por bloques
     bool circ;              // tiene un circuito: sus repeticiones no estan en reps
+    int day;                // el entreno en marcha de ese dia, que se cambia solo para hoy; -1, una rutina
 } EditView;
 void pEditEnter(int sel);
 void pEditTop(const EditView *v);
@@ -48,6 +49,7 @@ typedef struct {
     const Exercise *e;      // e->nPlan > 0: cada serie lleva lo suyo, en planW y planR
     const Card *card;       // NULL, sin ficha
     bool fresh;             // recien elegido del catalogo: el boton dice «Añadir a la rutina»; si no, «Listo»
+    bool today;             // solo para el entreno de hoy
 } ItemView;
 void pItemEnter(void);
 void pItemTop(const ItemView *v);
@@ -103,6 +105,10 @@ bool ruTaken(const char *name, int but);        // ya hay otra con ese nombre
 bool ruName(const char *name);                  // false: vacio o repetido. Vale para la nueva y para cambiarlo
 void ruNew(const char *name);
 void ruOpen(int i);
+void ruOpenDay(int day, int i);                 // el entreno de ese dia: ruSave lo guarda solo para el
+extern int ruDay;                               // ese dia; -1, es la rutina
+int ruKeepDay(int day, int i);                  // lo cambiado ese dia, a la rutina
+bool ruBegun(int i);                            // en el entreno de ese dia ya se ha hecho algo del ejercicio i de ruWork, o de su bloque
 int ruSave(void);                               // sin ejercicios no guarda nada, y devuelve PUT_OK
 int ruCopy(int i, int *at);
 int ruRemove(int i);

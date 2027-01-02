@@ -46,7 +46,7 @@ static void dome(float cx, float cy, float r, float half, u32 c) {
     float my = cy - r * cosf(half), x0 = 0, y0 = 0;
     for (int i = 0; i <= N; i++) {
         float a = -half + 2 * half * i / N, x = cx + r * sinf(a), y = cy - r * cosf(a);
-        if (i) C2D_DrawTriangle(cx, my + 0.5f, c, x0, y0, c, x, y, c, 0);
+        if (i) flatTri(cx, my + 0.5f, c, x0, y0, c, x, y, c);
         x0 = x; y0 = y;
     }
 }
@@ -106,8 +106,8 @@ void whoFace(float cx, float cy, float r, const Who *w, Mood m, float strain, in
         float a = hair == HA_FRINGE ? 1.32f : hair == HA_SHORT ? 1.12f : 1.2f, q = r * 1.06f;
         dome(cx, cy, q + 2, a + 0.04f, INK); dome(cx, cy - 1, q, a, h);
         if (hair == HA_FRINGE) { for (int k = -1; k <= 1; k++) lump(cx + k * r * 0.5f, cy - r * 0.36f, r * 0.23f, h); dome(cx, cy - 2, q, a - 0.02f, h); }
-        else if (hair == HA_LONG || hair == HA_TAIL) C2D_DrawTriangle(cx - r * 0.16f, cy - q * cosf(a) + 1, skin, cx + r * 0.16f, cy - q * cosf(a) + 1, skin, cx, cy - r * 0.62f, skin, 0); // la raya
-        else if (hair == HA_SHORT) { C2D_DrawTriangle(cx - r * 0.95f, cy - r * 0.46f, h, cx - r * 0.72f, cy - r * 0.46f, h, cx - r * 0.93f, cy - r * 0.12f, h, 0); C2D_DrawTriangle(cx + r * 0.95f, cy - r * 0.46f, h, cx + r * 0.72f, cy - r * 0.46f, h, cx + r * 0.93f, cy - r * 0.12f, h, 0); } // patillas
+        else if (hair == HA_LONG || hair == HA_TAIL) flatTri(cx - r * 0.16f, cy - q * cosf(a) + 1, skin, cx + r * 0.16f, cy - q * cosf(a) + 1, skin, cx, cy - r * 0.62f, skin); // la raya
+        else if (hair == HA_SHORT) { flatTri(cx - r * 0.95f, cy - r * 0.46f, h, cx - r * 0.72f, cy - r * 0.46f, h, cx - r * 0.93f, cy - r * 0.12f, h); flatTri(cx + r * 0.95f, cy - r * 0.46f, h, cx + r * 0.72f, cy - r * 0.46f, h, cx + r * 0.93f, cy - r * 0.12f, h); } // patillas
     }
     u32 b = hair == HA_BALD && beard ? HAIRC[w->v[WH_HAIRC]] : mix(h, INK, 0.35f);
     // boca y barba
@@ -153,7 +153,7 @@ void whoFace(float cx, float cy, float r, const Who *w, Mood m, float strain, in
     case HE_CROWN: {
         float y = cy - r * 0.62f, t = cy - r * 1.42f, u = r * 0.36f;
         for (int p = 0; p < 2; p++) { float g = p ? 0 : 2.6f; u32 c = p ? SUN : INK;
-            for (int k = -1; k <= 1; k++) C2D_DrawTriangle(cx + k * u * 1.35f - u * 0.85f - g, y, c, cx + k * u * 1.35f + u * 0.85f + g, y, c, cx + k * u * 1.6f, t - g * 1.6f + (k ? 3 : 0), c, 0);
+            for (int k = -1; k <= 1; k++) flatTri(cx + k * u * 1.35f - u * 0.85f - g, y, c, cx + k * u * 1.35f + u * 0.85f + g, y, c, cx + k * u * 1.6f, t - g * 1.6f + (k ? 3 : 0), c);
             rrect(cx - r * 0.8f - g, y - 3 - g, r * 1.6f + 2 * g, r * 0.3f + 2 * g, 3, c); }
         for (int k = -1; k <= 1; k++) disc(cx + k * r * 0.45f, y - 3 + r * 0.15f, r * 0.08f, k ? SKY : HOT);
         break; }

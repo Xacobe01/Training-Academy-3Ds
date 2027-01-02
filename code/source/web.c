@@ -346,6 +346,15 @@ static void dayJs(Buf *b, const Week *w, int t) {
             size_t c = snprintf(name, sizeof name, "%s", keyName(x->key));
             if (x->block) for (int g = 0; g < MAX_GROUP - 1 && x->block->with[g][0] && c < sizeof name; g++) c += snprintf(name + c, sizeof name - c, " + %s", keyName(x->block->with[g]));
             field(b, "n", name);
+            char note[NOTE_LEN * 2] = "";
+            if (webSel.notes) {
+                c = snprintf(note, sizeof note, "%s", e ? e->note : "");
+                for (int g = 0; x->block && g < MAX_GROUP - 1 && x->block->with[g][0]; g++) { // las de todo el bloque
+                    const Exercise *o = findExercise(x->block->with[g]);
+                    if (o && o->note[0] && c < sizeof note) c += snprintf(note + c, sizeof note - c, "%s%s", c ? " / " : "", o->note);
+                }
+            }
+            field(b, "nota", note);
             if (blocks) {
                 if (x->block) {
                     const BlockRec *q2 = x->block;
@@ -377,7 +386,6 @@ static void dayJs(Buf *b, const Week *w, int t) {
                 a[0] = 0;
                 if (x->of > x->n) snprintf(a, sizeof a, T(TX_SE_N_DE_SERIES), x->n, x->of);
                 field(b, "f", a);
-                field(b, "nota", webSel.notes && e ? e->note : "");
             }
             put(b, "},");
         }

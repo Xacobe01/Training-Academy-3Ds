@@ -40,7 +40,7 @@ void pHoldTop(const HoldView *v) {
         fmtSecs(v->lo, q); fmtSecs(v->hi, p);
         char r[40]; if (v->lo == v->hi) snprintf(r, sizeof r, "%s", q); else snprintf(r, sizeof r, "%s - %s", q, p);
         snprintf(b, sizeof b, T(TX_HO_OBJETIVO), r); textFit(F20, 199, 156, C, HOT, b, 340);
-        snprintf(b, sizeof b, T(TX_SERIE_DE), v->set, v->e->sets); text(F20, 199, 187, C, INK, b);
+        snprintf(b, sizeof b, T(v->set > v->e->sets ? TX_EE_DE_MAS : TX_SERIE_DE), v->set, v->e->sets); text(F20, 199, 187, C, INK, b);
     }
 }
 static void sign(float cx, float cy, bool plus) { rect(cx - 6, cy - 1.5f, 12, 3, WHITE); if (plus) rect(cx - 1.5f, cy - 6, 3, 12, WHITE); }
@@ -111,10 +111,11 @@ Act pHoldBottom(const HoldView *v) {
         if (r) a = r == 2 ? (Act){HO_SECS_TECLADO, i, 0} : (Act){HO_SECS, i, r};
     }
     if (!done) { // que serie
-        snprintf(b, sizeof b, T(TX_RU_DE), v->set, v->e->sets);
+        snprintf(b, sizeof b, v->set > v->e->sets ? "%d" : T(TX_RU_DE), v->set, v->e->sets);
         r = fix(y, T(TX_SERIE_V3), b, n++, false); y += 42;
         if (r && r != 2) a = (Act){HO_SERIE, 0, r};
     }
+    int kgAt = kg ? n : -1;
     if (kg) { Act q = kgRow(v, y, n++); if (q.what) a = q; y += 42; }
     if (at > n) at = n;
     float h = done ? 44 : 78, by = done ? 158 : 112;
@@ -123,11 +124,15 @@ Act pHoldBottom(const HoldView *v) {
     float d = confirmButton(on, 30, by, 260, h, 17, done ? LEAF : SUN, done ? LEAF_E : HOT);
     keyText(F28, 160 + d, by + h / 2 - 17 + d, !on ? SOFT : done ? WHITE : HOT, T(done ? TX_HO_APUNTAR : TX_HO_EMPEZAR), "A", done);
     bool go = tap(26, by - 3, 268, h + 6) || (in.down & KEY_A);
-    u32 k = done && v->saved ? footer((Hint[]){{"Y", T(TX_HO_REPETIR), KEY_Y}, {"X", T(TX_BORRAR), KEY_X}, {"B", T(TX_ATRAS), KEY_B}}, 3)
-          : done ? footer((Hint[]){{"Y", T(TX_HO_REPETIR), KEY_Y}, {"B", T(TX_ATRAS), KEY_B}}, 2)
-          : footer((Hint[]){{"X", T(TX_FI_FICHA), KEY_X}, {"B", T(TX_ATRAS), KEY_B}}, 2);
-    k |= in.down;
+    Hint hs[4];
+    int nh = 0;
+    if (done) hs[nh++] = (Hint){"Y", T(TX_HO_REPETIR), KEY_Y};
+    if (!done || v->saved) hs[nh++] = (Hint){"X", T(done ? TX_BORRAR : TX_FI_FICHA), KEY_X};
+    hs[nh++] = (Hint){"B", T(TX_ATRAS), KEY_B};
+    if (at == kgAt) hs[nh++] = (Hint){"START", T(TX_PE_TITULO), KEY_START};
+    u32 k = in.down | footer(hs, nh);
     if (a.what) return a;
+    if (at == kgAt && (k & KEY_START)) { cue(SFX_OK, 1); return (Act){HO_KG_TECLADO, 0, 0}; }
     if (go && on) { cue(SFX_OK, 1); return (Act){done ? HO_APUNTAR : HO_EMPEZAR, 0, 0}; }
     if (k & KEY_B) { cue(SFX_BACK, 1); return (Act){HO_ATRAS, 0, 0}; }
     if (done && (k & KEY_Y)) { cue(SFX_PICK, 1); return (Act){HO_REPETIR, 0, 0}; }

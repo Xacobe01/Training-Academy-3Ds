@@ -57,13 +57,13 @@ static bool update(void) {
 }
 
 // ---------- Dibujo ----------
-static const u32 *zoneC(void) { static u32 c[4]; c[0] = SKY; c[1] = LEAF; c[2] = SUN_E; c[3] = HOT; return c; }
+static const u32 *zoneC(void) { static u32 c[4]; c[0] = SKY; c[1] = LEAF; c[2] = WARN; c[3] = HOT; return c; }
 static const Text ZONE[4] = {TX_MJ_ZO_SUAVE, TX_MJ_ZO_MODERADO, TX_MJ_ZO_FUERTE, TX_MJ_ZO_MAXIMO};
 static void heart(float x, float y, float r, u32 c) { for (int s = -1; s <= 1; s += 2) disc(x + s * r * 0.5f, y - r * 0.25f, r * 0.58f, c); tri(x - r * 1.02f, y, x + r * 1.02f, y, x, y + r * 1.05f, c); }
 static void top(void) {
     char b[32];
     const float X = 196, G = 180, S = 1.2f, R = 20;
-    rect(0, 176, 400, 38, RGB(222, 172, 96)); rect(0, 175, 400, 2, INK);
+    rect(0, 176, 400, 38, th->gym); rect(0, 175, 400, 2, INK);
     // la cinta
     rrect(112, 200, 186, 6, 3, SHADOW);
     outline(108, 184, 190, 14, 6, 2, INK, RGB(104, 112, 130));

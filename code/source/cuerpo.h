@@ -4,7 +4,7 @@
 #include "ui.h"
 typedef struct { float x, y; } P2;
 typedef struct { u32 skin, skinD, shirt, pants, hair; bool beard; } Look; // hair 0: calvo
-extern const Look COACH;
+extern Look COACH; // su ropa la pone el tema
 #define MQ_STEEL RGB(150, 158, 172)
 #define MQ_STEELD RGB(104, 112, 130)
 #define MQ_PAD RGB(104, 84, 168)

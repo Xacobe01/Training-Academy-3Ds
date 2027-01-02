@@ -1,10 +1,11 @@
-TRAINING ACADEMY 3DS (versión 1.0)
+TRAINING ACADEMY 3DS (versión 1.1)
 App de gimnasio para Nintendo 3DS. English: README.txt
 
 INSTALAR
 1. Necesitas una 3DS o 2DS que ya pueda ejecutar homebrew (guía: https://3ds.hacks.guide).
 2. Elige una de las dos formas; las dos leen los mismos datos:
-   - bigtrain-1.0.cia: cópialo a la SD e instálalo con FBI. La app sale en el menú HOME.
+   - bigtrain-1.1.cia: cópialo a la SD e instálalo con FBI. La app sale en el menú HOME. En la carpeta "iconos" hay otros
+     cinco, que son la misma app con otro icono. Instala solo uno.
    - bigtrain.3dsx: cópialo dentro de la carpeta "3ds" que ya tiene la SD y ábrelo desde Homebrew Launcher.
 3. Nunca borres ni reemplaces la carpeta 3ds/bigtrain: ahí están tus entrenos.
 
@@ -13,6 +14,9 @@ TUS ARCHIVOS (en la SD, carpeta 3ds/bigtrain; se crean al abrir la app por prime
 - series.csv    Todas las series. Se abre con Excel, Numbers o Google Sheets.
 - maquinas.txt  Cómo se carga cada máquina y qué pesos tiene. Vale para todos los perfiles. Se cambia en la
                 app (START en la serie de una máquina) o en el ordenador; el archivo explica el formato.
+- pesos.txt     Los pesos que has guardado con "Otro peso". Vale para todos los perfiles.
+- hoy.txt       Lo que cambias en un entreno solo para ese día.
+- logros.txt    Los logros que ya te ha enseñado. Se ganan con lo que hay en series.csv, no con este archivo.
 - diario.csv    El diario.
 - tiempos.csv   Cuánto dura cada entreno.
 - bloques.csv   Cómo salió cada bloque de los días de calistenia.
@@ -45,7 +49,13 @@ La app trae rutinas de ejemplo: cámbialas o quítalas. En "Elige entreno", abaj
 tiene su ficha: cómo se hace, qué trabaja y qué evitar. Durante el entreno, la ficha se abre con R en el mapa y con "?"
 en la serie. Quitar una rutina o un ejercicio no borra lo que ya hiciste.
 
+CAMBIAR EL ENTRENO SOBRE LA MARCHA
+En el mapa del entreno, el + del final añade un ejercicio, y Editar (Y) cambia los que ya están. Vale solo para ese día: al
+finalizar, la app te pregunta si lo guardas en la rutina. También puedes hacer más series de las previstas.
+
 SERIE Y DESCANSO
+Si tu peso no sale con + y -, toca el número: "Otro peso" abre un teclado y puede guardarlo para otras veces.
+Si apuntas un peso mucho más alto que tu marca, la app pregunta antes, por si es un error.
 Los ejercicios de aguantar tienen cronómetro: cinco segundos para colocarte y se para con cualquier botón. Si van por
 lados, después cambias de lado. Los segundos se pueden corregir antes de apuntarlos.
 Al apuntar una serie empieza el descanso. Son 90 segundos, y se cambian con -15 y +15 en esa pantalla. Al
@@ -83,6 +93,11 @@ TU FUERZA
 En Progreso, X abre tu fuerza mes a mes. El primer mes vale 100 y los demás se comparan con él, contando solo los
 ejercicios que ya habías hecho antes. Con Y se ve por músculos. Los ejercicios de aguantar no entran en la cuenta.
 
+MEDALLAS, LOGROS Y NIVEL
+Batir un récord de peso, repeticiones o segundos da una medalla al momento. Entrenar, los récords y los logros dan
+experiencia, y con ella subes de nivel y de rango. En Progreso, Y abre los logros: el nivel, los generales y los de cada
+ejercicio. Cuenta también lo que ya tenías apuntado de versiones anteriores.
+
 MINIJUEGOS
 Desde Inicio, o con X mientras descansas entre serie y serie: sale uno que cabe en el descanso, y
 con izquierda y derecha se cambia. Al acabar el descanso suena el aviso, el juego se corta y toca serie.
@@ -91,6 +106,10 @@ Con Y vistes a tu personaje: las medallas abren premios. Se guarda en personaje.
 La Fiesta (última casilla) es para varias personas en una consola: Tira y afloja y Pausa a ciegas, dos a la vez;
 Relevos y Torre de discos, de 2 a 6 por turnos. No guarda nada.
 Los récords son de cada perfil: juegos.csv. Las preguntas que ya han salido, en preguntas.csv.
+
+TEMAS
+En Ajustes, "Tema" cambia el aspecto de la app: el original, gimnasio de barrio, gimnasio comercial, parque de calistenia,
+gimnasio de casa o instituto. Cada perfil lleva el suyo. El icono del menú HOME no cambia con el tema.
 
 MÚSICA
 Cada parte de la app tiene su tema.

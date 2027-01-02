@@ -9,11 +9,11 @@
 typedef enum {
     M_NONE = -1,
     M_TITLE, M_MENU, M_TRAIN, M_END,                      // siempre cargados
-    M_PLAN, M_DIARY, M_ARCADE, M_ACTION, M_HEAD, M_PUSHUP, // se cargan al pedirlos
+    M_PLAN, M_DIARY, M_ARCADE, M_ACTION, M_HEAD, M_PUSHUP, M_AWARDS, // se cargan al pedirlos
     NSONG
 } Song;
-// M_PLAN: crear rutinas y catalogo. M_DIARY: diario, calendario, progreso y grafico. M_HEAD: juegos de cabeza y preguntas.
-typedef enum { J_INTRO, J_RESULT, J_RECORD, NJINGLE } Jingle; // presentacion del juego, resultado y resultado con record
+// M_PLAN: crear rutinas y catalogo. M_DIARY: diario, calendario, progreso y grafico. M_HEAD: juegos de cabeza y preguntas. M_AWARDS: logros y nivel.
+typedef enum { J_INTRO, J_RESULT, J_RECORD, J_MEDAL, J_TROPHY, NJINGLE } Jingle; // presentacion del juego, resultado, resultado con record; record en el entreno y logro
 
 // Flexiones al compas: 25 compases de 4 golpes. Se baja en el golpe 1 y se sube en el 3.
 enum { PUSHUP_BPM = 100, PUSHUP_FIRST = 2400, PUSHUP_LEN = 60000 }; // ms del primer golpe que cuenta y de toda la partida
@@ -28,6 +28,7 @@ void musicStart(Song s);    // como musicPlay, pero desde el principio
 bool musicReady(Song s);    // ya esta cargada
 int musicPos(void);         // ms desde el primer compas del tema que suena; -1: no hay sonido o aun no ha empezado
 void musicJingle(Jingle j); // suena una vez, con la musica por debajo
+void musicPrize(Jingle j, float vol); // J_MEDAL o J_TROPHY, con el volumen de los efectos (0 a 1). Si ya suena uno, el otro va detras
 void musicVolume(int pct);  // 0 a 100
 void musicRoom(float peak, float vol, int ms); // la musica deja sitio a un efecto fuerte: su pico y su volumen, 0 a 1
 void musicAlarm(float peak, float vol, int ms); // igual, pero baja siempre: un aviso que hay que oir

@@ -84,7 +84,7 @@ int catFind(short *list, bool *has, int group, int muscle, const char *search) {
 
 // ---------- La rutina que se cambia ----------
 Routine ruWork;
-int ruAt = -1;
+int ruAt = -1, ruDay = -1;
 bool ruDirty;
 bool ruTaken(const char *name, int but) {
     for (int i = 0; i < nRoutines; i++) if (i != but && !strcmp(routines[i].name, name)) return true;
@@ -110,14 +110,27 @@ bool ruName(const char *name) {
 }
 void ruNew(const char *name) {
     memset(&ruWork, 0, sizeof ruWork);
-    ruAt = -1;
+    ruAt = ruDay = -1;
     ruDirty = false;
     ruName(name);
 }
 void ruOpen(int i) {
     ruWork = routines[i];
     ruAt = i;
+    ruDay = -1;
     ruDirty = false;
+}
+void ruOpenDay(int day, int i) {
+    ruWork = *planOf(day, i);
+    ruAt = i;
+    ruDay = day;
+    ruDirty = false;
+}
+bool ruBegun(int i) {
+    int first = blockFirst(&ruWork, i), n = blockLen(&ruWork, first);
+    if (ruDay < 0) return false;
+    for (int k = first; k < first + n; k++) if (lastDone(ruDay, ruWork.name, exKey(&ruWork.ex[k]))) return true;
+    return ruWork.ex[first].fmt && findBlock(ruDay, ruWork.name, exKey(&ruWork.ex[first]));
 }
 static Routine list[MAX_ROUTINES];
 static int from[MAX_ROUTINES];
@@ -128,6 +141,12 @@ static int start(void) {
 }
 int ruSave(void) {
     if (!ruDirty || !ruWork.n) return PUT_OK;
+    if (ruDay >= 0) {
+        if (!planPut(ruDay, ruAt, &ruWork)) return PUT_FAIL;
+        ruWork = *planOf(ruDay, ruAt); // lo ya hecho puede haberlo cambiado
+        ruDirty = false;
+        return PUT_OK;
+    }
     int n = start(), at = ruAt < 0 ? n : ruAt;
     if (at >= MAX_ROUTINES) return PUT_FAIL;
     list[at] = ruWork;
@@ -135,6 +154,11 @@ int ruSave(void) {
     int r = putRoutines(list, n, from);
     if (r <= PUT_LATE) { ruAt = at; ruDirty = false; }
     return r;
+}
+int ruKeepDay(int day, int i) {
+    int n = start();
+    list[i] = *planOf(day, i);
+    return putRoutines(list, n, from);
 }
 int ruCopy(int i, int *at) {
     int n = start();

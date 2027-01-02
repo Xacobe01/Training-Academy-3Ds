@@ -73,7 +73,7 @@ static u32 red(u32 c, float k) { return mix(c, RGB(226, 62, 34), k); }
 static void top(void) {
     char b[48];
     const float by = 77, gy = 206, S = 1.24f; // barra, suelo y escala
-    rect(0, 176, 400, 38, RGB(222, 172, 96)); rect(0, 175, 400, 2, INK);
+    rect(0, 176, 400, 38, th->gym); rect(0, 175, 400, 2, INK);
     float strain = clamp01((1 - grip) * 0.9f + (st == RISE ? h * 0.35f : 0)), bend = streak >= BENDS ? 3 + fminf(5, (streak - BENDS) * 0.4f) + 1.5f * h : 0;
     bent += (bend - bent) * 0.3f; bend = bent;
     for (int s = -1; s <= 1; s += 2) outline(CX + s * 104 - 5, by - 8, 10, gy - by + 4, 3, 2, INK, MQ_STEELD);
@@ -140,7 +140,7 @@ static void bottom(void) {
     text(F16, 12, 8, L, INK, T(TX_MJ_DO_AGARRE));
     float x = 20 + textW(F16, T(TX_MJ_DO_AGARRE)), w = 304 - x;
     outline(x, 9, w, 18, 9, 2, INK, TRACK);
-    if (grip > 0.02f) rrect(x + 2, 11, fmaxf(14, (w - 4) * grip), 14, 7, grip < 0.25f && tick / 8 % 2 ? WHITE : grip < 0.25f ? HOT : grip < 0.5f ? SUN_E : LEAF);
+    if (grip > 0.02f) rrect(x + 2, 11, fmaxf(14, (w - 4) * grip), 14, 7, grip < 0.25f && tick / 8 % 2 ? WHITE : grip < 0.25f ? HOT : grip < 0.5f ? WARN : LEAF);
     bool push = st == RISE, lost = st == LOOSE;
     float d = push ? 5 : 0;
     rrect(66, 45, 188, 126, 62, SHADOW);

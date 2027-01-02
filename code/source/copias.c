@@ -745,11 +745,12 @@ CopyResult copyRestore(const char *path) {
     return putBack() ? CP_OK : CP_FULL;
 }
 CopyResult copyWipe(const char *profile) {
-    char p[PATH], gone[3][NAME];
+    char p[PATH], gone[5][NAME];
+    static const char *const WORK[] = {"series.csv", "tiempos.csv", "bloques.csv", "hoy.txt", "logros.txt"};
     CopyResult r = copyDated("antes-de-borrar");
     if (r != CP_OK) return r;
     if (!copySetAside()) return CP_FULL;
-    for (int i = 0; profile && i < 3; i++) snprintf(gone[i], NAME, "%s%s%s", profile, *profile ? "/" : "", i == 2 ? "bloques.csv" : i ? "tiempos.csv" : "series.csv");
+    for (int i = 0; profile && i < 5; i++) snprintf(gone[i], NAME, "%s%s%s", profile, *profile ? "/" : "", WORK[i]);
     clearTemp();
     tempPath(p, "");
     mkdir(p, 0777);
@@ -759,7 +760,7 @@ CopyResult copyWipe(const char *profile) {
     char *list = ok ? malloc(cap) : NULL;
     if (list) { // la lista de lo que se queda; putBack quita lo demas
         len = snprintf(list, cap, "recuperar\n");
-        for (int i = 0; i < l.n && profile; i++) if (strcmp(l.name[i], gone[0]) && strcmp(l.name[i], gone[1]) && strcmp(l.name[i], gone[2])) len += snprintf(list + len, cap - len, "%s\n", l.name[i]);
+        for (int i = 0; i < l.n && profile; i++) if (strcmp(l.name[i], gone[0]) && strcmp(l.name[i], gone[1]) && strcmp(l.name[i], gone[2]) && strcmp(l.name[i], gone[3]) && strcmp(l.name[i], gone[4])) len += snprintf(list + len, cap - len, "%s\n", l.name[i]);
         len += snprintf(list + len, cap - len, "fin\n");
         tempPath(p, "lista.txt");
         ok = put(p, list, len);

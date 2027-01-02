@@ -14,6 +14,9 @@
 #include "p_barra.h"
 #include "p_menu.h"
 #include "bloques.h"
+#include "logros.h"
+#include "p_logros.h"
+#include "pesos.h"
 #include "ui.h"
 #include <dirent.h>
 #include <sys/stat.h>
@@ -74,7 +77,7 @@ static void spyTake(void) { // suma lo pulsado durante el paron, como si llegara
     in.frames = 1;
 }
 // ---------- Estado ----------
-typedef enum { PROF, HOME, PICK, MAP, SETS, PINS, DIARY, WEEK, PROG, SYNC, CONF, SPLASH, DONE, BRIEF, COUNT, REST, MACH, RESTORE, BARS, ROUTS, EDIT, ITEM, CATAL, GUIDE, TIMED, FORCE, ARCADE, GAME, EXAM, WARD, PARTY, ERASE, BLOCK, FORMATO, NUMS, VUELTA, TRY } Screen;
+typedef enum { PROF, HOME, PICK, MAP, SETS, PINS, DIARY, WEEK, PROG, SYNC, CONF, SPLASH, DONE, BRIEF, COUNT, REST, MACH, RESTORE, BARS, ROUTS, EDIT, ITEM, CATAL, GUIDE, TIMED, FORCE, ARCADE, GAME, EXAM, WARD, PARTY, ERASE, BLOCK, FORMATO, NUMS, VUELTA, TRY, SKIN, PAD, AWARDS, NEWS } Screen;
 static Screen scr = SPLASH;
 static int sf;                 // cuadro de la pantalla de inicio
 static int cf;                 // cuadro de la cuenta atras
@@ -159,8 +162,8 @@ static void dateStr(int d, char *b, size_t n) {
     else if (d == today - 1) snprintf(b, n, T(TX_AYER));
     else snprintf(b, n, "%s %d %s", T(DAYS3[weekday(d)]), dd, T(MONTHS[m - 1]));
 }
-static Routine *R_(void) { return &routines[rt]; }
-static Exercise *E_(void) { return &routines[rt].ex[exi]; }
+static Routine *R_(void) { return planOf(day, rt); }
+static Exercise *E_(void) { return &R_()->ex[exi]; }
 static const Exercise *load_(void) { // el mismo, con la barra que lleva la serie en pantalla
     static Exercise x;
     if (E_()->eq != EQ_BAR) return E_();
@@ -177,7 +180,7 @@ typedef struct { int at, n; u8 order[DECKN]; } Deck; // baraja de frases
 static Deck sayDeck = {-1, SAYN}, restDeck = {-1, RESTN};
 static int catN;
 static int pickTab;            // 0, normal; 1, calistenia; 2, cardio: solo un aviso, no guarda nada
-static bool coachHere(void) { return scr == RESTORE ? false : scr == PROF || scr == ROUTS || (scr == CATAL && !catN) || scr == HOME || scr == MAP || (scr == SYNC && pExportCoach(netOk)) || scr == DONE || scr == REST || scr == FORMATO || (scr == PICK && pickTab == 2) || (scr == BLOCK && wk.state == WK_DONE) || (scr == GAME && gameView().step == GS_RESULT); }
+static bool coachHere(void) { return scr == RESTORE ? false : scr == PROF || scr == ROUTS || (scr == CATAL && !catN) || scr == HOME || scr == MAP || (scr == SYNC && pExportCoach(netOk)) || scr == DONE || scr == NEWS || scr == REST || scr == FORMATO || (scr == PICK && pickTab == 2) || (scr == BLOCK && wk.state == WK_DONE) || (scr == GAME && gameView().step == GS_RESULT); }
 static int letters(const char *s) { int n = 0; for (; *s; s++) n += ((unsigned char)*s & 0xC0) != 0x80; return n; }
 void speak(int kind, const char *fmt, ...) {
     char b[200], line[200] = "";
@@ -229,11 +232,7 @@ static const char *oneOf(Text first, int n) {
     return T(first + i);
 }
 #define ONE(g) oneOf(TX_##g##_01, N_##g)
-// Series hechas del entreno a medias; 0 si no hay ninguno, tambien cuando ya esta completo (con una sola rutina, la siguiente es la misma).
-static int halfDone(int r) {
-    int n = routineSetsDone(trainDay(), &routines[r]);
-    return n < plannedSets(&routines[r]) ? n : 0;
-}
+static int halfDone(int r) { return leftHalf(trainDay(), r); }
 static void greet(Screen from) {
     static int hello = -1; // perfil al que ya se ha saludado
     if (scr == PROF) speak(SAY_QUOTE, nProfiles > 1 ? T(TX_DICE_DECID_QUIEN_VA_PRIMERO_LOS) : T(TX_DICE_VIENES_CON_ALGUIEN_ANADE_SU));
@@ -246,7 +245,7 @@ static void greet(Screen from) {
         else if (done_.cali && done_.mins[1] - done_.mins[0] + done_.rungs[1] - done_.rungs[0] == 1) speak(SAY_QUOTE, "%s", T(TX_RE_FALLO_1));
         else speak(SAY_QUOTE, "%s", ONE(FRASE_DONE));
     } else if (scr == REST) {
-        if (stamp && stampRec) speak(SAY_QUOTE, "%s", ONE(FRASE_REC));
+        if (stampRec && popOn()) speak(SAY_QUOTE, "%s", ONE(FRASE_REC));
         else speakNext();
     } else if (scr == MAP) {
         if (cheer) {
@@ -258,12 +257,13 @@ static void greet(Screen from) {
         hello = profiles[active].id;
         const char *who = profiles[active].name;
         int r = nextRoutine(today), did = halfDone(r), last = lastTrainDay(today);
+        const Routine *q = planOf(trainDay(), r);
         time_t now = time(NULL);
         int h = localtime(&now)->tm_hour;
         if (!nSets) speak(SAY_QUOTE, T(TX_DICE_TE_DOY_LA_BIENVENIDA_A_LA), who);
-        else if (did && plannedSets(&routines[r]) - did == 1) speak(SAY_QUOTE, T(TX_DICE_TE_QUEDA_UNA_SERIE_UNA_NO_ME), who);
-        else if (did && routines[r].cali) { int n = blkCount(&routines[r]) - blocksDone(trainDay(), &routines[r]); speak(SAY_QUOTE, TN(TX_BK_DICE_QUEDAN, n), n, who); }
-        else if (did) speak(SAY_QUOTE, T(TX_DICE_TE_QUEDAN_SERIES_NO_SE_VAN_A), plannedSets(&routines[r]) - did, who);
+        else if (did && plannedSets(q) - did == 1) speak(SAY_QUOTE, T(TX_DICE_TE_QUEDA_UNA_SERIE_UNA_NO_ME), who);
+        else if (did && q->cali) { int n = blkCount(q) - blocksDone(trainDay(), q); speak(SAY_QUOTE, TN(TX_BK_DICE_QUEDAN, n), n, who); }
+        else if (did) speak(SAY_QUOTE, T(TX_DICE_TE_QUEDAN_SERIES_NO_SE_VAN_A), plannedSets(q) - did, who);
         else if (trained(today, NULL)) speak(SAY_QUOTE, T(TX_DICE_POR_HOY_HAS_CUMPLIDO), who);
         else if (last >= 0 && today - last > 3) {
             if (tick % 5 == 0) speak(SAY_QUOTE, T(TX_DICE_DIAS_SIN_VERTE_LAS_PESAS), today - last, who);
@@ -275,12 +275,13 @@ static void greet(Screen from) {
     }
 }
 static void talkTick(void) { // una vez por cuadro
+    if (scr == NEWS || (scr == DONE && done_.page == 2)) return; // ahi no hay bocadillo
     if (talk.n < talk.len) { if (tick % 3 == 0 && ++talk.n % 3 == 1) sfxPlay(SFX_TALK, 0.88f + talk.n * 7 % 11 * 0.025f); }
     else if (++talk.wait > 780) speakNext();
 }
 
 // ---------- Teclado (se abre fuera del dibujado) ----------
-enum { KB_NONE, KB_ADD, KB_RENAME, KB_WEIGHT, KB_BODY, KB_STEPS, KB_WATER, KB_NOTES, KB_LIST, KB_EXTRA, KB_EMPTY, KB_RNEW, KB_RNAME, KB_FIND, KB_NOTE, KB_PLAN, KB_SECS };
+enum { KB_NONE, KB_ADD, KB_RENAME, KB_BODY, KB_STEPS, KB_WATER, KB_NOTES, KB_LIST, KB_EXTRA, KB_EMPTY, KB_RNEW, KB_RNAME, KB_FIND, KB_NOTE, KB_SECS };
 static int kbAt; // la serie o el lado que se escribe
 static int kb;
 // Los signos que las letras de la app no tienen saldrian como "?": el teclado lo dice y deja corregirlos.
@@ -307,7 +308,6 @@ static void setWeight(int w) {
     moveLoad(load_(), w, &cur.pins);
 }
 static void ruKeyboard(int k);
-static void ruPlan(int w);
 static void holdTyped(int v);
 static void runKeyboard(void) {
     SwkbdState s;
@@ -360,8 +360,6 @@ static void runKeyboard(void) {
         if (*b && (!parseDec(b, &v) || (k != KB_STEPS && v > 99900))) { say(true, T(TX_NO_ENTIENDO_ESE_NUMERO)); return; }
         if (k == KB_EXTRA) { mach.extra = v < 0 ? 0 : v > 10000 ? 10000 : v; return; }
         if (k == KB_EMPTY) { mach.empty = v < 0 ? 0 : v > 99900 ? 99900 : v; return; }
-        if (k == KB_WEIGHT) { if (v >= 0) setWeight(v); return; }
-        if (k == KB_PLAN) { if (v >= 0) ruPlan(v); return; }
         if (k == KB_SECS) { if (v >= 100) holdTyped(v / 100); return; }
         if (k == KB_BODY) d.weight = v;
         if (k == KB_WATER) d.water = v;
@@ -409,6 +407,7 @@ static const char *goalText(const Exercise *e, int set, bool per, char *b, size_
     return b;
 }
 static bool planMark(const Exercise *e, int set, SetRec *out) {
+    if (set > e->sets) set = e->sets; // una de mas pide lo de la ultima
     if (set > e->nPlan) return false;
     memset(out, 0, sizeof *out);
     strcpy(out->ex, e->name);
@@ -460,7 +459,7 @@ static void loadSet(void) {
     int hi;
     goalReps(e, setNo, &cur.reps, &hi);
     cur.rir = hasRir(e) ? e->rirMin : 2;
-    SetRec plan, *from = startMark(R_(), e, setNo, day, &plan);
+    SetRec plan, *from = setNo > e->sets ? NULL : startMark(R_(), e, setNo, day, &plan); // una de mas, como la anterior
     if (!from && setNo > 1) from = findSet(day, R_()->name, exKey(e), setNo - 1);
     if (from) { cur.w = from->w + (from->bar ? cur.bar - from->bar : 0); cur.pins = from->pins; cur.reps = from->reps; cur.rir = from->rir; }
     if (e->timed) cur.reps = 0; // los segundos, cuando se hagan
@@ -480,6 +479,27 @@ static void openTry(void) {
     calm = 30;
     scr = TRY;
 }
+// ---------- Cambiar el entreno en marcha, solo para hoy ----------
+static bool liveAdd;            // se añade desde el mapa, sin pasar por la lista
+static bool mapAdd;             // en el mapa, elegido el circulo de añadir
+static void ruSaid(int r);
+static bool moreSets(void) { const Exercise *e = E_(); return running() && !e->fmt && e->sets < MAX_SETS && lastDone(day, R_()->name, exKey(e)) >= e->sets && setsDone(day, R_(), e) >= e->sets; } // ya estan todas: cabe una mas
+static void extraSet(void) { // aun no cuenta: solo si se apunta
+    setNo = E_()->sets + 1;
+    row = 0;
+    calm = TN + 30;
+    loadSet();
+    scr = setScreen();
+}
+static bool growSet(void) { // se va a apuntar la de mas: el entreno de hoy tiene una serie mas
+    static Routine q;
+    q = *R_();
+    Exercise *e = &q.ex[exi];
+    if (e->nPlan == e->sets && e->nPlan) { e->planW[e->nPlan] = e->planW[e->nPlan - 1]; e->planR[e->nPlan] = e->planR[e->nPlan - 1]; e->nPlan++; }
+    e->sets++;
+    return planPut(day, rt, &q);
+}
+static int exOf(const Routine *r, const char *key) { for (int i = 0; i < r->n; i++) if (!strcmp(exKey(&r->ex[i]), key)) return i; return -1; }
 static void openExercise(int i) {
     Screen was = scr;
     if (day == today && tryNo != day && running() && tryDue(day, R_())) { exi = i; openTry(); return; }
@@ -534,6 +554,19 @@ static void ruKeep(void);
 static void blockKeep(void);
 static bool gamesHere;  // los de memoria son los del perfil abierto
 static void otherGames(void) { gamesForget(); whoForget(); gamesHere = false; }
+static void useGames(void);
+static bool firstOwed;         // falta la pantalla que enseña de una vez lo ganado antes de la 1.1
+static void goldNow(void) {
+    useGames();
+    bool all = nGames > 0;
+    for (int i = 0; i < nGames; i++) all &= gameBest(games[i]->id).medal == 3;
+    logroGold(all);
+}
+static void levelReady(void) { // la cuenta entera son 0,2 s: al cargar o al cambiar de persona
+    goldNow();
+    logroSync();
+    firstOwed = logroFirst();
+}
 static bool gamesStuck; // no se pudo guardar un record: no insiste a cada cuadro
 static void saveRest(void) {
     if ((gamesDirty() && !gamesSave()) || (whoDirty() && !dataLost && !whoSave())) { if (!gamesStuck) say(true, T(TX_NO_SE_PUEDE_ESCRIBIR_EN_LA)); gamesStuck = true; } else gamesStuck = false; // lo que se deja para luego: diario, segundos de descanso y tiempo del entreno
@@ -546,6 +579,7 @@ static void saveRest(void) {
     touchLater = false;
     if (restDirty) saved(saveSettings());
     restDirty = false;
+    if (logroOwes()) saved(logroKeep());
 }
 // Abre otro perfil. Devuelve false (y avisa) si no se puede.
 static bool useProfile(int i) {
@@ -553,13 +587,15 @@ static bool useProfile(int i) {
     saveRest(); // antes de cambiar de ajustes
     char err[160];
     if (!openProfile(i, err, sizeof err)) { say(true, err); return false; }
-    ruDirty = false;
+    ruDirty = liveAdd = false;
+    ruDay = -1;
     extraForget();
     buildNames();
     if (err[0]) { say(true, err); toastFrames = 540; }
     closeForgotten(time(NULL));
     if (profiles[active].id == was) return true;
     otherGames();
+    levelReady();
     rest.end = 0; // cada persona lleva su descanso, guardado en su sitio
     for (int k = 0; k < MAX_PROFILES; k++) if (seat[k].id == profiles[active].id) rest = seat[k].rest;
     return true;
@@ -604,13 +640,14 @@ static void nextPerson(void) {
     slide = 1;
     repPage = -1;
     cheer = stamp = 0;
+    popStop();
     if (!toastBad || toastFrames <= 0) {
         snprintf(msg, sizeof msg, T(TX_TURNO_DE), profiles[active].name);
         say(false, msg);
     }
     if (live) day = trainDay();
     for (int i = 0; i < MAX_PROFILES; i++) // si ya estaba entrenando, sigue donde lo dejo; HOME: salio por Perfiles, sin sitio
-        if (seat[i].id == profiles[active].id && seat[i].day == day && seat[i].rt < nRoutines && seat[i].exi < routines[seat[i].rt].n && seat[i].scr != PICK && seat[i].scr != HOME) {
+        if (seat[i].id == profiles[active].id && seat[i].day == day && seat[i].rt < nRoutines && seat[i].exi < planOf(day, seat[i].rt)->n && seat[i].scr != PICK && seat[i].scr != HOME) {
             rt = seat[i].rt;
             exi = seat[i].exi;
             setNo = seat[i].setNo;
@@ -646,9 +683,13 @@ static void go(Screen s) {
     if (s == CONF) pSettingsEnter();
     scr = s;
 }
+static long long finAt;         // se finalizo solo: a que hora; 0, ahora
 static void finish(void) { // resultado del entreno que se acaba de completar
+    long long at = finAt ? finAt : now();
+    finAt = 0;
     rest.end = 0;
     saved(diaryFlush());
+    logroSync();
     memset(&done_, 0, sizeof done_);
     snprintf(done_.name, sizeof done_.name, "%s", R_()->name);
     done_.before = lastDay(R_()->name, day);
@@ -658,10 +699,10 @@ static void finish(void) { // resultado del entreno que se acaba de completar
     if (done_.cali) done_.points = dayPoints(day, R_()); // no se compara con las series normales de antes
     done_.vol = routineVolume(day, R_());
     for (int i = firstOf(day); i < nSets && sets[i].day == day; i++) if (!strcmp(sets[i].routine, R_()->name)) done_.reps += sets[i].reps + (sets[i].other && !sets[i].secs ? sets[i].other : 0);
-    if (done_.before >= 0) done_.volBefore = routineVolume(done_.before, R_());
+    if (done_.before >= 0) done_.volBefore = routineVolume(done_.before, planOf(done_.before, rt));
     for (int i = 0; i < R_()->n; i++) {
         done_.ex[i] = perfOf(day, done_.before, R_()->name, &R_()->ex[i]);
-        done_.recs += done_.ex[i].record;
+        done_.recs += done_.ex[i].record = exMedal(exKey(&R_()->ex[i])) != NULL; // las medallas de hoy: la misma cuenta que «Lo que has ganado»
     }
     for (int i = 0, k = 0; done_.cali && i < R_()->n; i += blockLen(R_(), i), k++) {
         const Exercise *e = &R_()->ex[i];
@@ -669,15 +710,12 @@ static void finish(void) { // resultado del entreno que se acaba de completar
         if (e->fmt == FM_EMOM) { done_.mins[0] += d.done * e->every; done_.mins[1] += d.of * e->every; }
         if (e->fmt == FM_LADDER) { done_.rungs[0] += d.done; done_.rungs[1] += d.of; }
         if (e->fmt == FM_CIRC) done_.laps += d.done;
-        if (k) continue;
-        done_.recs = 0; // un record, solo de las series normales
-        for (int q = 0; q < R_()->n; q++) done_.recs += !R_()->ex[q].fmt && done_.ex[q].record;
     }
     pTop = 0;
     if (running()) {
         bool empty = !done_.sets || !runningSession()->last; // nada apuntado desde que empezo: ese rato no cuenta
-        if (!empty) done_.secs = elapsed(runningSession(), now());
-        saved(empty ? dropSession() : endSession(now()));
+        if (!empty) done_.secs = elapsed(runningSession(), at);
+        saved(empty ? dropSession() : endSession(at));
     }
     if (!done_.sets) {
         if (!toastBad || toastFrames <= 0) say(false, T(TX_SIN_SERIES_NO_SE_HA_GUARDADO));
@@ -686,6 +724,7 @@ static void finish(void) { // resultado del entreno que se acaba de completar
         return;
     }
     done_.all = done_.sets >= plannedSets(R_());
+    if (done_.all) saved(logroFull(day));
     if (!toastBad) toastFrames = 0;
     scr = DONE;
 }
@@ -715,6 +754,15 @@ static void trainedToday(void) {
     strcpy(d.training, R_()->name);
     saved(diaryLater(&d)); // la serie ya esta en la SD; esto, con la pantalla quieta
 }
+static void openEnd(bool all);
+static bool endWait;           // primero la medalla y el logro; cuando acaben, la ventana
+static void allDone(void) { // la ultima que tocaba: antes de cerrar, por si se quiere algo mas
+    if (!running()) { finish(); return; }
+    popNode = exi;
+    popT = 0;
+    scr = MAP;
+    if (popOn()) endWait = true; else openEnd(true);
+}
 // Lo que toca al acabar un ejercicio o un bloque. En los dias de calistenia, con descanso en medio.
 static void nextUp(bool fresh) {
     popNode = exi;
@@ -735,40 +783,53 @@ static void nextUp(bool fresh) {
     rest = (Rest){(long long)osGetTime() + cfg.rest * 1000, cfg.rest, day, rt, exi, setNo};
     scr = REST;
 }
+// ¿Seguro que pesaba tanto? Solo si sube mas de un 30 % sobre el tope de otros dias y no es el salto siguiente de esa maquina o mancuerna.
+static struct { bool on, ok; u64 t; int was; } jump;
+static bool jumped(void) {
+    logroSync();
+    int was = bigJump(&cur);
+    if (!was || nextWeight(load_(), was, 1) >= cur.w) return false;
+    for (int k = 1; k <= E_()->sets; k++) { SetRec *q = findSet(day, cur.routine, setKey(&cur), k); if (q && q->w >= cur.w) return false; } // hoy ya se ha dicho que si
+    jump.was = was;
+    return true;
+}
 static void recordSet(void) {
     if (!cur.w && E_()->eq != EQ_BAR && E_()->eq != EQ_BODY) { say(true, T(TX_FALTA_EL_PESO)); return; }
     if (!cur.reps && !E_()->timed) { say(true, T(TX_FALTAN_LAS_REPETICIONES)); return; }
     if (E_()->sides && cur.other == (E_()->timed ? cur.secs : cur.reps)) cur.other = 0; // iguales: no se apunta aparte
+    if (!jump.ok && jumped()) { jump.on = true; jump.t = osGetTime(); return; }
+    jump.ok = false;
     bool fresh = !curSaved;
+    if (setNo > E_()->sets && !growSet()) { saved(false); return; }
     sfxPlay(SFX_PICK, 1); // antes de escribir en la SD, que puede tardar
     if (!putSet(&cur)) { saved(false); return; }
     calm = TN + 40; // un segundo: cambio de pantalla y margen
     if (fresh) rest.end = 0; // apuntar una serie, de este ejercicio o de otro, acaba el descanso anterior
     if (running()) { runningSession()->last = elapsed(runningSession(), now()); touchLater = true; }
-    bool rec = isRecord(&cur, day);
-    for (int k = 1; rec && k <= E_()->sets; k++) { // solo la primera vez que se supera hoy
-        SetRec *q = k == setNo ? NULL : findSet(day, cur.routine, setKey(&cur), k);
-        if (q && outdone(&cur, q)) rec = false;
-    }
+    bool all = routineSetsDone(day, R_()) >= plannedSets(R_());
+    if (all && fresh && running()) saved(logroFull(day)); // por si se cierra la app sin contestar, y cuenta ya para su logro
+    const SetRec *it = findSet(day, cur.routine, setKey(&cur), setNo);
+    bool pop = popFire(&it, 1, AV_SETS, !firstOwed), rec = popMedal();
     stampRec = rec;
     trainedToday();
     if (setNo < E_()->sets) {
         setNo++;
         loadSet();
         row = 0;
-        stamp = STAMP;
+        stamp = pop ? 0 : STAMP; // la medalla o el logro, en vez del sello
         if (fresh && !curSaved && running()) { // serie, descanso, serie
             rest = (Rest){(long long)osGetTime() + cfg.rest * 1000, cfg.rest, day, rt, exi, setNo};
             toastFrames = toastBad ? toastFrames : 0;
         } else say(false, rec ? T(TX_RECORD_PERSONAL) : fresh ? T(TX_SERIE_GUARDADA) : T(TX_SERIE_CORREGIDA));
-        if (resting() && rest.set == setNo) scr = REST;
-        else calm = 30; // sin cambio de pantalla basta con menos
+        if (resting() && rest.set == setNo) { scr = REST; if (rec) cheer = HOP; }
+        else { popStop(); calm = 30; } // en la pantalla de la serie no sale: el logro espera al descanso siguiente
+        if (scr == REST) return;
+        stamp = STAMP;
         return;
     }
-    bool all = routineSetsDone(day, R_()) >= plannedSets(R_());
     cheer = CHEER;
-    if (all && fresh) { finish(); return; }
-    say(false, rec ? T(TX_RECORD_PERSONAL) : fresh ? T(TX_EJERCICIO_GUARDADO) : T(TX_SERIE_CORREGIDA));
+    if (all && fresh) { allDone(); return; }
+    if (!pop) say(false, fresh ? T(TX_EJERCICIO_GUARDADO) : T(TX_SERIE_CORREGIDA));
     nextUp(fresh);
 }
 
@@ -867,10 +928,16 @@ static void blockOver(void) { // dado por bueno
     trainedToday();
     calm = TN + 40;
     cheer = CHEER;
-    stampRec = false;
     rest.end = 0;
-    if (fresh && routineSetsDone(day, R_()) >= plannedSets(R_())) { finish(); return; }
-    say(false, T(TX_BK_GUARDADO));
+    bool all = fresh && routineSetsDone(day, R_()) >= plannedSets(R_());
+    if (all && running()) saved(logroFull(day));
+    logroSync();
+    const SetRec *won[MAX_EX];
+    for (int i = 0; i < wk.n; i++) won[i] = exMedal(exKey(&wk.ex[i]));
+    bool pop = popFire(won, wk.n, wk.fmt == FM_EMOM ? AV_EMOM : wk.fmt == FM_CIRC ? AV_CIRC : AV_LADDER, !firstOwed);
+    stampRec = popMedal();
+    if (all) { allDone(); return; }
+    if (!pop) say(false, T(TX_BK_GUARDADO));
     nextUp(fresh);
 }
 
@@ -896,7 +963,8 @@ static void bTry(void) { // antes de los bloques, una serie al maximo. Es una se
         row = 0;
         loadSet();
         if (fresh) rest = (Rest){(long long)osGetTime() + cfg.rest * 1000, cfg.rest, day, rt, exi, 1};
-        say(false, isRecord(&s, day) ? T(TX_RECORD_PERSONAL) : T(TX_SERIE_GUARDADA));
+        const SetRec *it = trySet();
+        if (!resting() || !popFire(&it, 1, AV_SETS, !firstOwed)) say(false, T(TX_SERIE_GUARDADA));
         if (resting()) scr = REST; else openExercise(exi);
     }
 }
@@ -1017,7 +1085,7 @@ void bubble(void) {
         rrect(x + 10, y - 9, lw, 16, 8, talk.kind == SAY_TIP ? LEAF : RGB(76, 58, 176));
         text(F13, x + 18, y - 9, L, WHITE, lab[talk.kind]);
     }
-    if ((scr == HOME || scr == MAP || scr == REST) && talk.n >= talk.len) {
+    if ((scr == HOME || (scr == MAP && !running()) || scr == REST) && talk.n >= talk.len) { // con el entreno en marcha, en el mapa Y es editar
         float d = tick / 24 % 2;
         disc(x + w - 15, y + h - 12 + d, 8, INK);
         text(F13, x + w - 15, y + h - 20 + d, C, WHITE, "Y");
@@ -1030,7 +1098,7 @@ static void drawStamp(float cx, float cy) {
     if (!e) return; // aun no ha empezado a caer
     float up = 1 - drop(e / (float)HIT), k = e < HIT ? 1 + 0.8f * up : e < HIT + 6 ? 0.9f + (e - HIT) / 60.0f : stamp < 11 ? stamp / 11.0f : 1, r = 26 * k, sy = cy + 3 + 12 * up;
     cy -= 22 * up;
-    u32 c = stampRec ? HOT : LEAF, d = stampRec ? RGB(140, 30, 10) : LEAF_E;
+    u32 c = LEAF, d = LEAF_E;
     disc(cx + 2 + 10 * up, sy, r, SHADOW); // la sombra se junta con el sello al tocar el papel
     disc(cx, cy, r, d);
     disc(cx, cy, r * 0.88f, WHITE);
@@ -1040,8 +1108,8 @@ static void drawStamp(float cx, float cy) {
     disc(cx - r * 0.38f, cy + r * 0.02f, r * 0.1f, WHITE); disc(cx - r * 0.1f, cy + r * 0.32f, r * 0.1f, WHITE); disc(cx + r * 0.4f, cy - r * 0.28f, r * 0.1f, WHITE); // puntas redondas: sin mella en la esquina
     if (e >= HIT && e < 56) {
         C2D_Image st = C2D_SpriteSheetGetImage(sheet, STAR);
-        for (int i = 0; i < (stampRec ? 10 : 5); i++) {
-            float a = i * 6.2832f / (stampRec ? 10 : 5) - 1.2f, q = 26 + (e - HIT) * (stampRec ? 1.55f : 0.93f), z = (56 - e) / 46.0f * 0.8f;
+        for (int i = 0; i < 5; i++) {
+            float a = i * 6.2832f / 5 - 1.2f, q = 26 + (e - HIT) * 0.93f, z = (56 - e) / 46.0f * 0.8f;
             C2D_DrawImageAtRotated(st, cx + q * cosf(a), cy + q * sinf(a) * 0.8f, 0, e * 0.085f, NULL, z, z);
         }
     }
@@ -1049,7 +1117,7 @@ static void drawStamp(float cx, float cy) {
 // Contador de series: un circulo por serie y, entre medias, los puntos del descanso.
 static void setTrack(void) {
     Exercise *e = E_();
-    int n = e->sets;
+    int n = setNo > e->sets ? setNo : e->sets;
     bool pause = scr == REST;
     float gap = n > 1 ? fminf(58, 360.0f / (n - 1)) : 0, x0 = 200 - gap * (n - 1) / 2, y = 224;
     float part = pause && rest.len ? 1 - clamp01((rest.end - (long long)osGetTime()) / (rest.len * 1000.0f)) : 0;
@@ -1058,7 +1126,7 @@ static void setTrack(void) {
         bool done = findSet(day, R_()->name, exKey(e), i) != NULL, here = i == setNo;
         if (i < n && gap > 36) for (int k = 0; k < 3; k++) { // con muchas series no hay sitio entre medias
             bool on = done && (i + 1 != setNo || !pause || part * 3 >= k + 1);
-            disc(x + gap * (0.36f + 0.14f * k), y, 2.5f, on ? LEAF : SUN_E);
+            disc(x + gap * (0.36f + 0.14f * k), y, 2.5f, on ? LEAF : PEND);
         }
         if (pause && here) r += 1.5f * sinf(tick * 0.067f);
         if (stamp && stamp <= STAMP - HIT && stamp > STAMP - HIT - 23 && i == setNo - 1) r += (stamp - STAMP + HIT + 23) * 0.21f; // la que se acaba de apuntar bota
@@ -1114,7 +1182,8 @@ static void restTop(void) {
         int more = e->fmt ? blockLen(R_(), exi) - 1 : 0;
         char name[NAME_LEN + 8];
         if (more) snprintf(name, sizeof name, "%s +%d", exName(e), more); else snprintf(name, sizeof name, "%s", exName(e));
-        if (textW(F20, name) <= 222) text(textW(F28, name) <= 222 ? F28 : F20, 26, 55, L, INK, name); else text2(F16, 26, 54, L, INK, name, 222, 17);
+        int wide = popBegun() ? 164 : 222; // sin pisar la medalla y el logro que se quedan en la esquina
+        if (textW(F20, name) <= wide) text(textW(F28, name) <= wide ? F28 : F20, 26, 55, L, INK, name); else text2(F16, 26, 54, L, INK, name, wide, 17);
         if (e->fmt) blkText(e, blockLen(R_(), exi), b, sizeof b); else snprintf(b, sizeof b, "%d × %s", e->sets, goalText(e, 1, true, (char[40]){0}, 40));
         textFit(F20, 26, 92, L, INK, b, 222);
         mascot(264, 62);
@@ -1198,7 +1267,7 @@ static void setTop(void) {
     else snprintf(rir, sizeof rir, "RIR %d-%d", e->rirMin, e->rirMax);
     SetRec *p = previousMark(day, exKey(e), setNo);
     if (e->eq == EQ_PRIME) {
-        textf(F16, 12, 36, L, INK, nProfiles > 1 ? "%d/%d · %s" : T(TX_SERIE_DE_V2), setNo, e->sets, reps);
+        textf(F16, 12, 36, L, INK, nProfiles > 1 ? "%d/%d · %s" : T(TX_SERIE_DE_V2), setNo, setNo > e->sets ? setNo : e->sets, reps);
         if (p) textf(F16, 388, 36, R, HOT, T(TX_ULTIMA), fmtMark(p, b, sizeof b));
         else text(F16, 388, 36, R, SOFT, T(TX_PRIMERA_VEZ));
         if (nProfiles > 1) nameTag(196, 34, 70);
@@ -1266,8 +1335,14 @@ static void setTop(void) {
     SetRec plan;
     bool first = !p && planMark(e, setNo, &plan); // sin historial: lo que trae la rutina
     if (first) p = &plan;
+    Text from = first ? TX_EN_TU_RUTINA : TX_ULTIMA_VEZ;
+    if (first) { // lo de mas de hoy no esta en la rutina
+        int k = exOf(&routines[rt], exKey(e));
+        const SetRec *before = setNo > 1 ? findSet(day, cur.routine, setKey(&cur), setNo - 1) : NULL;
+        if (k < 0 || setNo > routines[rt].ex[k].sets) { from = before ? TX_EE_SERIE_ANTERIOR : TX_EE_PREVISTO; if (before) { p = before; first = false; } }
+    }
     if (p) {
-        text(F16, 314, 38, C, SOFT, first ? T(TX_EN_TU_RUTINA) : T(TX_ULTIMA_VEZ));
+        text(F16, 314, 38, C, SOFT, T(from));
         if (e->eq == EQ_BODY && !p->w) textf(F28, 314, 66, C, INK, p->other ? T(TX_MARCA_Y_NUM) : p->reps == 1 ? T(TX_REP) : T(TX_REPS), p->reps, p->other);
         else {
             textf(F28, 314, 54, C, INK, "%s%s kg", e->eq == EQ_ASSIST ? "-" : e->eq == EQ_BODY ? "+" : "", fmtW(p->w, w));
@@ -1295,7 +1370,7 @@ static void setTop(void) {
     if (long_) card(10, 155, 378, 52, 9, 3, CARD, CARD_E); else card(10, 160, 378, 44, 9, 3, CARD, CARD_E);
     text(big ? F28 : F20, 24, long_ ? 152 : e->note[0] ? 160 : big ? 165 : 169, L, INK, reps);
     if (e->note[0]) drawNote(e, setNo - 1, 24, long_ ? 175 : 185, nw, true); // lo que hay que recordar en esta serie
-    snprintf(b, sizeof b, T(TX_SERIE_DE), setNo, e->sets);
+    snprintf(b, sizeof b, T(setNo > e->sets ? TX_EE_DE_MAS : TX_SERIE_DE), setNo, e->sets);
     text(F20, 376, long_ ? 152 : hasRir(e) || e->note[0] ? 160 : 169, R, INK, b);
     if (nProfiles > 1 && e->note[0]) { // con nota, el nombre sube al renglon de arriba, entre las repeticiones y la serie
         float x0 = 24 + textW(F20, reps) + 8, x1 = 376 - textW(F20, b) - 8, room = fminf(x1 - x0 - 22, 44);
@@ -1343,15 +1418,12 @@ static float bounce(float t) {
     float u = (t - 0.45f) / 0.55f;
     return 1 - 0.16f * sinf(u * 6.2832f) * (1 - u) * (u < 0.5f ? 1 : -0.4f);
 }
-static void splashTop(void) {
-    float cx = 334;
-    float shake = sf >= ALL && sf < ALL + 18 ? (ALL + 18 - sf) * 0.23f * (sf / 3 & 1 ? 1 : -1) : 0;
-    // aula-gimnasio: pared, zocalo y suelo
+static void splashRoom(void) { // la del original; los demas temas la traen pintada
     rect(0, 0, 400, 150, RGB(255, 226, 138));
     rect(0, 150, 400, 62, RGB(246, 178, 62));
     for (int i = 0; i < 10; i++) rect(18 + i * 40, 157, 2, 55, RGB(232, 156, 40));
     rect(0, 148, 400, 6, RGB(196, 112, 28));
-    rect(0, 212, 400, 28, RGB(214, 118, 20));
+    rect(0, 212, 400, 28, th->floor);
     rect(0, 212, 400, 3, INK);
     // pizarra con dibujos de tiza
     u32 chalk = RGB(126, 176, 146);
@@ -1365,13 +1437,19 @@ static void splashTop(void) {
         line(223 + i * 18, 30, 223 + i * 18, 42, 3, chalk);
     }
     for (int i = 0; i < 5; i++) line(33 + i * 7 - (i == 4 ? 31 : 0), i == 4 ? 41 : 29, 33 + i * 7 - (i == 4 ? 0 : 2), i == 4 ? 31 : 43, 2, chalk);
+}
+static void splashTop(void) {
+    float cx = 334;
+    float shake = sf >= ALL && sf < ALL + 18 ? (ALL + 18 - sf) * 0.23f * (sf / 3 & 1 ? 1 : -1) : 0;
+    // aula-gimnasio: pared, zocalo y suelo
+    if (sheetScene) ground(sheetScene, 0, 240); else splashRoom();
     // reloj con la hora de verdad
     time_t now = time(NULL);
     struct tm *lt = localtime(&now);
     float mi = lt->tm_min * 0.10472f, ho = (lt->tm_hour % 12 + lt->tm_min / 60.0f) * 0.5236f;
-    disc(cx + 3, 45, 27, RGB(222, 180, 84));
+    disc(cx + 3, 45, 27, th->ringD);
     disc(cx, 41, 27, INK);
-    disc(cx, 41, 24, RGB(226, 158, 74));
+    disc(cx, 41, 24, th->ring);
     disc(cx, 41, 19, WHITE);
     for (int i = 0; i < 12; i++) disc(cx + 16 * sinf(i * 0.5236f), 41 - 16 * cosf(i * 0.5236f), i % 3 ? 0.8f : 1.6f, INK);
     line(cx, 41, cx + 9 * sinf(ho), 41 - 9 * cosf(ho), 3, INK);
@@ -1382,7 +1460,7 @@ static void splashTop(void) {
     int m = sf >= ALL && sf < ALL + 75 ? M_GOOD : sf / 40 % 7 == 6 ? M_BLINK : curlPose(sf % 230 - 60);
     float y = 88 + (1 - up) * 160 + shake;
     if (up > 0) {
-        if (up >= 1) rrect(cx - 40, 219, 80, 8, 4, RGB(150, 78, 10));
+        if (up >= 1) rrect(cx - 40, 219, 80, 8, 4, th->floorD);
         float z = up >= 1 ? 1 + 0.012f * sinf(tick * 0.05f) : 1;
         C2D_DrawImageAt(C2D_SpriteSheetGetImage(sheet, m), cx - 66 * (2 - z), y + 138 - 138 * z, 0, NULL, 2 - z, z);
     }
@@ -1434,10 +1512,10 @@ static void bSplash(void) {
         tk = back((sf - ALL) / 20.0f);
         text(F20, 160, 122, C, INK, greeting());
         tk = 1;
-        text(F13, 160, 218, C, INK, "Training Academy 3DS 1.0");
+        text(F13, 160, 218, C, th->foot, "Training Academy 3DS 1.1");
         C2D_ViewTranslate(0, 60 * (1 - back((sf - ALL) / 22.0f)));
         rrect(44 - s + 3, 157 - s + 4, 232 + 2 * s, 42 + 2 * s, 21, SHADOW);
-        outline(44 - s, 157 - s, 232 + 2 * s, 42 + 2 * s, 21, 3, HOT, pulse(SUN, RGB(255, 246, 170)));
+        outline(44 - s, 157 - s, 232 + 2 * s, 42 + 2 * s, 21, 3, HOT, pulse(SUN, th->sunTop));
         text(F20, 160, 164, C, HOT, T(TX_EMPEZAR));
         C2D_ViewReset();
     }
@@ -1559,7 +1637,7 @@ static void countTop(void) {
         float a = cf * 0.008f + i * 0.5236f, b = a + 0.2618f;
         C2D_DrawTriangle(cx, cy, bg[n][1], cx + 420 * cosf(a), cy + 420 * sinf(a), bg[n][1], cx + 420 * cosf(b), cy + 420 * sinf(b), bg[n][1], 0);
     }
-    rect(0, 212, 400, 28, RGB(214, 118, 20));
+    rect(0, 212, 400, 28, th->floor);
     rect(0, 212, 400, 3, INK);
     if (n == 3) {
         C2D_Image st = C2D_SpriteSheetGetImage(sheet, STAR);
@@ -1568,7 +1646,7 @@ static void countTop(void) {
             C2D_DrawImageAtRotated(st, cx + d * cosf(a), cy + d * 0.8f * sinf(a), 0, t * 0.12f + i, NULL, z, z);
         }
     }
-    rrect(262, 217, 80, 8, 4, RGB(150, 78, 10));
+    rrect(262, 217, 80, 8, 4, th->floorD);
     sprite(n == 3 ? M_GOOD : t < 24 ? M_CURL : t < 30 || t > TICK - 6 ? M_A : M_DOWN, 236, 86 - (n == 3 && t < 24 ? 26 * sinf(t / 24.0f * 3.1416f) : 0));
     // entra grande, rebota y se va encogiendo
     float z = t < 10 ? 2.1f - 1.2f * t / 10 : t < 18 ? 0.9f + 0.1f * (t - 10) / 8 : n < 3 && t > TICK - 9 ? (TICK - t) / 9.0f : 1;
@@ -1742,8 +1820,8 @@ static volatile u64 holdCut;             // se cerro la tapa o se salio a HOME c
 static int liveRoutine(void) { Session *s = runningSession(); return s ? routineIndex(s->routine) : -1; }
 static Exercise *item(void) { return itAt < 0 ? &itNew : &ruWork.ex[itAt]; }
 static RoutsView routsView(void) { return (RoutsView){nRoutines, routines, liveRoutine(), ruSel, .cali = pickTab == 1}; }
-static EditView editView(void) { EditView v = {.r = &ruWork, .sel = edSel}; ruStats(&v); return v; }
-static ItemView itemView(void) { return (ItemView){item(), cardOf(item()), itAt < 0}; }
+static EditView editView(void) { EditView v = {.r = &ruWork, .sel = edSel, .day = ruDay}; ruStats(&v); return v; }
+static ItemView itemView(void) { return (ItemView){item(), cardOf(item()), itAt < 0, ruDay >= 0}; }
 static CatView catView(void) { return (CatView){catN, catList, catGroup, catMuscle, catText, catHas}; }
 // ---------- Minijuegos ----------
 static GameBest gameRec[32];
@@ -1892,7 +1970,10 @@ static WorkView workView(void) {
     static char name[NAME_LEN];
     int i = exi + wk.n;
     WorkView v = {.k = &wk, .at = blkOf(R_(), exi) + 1, .blocks = blkCount(R_()), .now = clockMs(), .calm = calm > 0, .back = wkBack};
-    if (i < R_()->n) { snprintf(name, sizeof name, "%s", exName(&R_()->ex[i])); v.next = name; }
+    for (int k = 0; k < R_()->n - wk.n && !v.next; k++) { // el que tocara de verdad, como en nextUp: los ya hechos no
+        const Exercise *e = &R_()->ex[(i + k) % R_()->n];
+        if (setsDone(day, R_(), e) < e->sets) { snprintf(name, sizeof name, "%s", exName(&R_()->ex[blockFirst(R_(), e - R_()->ex)])); v.next = name; }
+    }
     return v;
 }
 // ---------- ¡De vuelta a entrenar! ----------
@@ -1919,9 +2000,9 @@ static void backTop(void) {
         u32 c = RGB(255, 214, 96);
         C2D_DrawTriangle(300, 130, c, 300 + 420 * cosf(a), 130 + 420 * sinf(a), c, 300 + 420 * cosf(b), 130 + 420 * sinf(b), c, 0);
     }
-    rect(0, 212, 400, 28, RGB(214, 118, 20));
+    rect(0, 212, 400, 28, th->floor);
     rect(0, 212, 400, 3, INK);
-    rrect(262, 217, 80, 8, 4, RGB(150, 78, 10));
+    rrect(262, 217, 80, 8, 4, th->floorD);
     sprite((int)(t * 6) % 2 ? M_GOOD : M_CURL, 236, 86 - 18 * fabsf(sinf(t * 9.4f)));
     const char *l[] = {T(TX_VUELTA_1), T(TX_VUELTA_2)};
     for (int i = 0; i < 2; i++) {
@@ -1970,15 +2051,15 @@ static void top(void) {
         bubble();
     } else if (scr == HOME) {
         int r = nextRoutine(today), done = halfDone(r), y, m, d;
-        Routine *q = &routines[r];
+        Routine *q = planOf(trainDay(), r);
         civilFromDay(today, &y, &m, &d);
         snprintf(b, sizeof b, "%s, %d %s", T(DAYS[weekday(today)]), d, T(MONTHS[m - 1]));
         header(NULL, b, NULL);
         card(12, 32, 246, 108, 10, 4, BOARD, CARD_E);
         text(F16, 26, 37, L, HOT, runningSession() ? T(TX_EN_MARCHA) : done ? T(TX_LO_DEJASTE_A_MEDIAS) : trained(today, NULL) ? T(TX_LA_PROXIMA_VEZ_TOCA) : T(TX_HOY_TOCA));
-        int f = textW(F46, q->name) <= 222 ? F46 : textW(F28, q->name) <= 222 ? F28 : F20;
-        textFit(f, 25, f == F46 ? 48 : 60, L, INK, q->name, 224);
-        timerTag(250, 36);
+        lgHomeName(q->name);
+        lgHomeMedal();
+        timerTag(172, 36);
         int all = plannedSets(q);
         if (done) {
             if (q->cali) { done = blocksDone(trainDay(), q); all = blkCount(q); }
@@ -2034,6 +2115,13 @@ static void top(void) {
         dateStr(day, w, sizeof w);
         header(NULL, R_()->name, w);
         card(12, 32, 246, 108, 10, 4, BOARD, CARD_E);
+        if (mapAdd) { // elegido el circulo de añadir
+            textFit(F20, 24, 40, L, HOT, T(R_()->cali ? TX_EE_BLOQUE : TX_EE_OTRO), 226);
+            textWrap(F16, 24, 70, L, INK, T(TX_EE_ANADIR_L), 226, 19);
+            mascot(264, 62);
+            bubble();
+            return;
+        }
         if (R_()->cali) textf(F16, 24, 35, L, HOT, T(TX_BK_BLOQUE_DE), blkOf(R_(), exi) + 1, blkCount(R_()));
         else textf(F16, 24, 35, L, HOT, T(TX_EJERCICIO_DE), exi + 1, R_()->n);
         if (e->fmt) textFit(F16, 248, 35, R, SOFT, T(e->fmt == FM_EMOM ? TX_BK_FMT_EMOM : e->fmt == FM_CIRC ? TX_BK_FMT_CIRC : TX_BK_FMT_LADDER), 120);
@@ -2095,6 +2183,7 @@ static void top(void) {
         cur = all;
     }
     else if (scr == MACH) machTop();
+    else if (scr == PAD) pPadTop();
     else if (scr == DIARY && dTab == 3) pExtraTop(dDay);
     else if (scr == DIARY) {
         Diary d = diaryGet(dDay);
@@ -2166,7 +2255,12 @@ static void top(void) {
             return;
         }
         textf(F16, 24, 72, L, INK, T(TX_ULTIMA), fmtMark(h[n - 1], mark, sizeof mark));
-        textf(F16, 374, 72, R, HOT, T(TX_MEJOR), fmtMark(h[b], mark, sizeof mark));
+        char left_[64], right_[64];
+        snprintf(left_, sizeof left_, T(TX_ULTIMA), fmtMark(h[n - 1], mark, sizeof mark));
+        snprintf(right_, sizeof right_, T(TX_MEJOR), fmtMark(h[b], mark, sizeof mark));
+        text(F16, 374, 72, R, HOT, right_);
+        float g0 = 24 + textW(F16, left_), g1 = 374 - textW(F16, right_);
+        if (g1 - g0 > 92) lgMini((g0 + g1) / 2, 82, exNames[pSel]); // las cinco insignias, si caben entre las dos marcas
         float x0 = 74, x1 = 362, y0 = 194, y1 = 110;
         for (int i = 0; i < 4; i++) rect(x0 - 10, y1 + i * 28, x1 - x0 + 20, 1, TRACK);
         for (int i = 0; i < (hi == lo ? 1 : 2); i++) {
@@ -2196,7 +2290,10 @@ static void top(void) {
         textf(F13, x1 + 10, 209, R, SOFT, "%d %s", d, T(MONTHS[m - 1]));
     } else if (scr == SYNC) {
         pExportTop(netOk, netAddress());
-    } else if (scr == DONE) {
+    } else if (scr == DONE && done_.page == 2) wonTop();
+    else if (scr == AWARDS) lgTop();
+    else if (scr == NEWS) newTop();
+    else if (scr == DONE) {
         header(NULL, done_.all ? T(TX_ENTRENO_COMPLETO) : T(TX_ENTRENO_TERMINADO), NULL);
         card(12, 32, 246, 108, 10, 4, BOARD, CARD_E);
         textFit(textW(F28, done_.name) <= 222 ? F28 : F20, 24, 34, L, INK, done_.name, 222);
@@ -2240,6 +2337,7 @@ static void top(void) {
     else if (scr == GAME) { GameView v = gameView(); if (v.step == GS_PLAY || v.step == GS_COUNT) v.g->top(); if (v.step != GS_PLAY) pGameTop(&v); }
     if (scr == MAP && endT) { C2D_ViewReset(); dim(400); }
     else if (scr == BLOCK) { WorkView v = workView(); pWorkTop(&v); }
+    else if (scr == SKIN) pThemeTop(themeIndex(cfg.theme));
     else if (scr == TRY) { const Exercise *e = tryEx(); const SetRec *b_ = e ? bestSet(exKey(e), -1) : NULL; if (e) pTryTop(e, b_ && !b_->w ? b_->reps : 0, sa); }
     else if (scr == FORMATO) pFormatTop();
     else if (scr == NUMS) pNumsTop();
@@ -2312,7 +2410,7 @@ static void homeButton(int i, int sel, float ox) {
     menuView(i, w, HB[i].x + HB[i].w / 2, HB[i].y + HB[i].h / 2);
     u32 edge = i ? plateE((int[]){1, 2, 0, 3, 4}[i - 1]) : SUN_E;
     if (i == sel) btnKey = KEY_A;
-    float o = button(x, y, w, h, r, i ? plateC((int[]){1, 2, 0, 3, 4}[i - 1]) : pulse(SUN, RGB(255, 240, 140)), edge);
+    float o = button(x, y, w, h, r, i ? plateC((int[]){1, 2, 0, 3, 4}[i - 1]) : pulse(SUN, SUN_HI), edge);
     if (menuTilted(i)) softBox(x + o, y + o, w, h, r, edge);
     x = HB[i].x + o;
     y = HB[i].y + o;
@@ -2483,9 +2581,10 @@ static void bPick(void) {
         const char *st = T(TX_SIN_HACER);
         char b[32];
         bool now = false;
-        int did = routineSetsDone(day, &routines[i]);
-        if (did && routines[i].cali) { snprintf(b, sizeof b, T(TX_BK_DE_BLOQUES), blocksDone(trainDay(), &routines[i]), blkCount(&routines[i])); st = b; }
-        else if (did) { snprintf(b, sizeof b, T(TX_DE_SERIES), did, plannedSets(&routines[i])); st = b; }
+        const Routine *q = planOf(day, i);
+        int did = routineSetsDone(day, q);
+        if (did && q->cali) { snprintf(b, sizeof b, T(TX_BK_DE_BLOQUES), blocksDone(trainDay(), q), blkCount(q)); st = b; }
+        else if (did) { snprintf(b, sizeof b, T(TX_DE_SERIES), did, plannedSets(q)); st = b; }
         else {
             for (int d = start; d < start + 7; d++) if (trained(d, routines[i].name)) { snprintf(b, sizeof b, T(TX_HECHO_EL), T(DAYS3[weekday(d)])); st = b; }
             if (st != b && i == next && day == trainDay()) { st = T(TX_TOCA); now = true; }
@@ -2522,11 +2621,13 @@ static const char *nextName(void) { // nombre corto de quien va despues
 }
 static int mapN(void) { return R_()->cali ? blkCount(R_()) : R_()->n; } // en calistenia, un circulo por bloque
 static int mapEx(int k) { return R_()->cali ? blkAt(R_(), k) : k; }
+static bool canAdd(void) { return running() && R_()->n < MAX_EX; }
+static int mapSlots(void) { return mapN() + canAdd(); } // y el de añadir
 static void nodePos(int i, float *x, float *y) {
     int r = i / 4, c = i % 4;
     if (r & 1) c = 3 - c;
     *x = 42 + c * 79;
-    *y = mapN() > 8 ? 18 + r * 58 : 23 + r * 78;
+    *y = mapSlots() > 8 ? 18 + r * 58 : 23 + r * 78;
 }
 // Nombre debajo de su numero, partido por palabras. Si no caben todas, no acaba en "en" o "de".
 static void nodeName(int i, float x, float y, const char *s, u32 c, int max) {
@@ -2544,8 +2645,12 @@ static void nodeName(int i, float x, float y, const char *s, u32 c, int max) {
             snprintf(t, sizeof t, "%s%s%s", l, *l ? " " : "", w);
             if (!*l || textW(F13, t) <= W) { snprintf(l, NAME_LEN, "%s", t); continue; }
             if (n + 1 < max) { snprintf(memo[i].l[++n], NAME_LEN, "%s", w); continue; }
-            char *e = strrchr(l, ' ');
-            if (e && strlen(e) <= 4) *e = 0;
+            for (;;) { // no acaba en «con» ni en «de», aunque la palabra este sola en su renglon
+                l = memo[i].l[n];
+                char *e = strrchr(l, ' ');
+                if (strlen(e ? e + 1 : l) > 3 || (!e && !n)) break;
+                if (e) *e = 0; else { *l = 0; n--; }
+            }
             break;
         }
         memo[i].n = n + 1;
@@ -2553,51 +2658,197 @@ static void nodeName(int i, float x, float y, const char *s, u32 c, int max) {
     for (int k = 0; k < memo[i].n; k++) textFit(F13, x, y + 11 * k, C, c, memo[i].l[k], W + 1);
 }
 static void openGuide(Screen from);
+static void openLive(bool add);
+static int ruDo(int (*what)(int, int), int i, int v);
+static int doKeepDay(int i, int v);
+// Lo que se ha cambiado hoy frente a la rutina. Devuelve cuantas cosas son; en b, las primeras.
+static void newsLine(char *b, size_t n, const char *name, const char *fmt, ...) { // si no cabe se recorta el nombre, nunca lo que ha cambiado
+    char cut[NAME_LEN + 2], tail[96];
+    va_list a;
+    va_start(a, fmt);
+    vsnprintf(tail, sizeof tail, fmt, a);
+    va_end(a);
+    snprintf(cut, sizeof cut, "%s", name);
+    for (size_t k = strlen(cut); snprintf(b, n, "%s%s", cut, tail), k > 1 && textW(F13, b) > 222;) {
+        do k--; while (k && ((unsigned char)cut[k] & 0xC0) == 0x80);
+        while (k && cut[k - 1] == ' ') k--;
+        cut[k] = 0;
+        for (char *sp; (sp = strrchr(cut, ' ')) && strlen(sp + 1) <= 3;) *sp = 0; // que no acabe en «con» o «de»
+        k = strlen(cut);
+        strcpy(cut + k, name[k] == ' ' ? "" : "."); // el punto, solo si se parte una palabra
+    }
+}
+static int planNews(char (*b)[96], int max) {
+    const Routine *q = R_(), *r = &routines[rt];
+    int n = 0;
+    bool moved = false;
+#define NEWS(...) do { if (n < max) snprintf(b[n], sizeof *b, __VA_ARGS__); n++; } while (0)
+#define ABOUT(e, t, ...) do { if (n < max) newsLine(b[n], sizeof *b, exName(e), T(t) + 2, ##__VA_ARGS__); n++; } while (0) // los tres textos empiezan por el nombre
+    for (int i = 0, last = -1; i < q->n; i++) {
+        const Exercise *e = &q->ex[i];
+        int k = exOf(r, exKey(e));
+        if (k < 0) { NEWS("+ %s", exName(e)); continue; }
+        moved |= k < last;
+        last = k;
+        const Exercise *o = &r->ex[k];
+        if (e->sets != o->sets && !e->fmt && !o->fmt) ABOUT(e, TX_EE_D_SERIES, e->sets, o->sets);
+        else if (!sameExercise(e, o)) ABOUT(e, TX_EE_D_CAMBIADO);
+    }
+    for (int i = 0; i < r->n; i++) if (exOf(q, exKey(&r->ex[i])) < 0) ABOUT(&r->ex[i], TX_EE_D_QUITADO);
+    if (moved) NEWS("%s", T(TX_EE_D_ORDEN));
+#undef NEWS
+#undef ABOUT
+    return n;
+}
+// Una sola ventana: finalizar y, si hoy se ha cambiado algo, si se guarda tambien en la rutina.
+static bool endAll, endKeep;    // endAll: ya esta todo hecho, y sin respuesta se finaliza; si no, sigue el entreno
+static int nNews;
+static char news[2][96];
+static long long endWall;
+static void openEnd(bool all) {
+    endAll = all;
+    endKeep = mapAdd = false;
+    nNews = plansMine() && planChanged(day, rt) ? planNews(news, 2) : 0;
+    endT = osGetTime();
+    endWall = now();
+    moving = true;
+    if (all) saved(logroFull(day)); // por si se cierra la app sin contestar
+}
+static int endMs(void) { return endAll || nNews ? 10000 : END_MS; }
 static void bEnd(void) {
     static int told;
     u64 ms = osGetTime() - endT;  // si cambia el reloj o se ha dormido, sale enorme y se cierra
-    int left = ms < END_MS ? (END_MS - (int)ms + 999) / 1000 : 0;
-    bool deaf = ms < END_DEAF; // el segundo toque de uno doble no contesta
-    char b[8];
+    const int most = endMs();
+    int left = ms < (u64)most ? (most - (int)ms + 999) / 1000 : 0;
+    bool deaf = ms < (endAll ? 2 * END_DEAF : END_DEAF); // el segundo toque de uno doble no contesta
+    bool stay = false, yes = false, set = false, other = false, flip = false;
+    char b[96];
+    float d, k = 1 - clamp01(ms / (float)most);
+    const bool ch = nNews > 0;
     moving = true;
     btnKey = 0;
     C2D_ViewReset();
     dim(320);
-    float y = 14 + 26 * (1 - back(clamp01(ms / 220.0f)));
-    card(26, y, 268, 188, 14, 4, WHITE, HOT);
-    text(F20, 160, y + 7, C, INK, T(TX_FIN_PREGUNTA));
-    snprintf(b, sizeof b, "%d", left);
-    tk = 1 + 0.25f * (1 - clamp01((ms % 1000) / 160.0f));
-    text(F46, 160, y + 28, C, HOT, b);
-    tk = 1;
-    rrect(56, y + 84, 208, 8, 4, TRACK);
-    float k = 1 - clamp01(ms / (float)END_MS);
-    if (k > 0.04f) rrect(56, y + 84, 208 * k, 8, 4, SUN_E);
-    btnKey = KEY_B;
-    float d = button(42, y + 102, 236, 34, 15, LEAF, LEAF_E);
-    keyText(F16, 160 + d, y + 108 + d, WHITE, T(TX_FIN_SEGUIR), "B", true);
-    bool stay = tap(42, y + 102, 236, 36);
-    btnKey = KEY_A;
-    d = button(42, y + 144, 236, 34, 15, CORAL, HOT);
-    keyText(F16, 160 + d, y + 150 + d, WHITE, T(TX_FIN_SI), "A", true);
-    bool yes = tap(42, y + 144, 236, 36);
+    float h = ch ? 220 : endAll ? 212 : 188, y = (ch ? 8 : 14) + 26 * (1 - back(clamp01(ms / 220.0f)));
+    card(26, y, 268, h, 14, 4, WHITE, HOT);
+    text(F20, 160, y + (ch ? 4 : 7), C, INK, T(endAll ? TX_EE_TODO : TX_FIN_PREGUNTA));
+    if (ch) { // lo cambiado, y si se guarda
+        rrect(56, y + 33, 208, 6, 3, TRACK);
+        if (k > 0.03f) rrect(56, y + 33, 208 * k, 6, 3, PEND);
+        snprintf(b, sizeof b, T(endAll ? TX_EE_SOLO_EN : TX_EE_SIGUE_EN), left);
+        textFit(F13, 160, y + 40, C, SOFT, b, 244);
+        rect(42, y + 59, 236, 1.5f, CARD_E);
+        for (int i = 0; i < 2 && i < nNews; i++) {
+            bool rest_ = i == 1 && nNews > 2;
+            if (rest_) snprintf(b, sizeof b, T(TX_EE_Y_MAS), nNews - 1); else snprintf(b, sizeof b, "%s", news[i]);
+            disc(48, y + 72 + i * 15, 2.5f, HOT);
+            textFit(F13, 56, y + 63 + i * 15, L, INK, b, 222);
+        }
+        snprintf(b, sizeof b, T(TX_EE_GUARDAR), R_()->name);
+        keyText(textW(F16, b) > 200 ? F13 : F16, 160, y + (textW(F16, b) > 200 ? 97 : 94), INK, b, "X", false);
+        bool no = pick(42, y + 116, 115, !endKeep, T(TX_EE_SOLO_HOY)), si = pick(163, y + 116, 115, endKeep, T(TX_EE_SIEMPRE));
+        if (no || si || (in.down & (KEY_X | KEY_LEFT | KEY_RIGHT))) { endKeep = no ? false : si ? true : in.down & KEY_LEFT ? false : in.down & KEY_RIGHT ? true : !endKeep; flip = true; }
+    } else if (endAll) {
+        rrect(56, y + 94, 208, 8, 4, TRACK);
+        if (k > 0.04f) rrect(56, y + 94, 208 * k, 8, 4, PEND);
+        textf(F13, 160, y + 104, C, SOFT, T(TX_EE_SOLO_EN), left);
+    } else {
+        snprintf(b, sizeof b, "%d", left);
+        tk = 1 + 0.25f * (1 - clamp01((ms % 1000) / 160.0f));
+        text(F46, 160, y + 28, C, HOT, b);
+        tk = 1;
+        rrect(56, y + 84, 208, 8, 4, TRACK);
+        if (k > 0.04f) rrect(56, y + 84, 208 * k, 8, 4, PEND);
+    }
+    if (endAll) {
+        bool one = moreSets();
+        float y1 = ch ? y + 146 : y + 38, h1 = ch ? 32 : 46;
+        btnKey = KEY_A;
+        d = button(42, y1, 236, h1, ch ? 15 : 18, LEAF, LEAF_E);
+        keyText(ch ? F16 : F20, 160 + d, y1 + h1 / 2 - (ch ? 11 : 14) + d, WHITE, T(TX_FIN_SI), "A", true);
+        yes = tap(42, y1, 236, h1 + 2);
+        for (int i = one ? 0 : 1; i < 2; i++) { // otra serie y añadir; con cambios, en la misma fila
+            float x = ch && one && i ? 163 : 42, y2 = ch ? y + 183 : y + 130 + i * 40, w = ch && one ? 115 : 236, h2 = ch ? 28 : 32;
+            btnKey = i ? KEY_Y : KEY_L;
+            d = button(x, y2, w, h2, 13, SUN, SUN_E);
+            const char *s = !i ? T(ch ? TX_EE_OTRA_V2 : TX_EE_OTRA) : w < 200 ? T(TX_EE_ANADIR) : T(R_()->cali ? TX_EE_BLOQUE : TX_EE_OTRO);
+            if (i && !canAdd()) { textFit(F13, x + w / 2 + d, y2 + h2 / 2 - 8 + d, C, SOFT, T(TX_EE_LLENO), w - 12); continue; }
+            keyText(w < 200 ? F13 : F16, x + w / 2 + d, y2 + h2 / 2 - (w < 200 ? 8 : 11) + d, HOT, s, i ? "Y" : "L", false);
+            if (tap(x, y2, w, h2 + 2)) *(i ? &other : &set) = true;
+        }
+        set |= one && (in.down & KEY_L);
+        other |= canAdd() && (in.down & KEY_Y);
+        stay = in.down & KEY_B; // al mapa, a corregir
+    } else {
+        float y1 = ch ? y + 146 : y + 102, h1 = ch ? 31 : 34, y2 = ch ? y + 182 : y + 144;
+        btnKey = KEY_B;
+        d = button(42, y1, 236, h1, 15, LEAF, LEAF_E);
+        keyText(F16, 160 + d, y1 + h1 / 2 - 11 + d, WHITE, T(TX_FIN_SEGUIR), "B", true);
+        stay = tap(42, y1, 236, h1 + 2) || (in.down & KEY_B);
+        btnKey = KEY_A;
+        d = button(42, y2, 236, h1, 15, CORAL, HOT);
+        keyText(F16, 160 + d, y2 + h1 / 2 - 11 + d, WHITE, T(TX_FIN_SI), "A", true);
+        yes = tap(42, y2, 236, h1 + 2);
+    }
+    yes |= in.down & KEY_A;
     bodyView();
     if (left != told && left && left < 5) cue(SFX_MOVE, 0.9f);
     told = left;
-    if (!left || (!deaf && (stay || (in.down & KEY_B)))) { endT = 0; cue(SFX_BACK, 1); if (!left) say(false, T(TX_FIN_SIGUE)); }
-    else if (!deaf && (yes || (in.down & KEY_A))) { endT = 0; cue(SFX_OK, 1); finish(); }
+    if (!left) {
+        endT = 0;
+        if (!endAll) { cue(SFX_BACK, 1); say(false, T(TX_FIN_SIGUE)); return; }
+        finAt = endWall + most / 1000; // si se ha dormido mientras tanto, ese rato no cuenta
+        yes = true;
+    } else if (deaf) return;
+    else if (flip) { endT = osGetTime() - 400; endWall = now(); cue(SFX_PICK, 1); return; } // tiempo de sobra para pensarlo
+    else if (stay) { endT = 0; cue(SFX_BACK, 1); return; }
+    else if (set) { endT = 0; cue(SFX_OK, 1); extraSet(); return; }
+    else if (other) { endT = 0; cue(SFX_OK, 1); openLive(true); return; }
+    if (!yes) return;
+    endT = 0;
+    cue(SFX_OK, 1);
+    if (endKeep && nNews) ruDo(doKeepDay, rt, 0);
+    finish();
+}
+static void bJump(void) {
+    u64 ms = osGetTime() - jump.t;
+    char b[160], m[48], w[16];
+    float y = 34 + 26 * (1 - back(clamp01(ms / 220.0f)));
+    if (ms < 420) moving = true;
+    btnKey = 0;
+    C2D_ViewReset();
+    rect(0, 0, 320, 240, C2D_Color32(44, 14, 20, (int)(140 * clamp01(ms / 130.0f))));
+    card(20, y, 276, 150, 12, 4, WHITE, HOT);
+    snprintf(b, sizeof b, lang == EN ? "%s?" : "¿%s?", fmtMark(&cur, m, sizeof m));
+    textFit(textW(F28, b) <= 252 ? F28 : F20, 158, y + 6, C, INK, b, 252);
+    snprintf(m, sizeof m, "%s kg", fmtW(jump.was, w));
+    snprintf(b, sizeof b, T(TX_LG_SALTO), m);
+    textWrap(F16, 158, y + 44, C, INK, b, 246, 18);
+    btnKey = KEY_B;
+    float o = button(32, y + 100, 120, 38, 19, CARD, CARD_E);
+    btnKey = KEY_A;
+    float q = button(164, y + 100, 120, 38, 19, LEAF, LEAF_E);
+    keyText(F20, 92 + o, y + 105 + o, INK, T(TX_RE_CORREGIR), "B", false); keyText(F20, 224 + q, y + 105 + q, WHITE, T(TX_LG_SALTO_SI), "A", true);
+    bool yes = (in.down & KEY_A) || tap(164, y + 100, 120, 40), no = (in.down & KEY_B) || tap(32, y + 100, 120, 40);
+    bodyView();
+    if (ms < END_DEAF) return; // el segundo toque de uno doble no contesta
+    if (no) { jump.on = false; cue(SFX_BACK, 1); }
+    else if (yes) { jump.on = false; jump.ok = true; recordSet(); }
 }
 static void bMap(void) {
     const Input kept = in;
     if (!running()) endT = 0;
     const bool asking = endT != 0;
     if (asking) { in = (Input){0}; } // lo de debajo no responde
-    int n = mapN(), at = R_()->cali ? blkOf(R_(), exi) : exi, from = at, r = at / 4, dir = r & 1 ? -1 : 1, pop = popNode < 0 ? -1 : R_()->cali ? blkOf(R_(), popNode) : popNode;
+    const bool live = running(), add = canAdd();
+    mapAdd &= add;
+    int n = mapSlots(), last = mapN(), at = mapAdd ? last : R_()->cali ? blkOf(R_(), exi) : exi, from = at, r = at / 4, dir = r & 1 ? -1 : 1, pop = popNode < 0 ? -1 : R_()->cali ? blkOf(R_(), popNode) : popNode;
     if ((in.rep & KEY_RIGHT) && at + dir >= 0 && at + dir < n) at += dir;
     else if ((in.rep & KEY_LEFT) && at - dir >= 0 && at - dir < n) at -= dir;
     if ((in.rep & KEY_DOWN) && (r + 1) * 4 < n) { at = (r + 1) * 8 - 1 - at; if (at >= n) at = n - 1; }
     if ((in.rep & KEY_UP) && r) at = r * 8 - 1 - at;
-    if (at != from || R_()->cali) exi = mapEx(at);
+    if (at != from) mapAdd = add && at == last;
+    if (!mapAdd && (at != from || R_()->cali)) exi = mapEx(at);
     bool open = in.down & KEY_A, big = n <= 8;
     float x, y, px, py, R0 = big ? 18 : 14;
     if (popNode >= 0 && vx == 0 && ++popT > 56) popNode = -1;
@@ -2605,13 +2856,20 @@ static void bMap(void) {
     for (int i = 1; i < n; i++) { // camino de puntos; lo ya recorrido, en verde
         nodePos(i - 1, &px, &py);
         nodePos(i, &x, &y);
-        bool past = setsDone(day, R_(), &R_()->ex[mapEx(i - 1)]) >= R_()->ex[mapEx(i - 1)].sets;
         if (py != y) continue;
-        for (int k = 0; k < 4; k++) disc(px + (x - px) * (0.32f + 0.12f * k), y, 2.5f, past && !(i - 1 == pop && popT < 20 + k * 7) ? LEAF : SUN_E);
+        bool past = setsDone(day, R_(), &R_()->ex[mapEx(i - 1)]) >= R_()->ex[mapEx(i - 1)].sets;
+        for (int k = 0; k < 4; k++) disc(px + (x - px) * (0.32f + 0.12f * k), y, 2.5f, i == last ? TRACK : past && !(i - 1 == pop && popT < 20 + k * 7) ? LEAF : PEND);
     }
     nodePos(at, &x, &y);
     focus(x - R0 - 4, y - R0 - 4, 2 * R0 + 8, 2 * R0 + 8, R0 + 4);
-    for (int i = 0; i < n; i++) {
+    if (add) {
+        nodePos(last, &x, &y);
+        disc(x + 2, y + 2, R0, SHADOW); disc(x, y, R0, LEAF_E); disc(x, y, R0 - 2, CARD);
+        rect(x - 7, y - 2, 14, 4, LEAF); rect(x - 2, y - 7, 4, 14, LEAF);
+        text(F13, x, y + R0 + (big ? 3 : 1), C, mapAdd ? HOT : LEAF_E, T(TX_EE_ANADIR));
+        if (tap(x - 38, y - 20, 76, big ? 76 : 54)) { openLive(true); return; }
+    }
+    for (int i = 0; i < last; i++) {
         Exercise *e = &R_()->ex[mapEx(i)];
         int done = setsDone(day, R_(), e), mates = R_()->cali ? blockLen(R_(), mapEx(i)) : 1;
         bool s = i == at, full = done >= e->sets && !(i == pop && popT < 7);
@@ -2622,32 +2880,96 @@ static void bMap(void) {
         nodePos(i, &x, &y);
         disc(x + 2, y + 2, r, SHADOW);
         disc(x, y, r, full ? LEAF_E : s ? SUN_E : plateE(rt));
-        disc(x, y, r - 2, full ? LEAF : s ? SUN : done ? SUN_E : plateC(rt));
+        disc(x, y, r - 2, full ? LEAF : s ? SUN : done ? PEND : plateC(rt));
         textf(big ? F20 : F16, x, y - (big ? 14 : 11), C, s && !full ? HOT : WHITE, "%d", i + 1);
         if (full) { disc(x + R0 - 3, y - R0 + 5, 9, WHITE); disc(x + R0 - 3, y - R0 + 5, 8, LEAF); sprite(I_OK, x + R0 - 11, y - R0 - 3); }
+        else if (done && done < e->sets) { // empezado: las series que lleva. El color solo no basta: en algunos temas se parece al de la rutina
+            char q[16];
+            snprintf(q, sizeof q, "%d/%d", done, e->sets);
+            float pw = textW(F13, q) + 10;
+            outline(x + R0 + 2 - pw / 2, y - R0 - 3, pw, 16, 8, 1.5f, INK, WHITE);
+            text(F13, x + R0 + 2, y - R0 - 3, C, INK, q);
+        }
         nodeName(i, x, y + R0 + (big ? 3 : 1), name, s ? HOT : INK, big ? 3 : 2);
-        if (tap(x - 38, y - 20, 76, big ? 76 : 54)) { if (s) open = true; exi = mapEx(i); }
+        if (tap(x - 38, y - 20, 76, big ? 76 : 54)) { if (s) open = true; exi = mapEx(i); mapAdd = false; }
     }
     float by = big ? 164 : 178, bh = big ? 40 : 29;
     bool full = setsDone(day, R_(), E_()) >= E_()->sets;
-    float o = button(92, by, 214, bh, bh / 2, pulse(SUN, RGB(255, 240, 140)), SUN_E);
-    textf(F20, 199 + o, by + o + bh / 2 - 14, C, HOT, full ? T(TX_REPASAR_EL) : T(TX_HACER_EL), at + 1);
-    if (tap(92, by, 214, bh)) open = true;
+    bool more = full && !mapAdd && moreSets(), edit = false, extra = false;
+    float mw = more ? 104 : 214, o;
+    o = button(92, by, mw, bh, bh / 2, more ? CARD : pulse(SUN, SUN_HI), more ? CARD_E : SUN_E);
+    if (mapAdd) textFit(F20, 199 + o, by + o + bh / 2 - 14, C, HOT, T(R_()->cali ? TX_EE_BLOQUE : TX_EE_OTRO), 200);
+    else if (more) textf(F16, 144 + o, by + o + bh / 2 - 11, C, INK, T(TX_REPASAR_EL), at + 1);
+    else textf(F20, 199 + o, by + o + bh / 2 - 14, C, HOT, full ? T(TX_REPASAR_EL) : T(TX_HACER_EL), at + 1);
+    if (tap(92, by, mw, bh)) open = true;
+    if (more) {
+        btnKey = KEY_L;
+        o = button(202, by, 104, bh, bh / 2, pulse(SUN, SUN_HI), SUN_E);
+        keyText(F16, 254 + o, by + o + bh / 2 - 11, HOT, T(TX_EE_SERIE), "L", false);
+        extra = tap(202, by, 104, bh) || (in.down & KEY_L);
+    }
+    if (live) {
+        btnKey = KEY_Y;
+        o = button(8, by, 78, bh, bh / 3, CARD, CARD_E);
+        keyText(F13, 47 + o, by + o + bh / 2 - 8, INK, T(TX_EE_EDITAR), "Y", false);
+        edit = tap(8, by, 78, bh) || (in.down & KEY_Y);
+    }
     Hint hs[5] = {{"B", T(TX_ENTRENOS), KEY_B}};
     int nh = 1;
-    if (cardOf(E_())) hs[nh++] = (Hint){"R", T(TX_FI_FICHA), KEY_R};
+    if (!mapAdd && cardOf(E_())) hs[nh++] = (Hint){"R", T(TX_FI_FICHA), KEY_R};
     if (running()) hs[nh++] = (Hint){"X", T(TX_TERMINAR), KEY_X};
     else hs[nh++] = (Hint){"START", T(TX_INICIO_TECLA), KEY_START};
     if (nProfiles > 1) hs[nh++] = (Hint){"SELECT", nextName(), KEY_SELECT};
     u32 k = in.down | footer(hs, nh);
     if (asking) { in = kept; bEnd(); return; }
-    if ((k & KEY_X) && running()) { endT = osGetTime(); moving = true; cue(SFX_OK, 1); }
+    if ((k & KEY_X) && live) { openEnd(false); cue(SFX_OK, 1); }
+    else if (edit) { openLive(false); cue(SFX_OK, 1); }
+    else if (extra) extraSet();
+    else if (mapAdd && (open || (k & KEY_A))) openLive(true);
     else if (k & KEY_SELECT) nextPerson();
-    else if ((k & KEY_R) && cardOf(E_())) openGuide(MAP);
+    else if ((k & KEY_R) && !mapAdd && cardOf(E_())) openGuide(MAP);
     else if (k & KEY_Y) { if (talk.n < talk.len) talk.n = talk.len; else speakNext(); }
     else if (k & KEY_B) scr = PICK;
     else if (k & KEY_START) scr = HOME;
     else if (open || (k & KEY_A)) openExercise(exi);
+}
+// ---------- Otro peso ----------
+enum { PT_SET, PT_PLAN, PT_BLOCK, PT_NUM };
+static int padTo, padAt;       // de donde se viene y que fila
+static Screen padBack;
+static Exercise padEx;
+static void ruPlan(int i, int w);
+static void openPad(int to, const Exercise *e, int w, int at) {
+    padTo = to;
+    padAt = at;
+    padEx = *e;
+    padBack = scr;
+    if (kb) kb = KB_NONE;
+    pPadEnter(&padEx, w, artOf(&padEx));
+    scr = PAD;
+}
+static void bPad(void) {
+    Act a = pPadBottom();
+    if (!a.what) return;
+    if (a.what == PD_QUITAR) {
+        bool ok = ownDrop(&padEx, a.v);
+        if (ok) { pPadDropped(); say(false, T(TX_PE_QUITADO)); }
+        saved(ok);
+        return;
+    }
+    if (a.what == PD_PONER) {
+        if (padTo == PT_SET) setWeight(a.v);
+        else if (padTo == PT_PLAN) ruPlan(padAt, a.v);
+        else if (padTo == PT_NUM) nuWeight(padAt, a.v);
+        else if (wk.w[padAt] != a.v) { wk.w[padAt] = a.v; wk.wSet = true; }
+        if (a.i) { // el peso ya esta puesto: si no se puede guardar, solo se dice
+            OwnResult r = ownPut(&padEx, a.v);
+            if (r == OWN_FULL) say(true, T(TX_PE_LLENO)); else saved(r == OWN_OK);
+        }
+    }
+    scr = padBack;
+    calm = TN + 20;
+    if (padTo == PT_BLOCK) wkPlace(&wk, clockMs()); // «Colocate» empieza de nuevo
 }
 static void changeW(int dir) {
     setWeight(nextWeight(load_(), cur.w, dir));
@@ -2690,8 +3012,8 @@ static void bRest(void) {
     }
     float part = rest.len ? clamp01((rest.end - (long long)osGetTime()) / (rest.len * 1000.0f)) : 0;
     rrect(22, 93, 274, 14, 7, TRACK);
-    if (part > 0) rrect(22, 93, fmaxf(14, 274 * part), 14, 7, left <= 3 ? HOT : left <= 15 ? SUN_E : LEAF);
-    float o = confirmButton(!calm, 16, 132, 220, 46, 23, pulse(SUN, RGB(255, 240, 140)), SUN_E);
+    if (part > 0) rrect(22, 93, fmaxf(14, 274 * part), 14, 7, left <= 3 ? HOT : left <= 15 ? WARN : LEAF);
+    float o = confirmButton(!calm, 16, 132, 220, 46, 23, pulse(SUN, SUN_HI), SUN_E);
     char sb[32];
     snprintf(sb, sizeof sb, E_()->fmt ? T(TX_BK_EMPIEZA) : T(TX_SERIE_A), setNo);
     keyText(textW(F28, sb) > 176 ? F20 : F28, 126 + o, (textW(F28, sb) > 176 ? 141 : 136) + o, calm ? SOFT : HOT, sb, "A", false);
@@ -2815,6 +3137,7 @@ static void bSets(void) {
     bool prime = e->eq == EQ_PRIME, toPins = false;
     int lo, hi;
     goalReps(e, setNo, &lo, &hi);
+    bool top = !row; // ya estaba arriba del todo
     if (in.rep & KEY_DOWN) row = row < 2 ? row + 1 : 2;
     if (in.rep & KEY_UP) row = row ? row - 1 : 0;
     int dx = in.rep & KEY_RIGHT ? 1 : in.rep & KEY_LEFT ? -1 : 0;
@@ -2836,8 +3159,8 @@ static void bSets(void) {
     if (prime) {
         float o = button(236, 13, 66, 38, 8, SKY, RGB(32, 88, 150));
         text(F20, 269 + o, 18 + o, C, WHITE, T(TX_PINES));
-        text(F13, 20, 25, L, SOFT, T(TX_EN_CADA_BRAZO));
-        if (tap(8, 5, 302, 56)) toPins = true;
+        text(F13, 20, 12, L, SOFT, T(TX_EN_CADA_BRAZO));
+        if (tap(236, 8, 74, 50)) toPins = true;
     } else {
         char s[16];
         for (int i = 0; i < 2; i++) {
@@ -2849,7 +3172,10 @@ static void bSets(void) {
             text(F13, x + o + 30, 32 + o, C, WHITE, strcmp(s, "0") ? s : T(TX_TOPE_V2));
             if (tapHold(x, 12, 60, 40)) { changeW(i ? 1 : -1); row = 0; }
         }
-        if (tap(80, 5, 158, 56)) kb = KB_WEIGHT;
+    }
+    { // el lapiz y la flecha de arriba: el numero se puede escribir
+        if (prime) writeMark(22, 32, 44, 33); else writeMark(81, 11, 81, 31);
+        if (tap(prime ? 8 : 80, 5, prime ? 224 : 158, 56) || (top && (in.down & KEY_UP))) { openPad(PT_SET, load_(), cur.w, 0); return; }
     }
     if (e->sides) { // dos fichas: lo que hizo cada lado
         char n[2][32];
@@ -2905,7 +3231,8 @@ static void bSets(void) {
     else if (!calm && ((k & KEY_A) || tap(184, 160, 126, 42))) recordSet();
     else if (k & (KEY_R | KEY_L)) {
         int d = k & KEY_R ? 1 : -1;
-        setNo = (setNo - 1 + d + e->sets) % e->sets + 1;
+        if (d > 0 && setNo == e->sets && moreSets()) { extraSet(); calm = 30; return; }
+        setNo = setNo > e->sets ? (d > 0 ? 1 : e->sets) : (setNo - 1 + d + e->sets) % e->sets + 1;
         loadSet();
     } else if ((k & KEY_Y) && curSaved) {
         SetRec *s = findSet(day, R_()->name, exKey(e), setNo);
@@ -3081,7 +3408,7 @@ static void bPins(void) {
     const Machine *mc = E_()->eq == EQ_MACHINE ? machineOf(E_()->name) : NULL;
     bool one = nb == 3 || (mc && mc->side); // el total es de un solo lado
     int all = loadWeight(load_(), &cur.pins), air = pinsTotal(&cur.pins) - kg[0] - kg[1] - kg[2];
-    outline(64, 1, 192, 29, 6, 3, RGB(168, 104, 44), RGB(46, 98, 76)); // pizarra con el total
+    outline(64, 1, 192, 29, 6, 3, th->woodD, RGB(46, 98, 76)); // pizarra con el total
     text(F13, 76, 8, L, RGB(176, 212, 190), nb == 3 ? T(TX_CADA_BRAZO) : one ? T(TX_CADA_LADO) : T(TX_EN_TOTAL));
     if (totalT) { totalT--; moving = true; }
     tk = 1 + 0.018f * totalT;
@@ -3157,8 +3484,8 @@ static void bPins(void) {
             }
         }
     }
-    outline(3, 171, 245, 36, 5, 2, RGB(168, 104, 44), RGB(236, 196, 128)); // estante de madera
-    outline(2, SHELF, 247, 8, 3, 1.5f, INK, RGB(214, 150, 60));
+    outline(3, 171, 245, 36, 5, 2, th->woodD, th->wood); // estante de madera
+    outline(2, SHELF, 247, 8, 3, 1.5f, INK, th->woodL);
     for (int i = 0; i < NDISC; i++) {
         float x = PLATE_X[i], up = i == discSel ? 3 : 0, y = SHELF - PLATE_R[i] - up + rackT[i]; // al coger uno asoma el siguiente
         if (rackT[i]) { rackT[i]--; moving = true; }
@@ -3404,6 +3731,30 @@ static void bWeek(void) { // calendario del mes: wStart es el dia 1 y wSel el di
         if (r >= 0) { rt = r; openBrief(); }
     } else if (diary || (k & KEY_A)) { dDay = wSel; dTab = dRow = 0; dBack = WEEK; scr = DIARY; }
 }
+// ---------- Logros, lo ganado y la pantalla de la actualizacion ----------
+static Screen awBack;
+static void openAwards(bool again) { goldNow(); awBack = scr; lgEnter(again); scr = AWARDS; }
+static void bAwards(void) {
+    if (lgBottom(T(awBack == PROG ? TX_PROGRESO : awBack == DONE ? TX_ATRAS : TX_INICIO_TECLA)) == LG_SALIR) scr = awBack == NEWS ? HOME : awBack;
+}
+static void bNews(void) {
+    LgAct a = newBottom();
+    if (a == LG_LOGROS) openAwards(false);
+    else if (a == LG_SEGUIR) scr = HOME;
+}
+enum { DP_PERF, DP_WEEK, DP_WON };  // las hojas del resumen
+static void doneNext(void) {
+    bool won = done_.page == DP_PERF && !firstOwed && nSets && sets[nSets - 1].day == day;
+    done_.page = won ? DP_WON : DP_WEEK;
+    if (won) wonEnter(); else done_.at = sa + TN;
+    slide = 1;
+}
+static void bWon(void) {
+    LgAct a = wonBottom();
+    if (a == LG_LOGROS) openAwards(false);
+    else if (a == LG_SEGUIR) doneNext();
+    else if (a == LG_ATRAS) { done_.page = DP_PERF; slide = -1; }
+}
 static void bProg(void) {
     enum { VIS = 7 };
     if (in.rep & KEY_DOWN) pSel = (pSel + 1) % nNames;
@@ -3441,11 +3792,10 @@ static void bProg(void) {
         float h = 202.0f * VIS / nNames;
         rrect(304, 6 + (202 - h) * pTop / (nNames - VIS), 8, h, 4, SUN_E);
     }
-    u32 k = in.down | footer((Hint[]){{"L", T(TX_SUBIR), KEY_L}, {"R", T(TX_BAJAR), KEY_R}, {"X", T(TX_FO_TITULO), KEY_X}, {"B", T(TX_ATRAS), KEY_B}}, 4);
-    if (!(in.down & KEY_L) && (k & KEY_L)) pSel = pSel > VIS ? pSel - VIS : 0;
-    if (!(in.down & KEY_R) && (k & KEY_R)) pSel = pSel + VIS < nNames ? pSel + VIS : nNames - 1;
-    if (k & KEY_X) openForce();
-    if (k & KEY_B) scr = HOME;
+    u32 k = in.down | footer((Hint[]){{"Y", T(TX_LG_TITULO), KEY_Y}, {"X", T(TX_FO_TITULO), KEY_X}, {"B", T(TX_ATRAS), KEY_B}}, 3); // L y R siguen saltando de siete en siete
+    if (k & KEY_Y) openAwards(false);
+    else if (k & KEY_X) openForce();
+    else if (k & KEY_B) scr = HOME;
 }
 static char *romText(const char *name) { // las rutinas y maquinas, para siempre: se usan cada vez que se abre un perfil
     FILE *f = fopen(name, "rb");
@@ -3579,8 +3929,28 @@ static void bConf(void) {
     else if (a.what == AJ_BORRAR) {
         if (runningSession()) say(true, T(TX_BO_EN_MARCHA));
         else { pEraseEnter(); scr = ERASE; }
-    } else if (a.what == AJ_ATRAS) scr = HOME;
+    } else if (a.what == AJ_TEMA) { pThemeEnter(themeIndex(cfg.theme)); scr = SKIN; }
+    else if (a.what == AJ_ATRAS) scr = HOME;
     if (memcmp(&was, &cfg, sizeof cfg)) saved(saveSettings());
+}
+static void bSkin(void) {
+    Act a = pThemeBottom(themeIndex(cfg.theme));
+    if (a.what) scr = CONF;
+    if (a.what != TE_PONER) return;
+    memset(cfg.theme, 0, sizeof cfg.theme);
+    if (a.i) strcpy(cfg.theme, THEMES[a.i].key); // el original no se apunta: el archivo queda como el de la 1.0
+    bool good = saveSettings();
+    if (good) say(false, T(TX_TM_PUESTO));
+    saved(good);
+}
+// El tema que toca. Solo cambia fuera del entreno: al pasar el turno se queda el de quien lo abrio.
+static void dress(C3D_RenderTarget *t) {
+    themeSample(scr == SKIN ? pThemeLooking() : tT ? -2 : -1);
+    int i = themeIndex(cfg.theme);
+    if (i == th - THEMES || tT == 1 || !(scr == HOME || scr == CONF || scr == SPLASH)) return;
+    themeSwap(i);
+    C2D_SceneBegin(t);
+    disc(0, 0, 1, CARD); // otra imagen antes: si la nueva cae en la misma direccion que la vieja, hay que volver a darsela a la grafica
 }
 // La barra del ejercicio que se esta haciendo.
 static void bBars(void) {
@@ -3610,7 +3980,10 @@ static void ruSaid(int r) { // lo que ha pasado al guardar
 static int ruDo(int (*what)(int, int), int i, int v) {
     char open[NAME_LEN], resting_[NAME_LEN] = "", sat[NAME_LEN] = "";
     int me = -1;
+    char exWas[NAME_LEN], exRest[NAME_LEN] = "";
     strcpy(open, R_()->name);
+    strcpy(exWas, exKey(E_()));
+    if (rest.end && rest.rt < nRoutines) strcpy(exRest, exKey(&planOf(rest.day, rest.rt)->ex[rest.exi]));
     if (rest.end && rest.rt < nRoutines) strcpy(resting_, routines[rest.rt].name);
     for (int k = 0; k < MAX_PROFILES; k++) if (seat[k].id == profiles[active].id) me = k;
     if (me >= 0 && seat[me].rt < nRoutines) strcpy(sat, routines[seat[me].rt].name);
@@ -3619,8 +3992,13 @@ static int ruDo(int (*what)(int, int), int i, int v) {
     spyOff();
     rt = routineIndex(open);
     if (rt < 0) rt = 0;
-    exi = exi < R_()->n ? exi : 0;
-    if (*resting_) { rest.rt = routineIndex(resting_); if (rest.rt < 0) rest = (Rest){0}; }
+    int same = exOf(R_(), exWas);
+    exi = same >= 0 ? same : exi < R_()->n ? exi : 0;
+    if (*resting_) {
+        rest.rt = routineIndex(resting_);
+        rest.exi = rest.rt < 0 ? -1 : exOf(planOf(rest.day, rest.rt), exRest);
+        if (rest.exi < 0 || rest.set > planOf(rest.day, rest.rt)->ex[rest.exi].sets) rest = (Rest){0};
+    }
     if (*sat) { seat[me].rt = routineIndex(sat); if (seat[me].rt < 0) seat[me].id = 0; }
     buildNames();
     ruSaid(r);
@@ -3630,6 +4008,7 @@ static int doSave(int i, int v) { (void)i; (void)v; return ruSave(); }
 static int doCopy(int i, int v) { (void)v; return ruCopy(i, &ruSel); }
 static int doRemove(int i, int v) { (void)v; return ruRemove(i); }
 static int doMove(int i, int d) { int r = ruMove(i, d); if (r <= PUT_LATE) ruSel = i + d; return r; }
+static int doKeepDay(int i, int v) { (void)v; return ruKeepDay(day, i); }
 static int doGift(int yes, int v) { (void)v; return takeGift(yes); }
 static bool ruLater;             // no se pudo guardar: no insiste a cada cuadro, solo al salir o al volver a cambiar algo
 static void ruKeep(void) {
@@ -3645,6 +4024,30 @@ static void openRouts(void) {
     scr = ROUTS;
 }
 static void openEdit(void) { edSel = 0; pEditEnter(0); scr = EDIT; }
+static bool dayNew;              // FORMATO: con que se empieza un dia de calistenia
+static void openCatal(int fmt);
+static void openLive(bool add) { // el entreno en marcha: la lista, o directo a añadir
+    ruLater = mapAdd = false;
+    ruOpenDay(day, rt);
+    liveAdd = add;
+    openEdit();
+    edSel = R_()->cali ? blkOf(R_(), exi) : exi;
+    pEditEnter(edSel);
+    if (!add) return;
+    if (ruWork.cali) { dayNew = false; pFormatEnter(false); scr = FORMATO; } else openCatal(-1);
+}
+static bool liveBack(void) { // guarda y vuelve al mapa. false: no se ha podido, y se queda en la lista con el aviso
+    ruLater = false;
+    ruKeep();
+    if (ruDirty && ruWork.n) { liveAdd = false; scr = EDIT; return false; }
+    if (liveAdd) { exi = blockFirst(R_(), R_()->n - 1); say(false, T(TX_EE_ANADIDO)); }
+    ruDirty = liveAdd = false;
+    ruDay = -1;
+    popNode = -1;
+    scr = MAP;
+    return true;
+}
+static void liveLeave(void) { liveAdd = ruDirty = false; ruDay = -1; scr = MAP; } // sin añadir nada
 static int addFmt = -1;          // formato del bloque que se esta añadiendo; -1, un ejercicio de una rutina normal
 static bool catExtra;
 static void findCards(void) {
@@ -3661,7 +4064,6 @@ static void findCards(void) {
     catN = n;
     if (!catN) speak(SAY_QUOTE, "%s", T(TX_CA_NADA));
 }
-static bool dayNew;              // FORMATO: con que se empieza un dia de calistenia
 static bool newCali;             // la que se va a crear es de calistenia
 static void openCatal(int fmt) {
     catExtra = false;
@@ -3705,13 +4107,23 @@ static void bEdit(void) {
     else if (a.what == ED_MAS) {
         if (ruWork.n >= MAX_EX) { say(true, T(TX_ED_LLENA)); return; }
         if (ruWork.cali) { dayNew = false; pFormatEnter(false); scr = FORMATO; } else openCatal(-1);
-    } else if (a.what == ED_ATRAS) {
+    } else if (a.what == ED_ATRAS && ruDay >= 0) liveBack();
+    else if (a.what == ED_ATRAS) {
         ruLater = false;
         ruKeep();
         if (ruDirty && ruWork.n && ruLater) return; // no se ha guardado: se queda aqui, con el aviso
         ruDirty = false;
         openRouts();
     } else if (a.i < 0 || a.i >= (ruWork.cali ? v.blocks : ruWork.n)) return;
+    else if (a.what == ED_HECHO || (a.what == ED_ABRIR && ruWork.cali && ruWork.ex[blkAt(&ruWork, a.i)].fmt && ruBegun(blkAt(&ruWork, a.i)))) { edSel = a.i; say(true, T(ruWork.cali && ruWork.ex[blkAt(&ruWork, a.i)].fmt ? TX_EE_BLOQUE_YA : TX_EE_YA_HECHO)); }
+    else if (a.what == ED_QUITAR && ruBegun(ruWork.cali ? blkAt(&ruWork, a.i) : a.i)) { // solo lo que falta
+        Exercise *e = &ruWork.ex[ruWork.cali ? blkAt(&ruWork, a.i) : a.i];
+        e->sets = lastDone(ruDay, ruWork.name, exKey(e));
+        if (e->nPlan > e->sets) e->nPlan = e->sets;
+        ruDirty = true;
+        ruLater = false;
+        edSel = a.i;
+    }
     else if (ruWork.cali && a.what == ED_MOVER) { if (a.i + a.v >= 0 && a.i + a.v < v.blocks) { blkMove(a.i, a.v); edSel = a.i + a.v; ruLater = false; } }
     else if (ruWork.cali && a.what == ED_QUITAR) { blkRemove(a.i); edSel = a.i < v.blocks - 1 ? a.i : v.blocks > 1 ? v.blocks - 2 : 0; ruLater = false; }
     else if (ruWork.cali && a.what == ED_ABRIR && ruWork.ex[blkAt(&ruWork, a.i)].fmt) { edSel = a.i; nuOpen(blkAt(&ruWork, a.i)); addFmt = blkTile(&nu.ex[0]); pNumsEnter(); scr = NUMS; }
@@ -3724,7 +4136,7 @@ static void bItem(void) {
     ItemView v = itemView();
     Act a = pItemBottom(&v);
     if (a.what == IT_NOTA) kb = KB_NOTE;
-    else if (a.what == IT_KG_TECLADO) { if (a.i >= 0 && a.i < item()->nPlan) { kbAt = a.i; kb = KB_PLAN; } }
+    else if (a.what == IT_KG_TECLADO) { if (a.i >= 0 && a.i < item()->nPlan) openPad(PT_PLAN, item(), item()->planW[a.i], a.i); }
     else if (a.what == IT_FICHA) openGuide(ITEM);
     else if (a.what == IT_LISTO || a.what == IT_ATRAS) {
         ruLater = false;
@@ -3734,6 +4146,7 @@ static void bItem(void) {
             edSel = ruWork.cali ? blkCount(&ruWork) : ruWork.n;
             ruWork.ex[ruWork.n++] = itNew;
             ruDirty = true;
+            if (liveAdd) { liveBack(); return; }
             pEditEnter(edSel);
             scr = EDIT;
         }
@@ -3741,6 +4154,13 @@ static void bItem(void) {
         bool was = ruDirty;
         ruItem(item(), a);
         if (itAt < 0) ruDirty = was; // aun no esta en la rutina
+        int did = itAt < 0 || ruDay < 0 ? 0 : lastDone(ruDay, ruWork.name, exKey(item()));
+        if (a.what == IT_SERIES && item()->sets < did) {
+            while (item()->sets < did) ruItem(item(), (Act){IT_SERIES, 0, 1});
+            char m[64];
+            snprintf(m, sizeof m, T(TX_EE_NO_BAJA), did);
+            say(true, m);
+        }
     }
 }
 static void addFromCard(int i) {
@@ -3767,6 +4187,7 @@ static void bCatal(void) {
     else if (a.what == CA_MUSCULO) { catMuscle = a.v; findCards(); }
     else if (a.what == CA_BUSCAR) kb = KB_FIND;
     else if (a.what == CA_LIMPIAR) { catText[0] = 0; findCards(); }
+    else if (a.what == CA_ATRAS && !catExtra && addFmt < 0 && liveAdd) liveLeave();
     else if (a.what == CA_ATRAS) scr = catExtra ? DIARY : addFmt < 0 ? EDIT : addFmt < FT_SETS && nu.n ? NUMS : FORMATO;
     else if (a.i < 0 || a.i >= catN) return;
     else if (a.what == CA_VER) { guideCard = &catalog[catList[a.i]]; guideBack = CATAL; pCardEnter(); scr = GUIDE; }
@@ -3780,14 +4201,17 @@ static void bFormat(void) {
         else if (a.what == FR_ELEGIR) { newCali = true; kb = KB_RNEW; }
         return;
     }
-    if (a.what == FR_ATRAS) scr = EDIT;
+    if (a.what == FR_ATRAS && liveAdd) liveLeave();
+    else if (a.what == FR_ATRAS) scr = EDIT;
     else if (a.what == FR_ELEGIR) { nuNew(a.i == FT_CIRC ? FM_CIRC : a.i == FT_LADDER ? FM_LADDER : FM_EMOM); openCatal(a.i); }
 }
 static void bNums(void) {
     NumRow r[2 + 2 * MAX_GROUP];
+    nuToday = liveAdd;
     Act a = pNumsBottom();
     int n = nuRows(r);
     if (a.what == NU_CAMBIA && a.i < n) nuStep(r[a.i], a.v);
+    else if (a.what == NU_TECLADO && a.i < n) { const Exercise *e = &nu.ex[r[a.i].i]; openPad(PT_NUM, e, e->nPlan ? e->planW[0] : 0, r[a.i].i); }
     else if (a.what == NU_QUITAR) { nuDrop(a.i); pNumsEnter(); }
     else if (a.what == NU_OTRO) openCatal(addFmt);
     else if (a.what == NU_ATRAS && nu.at < 0) { nu.n = 0; openCatal(addFmt); }
@@ -3795,6 +4219,7 @@ static void bNums(void) {
         bool fresh = nu.at < 0;
         ruLater = false;
         if (!nuPut()) { say(true, T(TX_BK_LLENO)); return; }
+        if (fresh && liveAdd) { liveBack(); return; }
         if (fresh) { edSel = blkCount(&ruWork) - 1; pEditEnter(edSel); }
         scr = EDIT;
     }
@@ -3822,6 +4247,7 @@ static void bBlock(void) {
     if (a.what == BK_YA) { wkGo(&wk, clockMs()); sfxPlay(SFX_GO, 1); calm = 45; }
     else if (a.what == BK_ATRAS) scr = MAP;
     else if (a.what == BK_KG) { Exercise *e = &wk.ex[a.i]; int w = nextWeight(e, wk.w[a.i], a.v); if (w != wk.w[a.i]) { wk.w[a.i] = w; wk.wSet = true; } }
+    else if (a.what == BK_KG_TECLADO) openPad(PT_BLOCK, &wk.ex[a.i], wk.w[a.i], a.i);
     else if (a.what == BK_FALLO) { wkMiss(&wk); calm = 20; }
     else if (a.what == BK_BAJAR) wkTake(&wk);
     else if (a.what == BK_PAUSA) wkPause(&wk, clockMs());
@@ -3916,10 +4342,10 @@ static void bGuide(void) {
     }
     else if (a.what == FI_ATRAS) { scr = guideBack; if (scr == SETS || scr == TIMED) calm = TN + 30; }
 }
-static void ruPlan(int w) { // kilos escritos para una serie
+static void ruPlan(int i, int w) { // kilos escritos para una serie
     Exercise *e = item();
-    if (kbAt >= e->nPlan || e->planW[kbAt] == w) return;
-    e->planW[kbAt] = w;
+    if (i >= e->nPlan || e->planW[i] == w) return;
+    e->planW[i] = w;
     if (itAt >= 0) ruDirty = true;
 }
 static void ruKeyboard(int k) {
@@ -4072,7 +4498,7 @@ static void bTimed(void) {
     } else if (a.what == HO_SECS && hold.state == HD_DONE) { int s = hold.secs[a.i & 1] + a.v; if (s >= 1 && s <= MAX_SECS) hold.secs[a.i & 1] = s; }
     else if (a.what == HO_SECS_TECLADO) { kbAt = a.i & 1; kb = KB_SECS; }
     else if (a.what == HO_KG) changeW(a.v);
-    else if (a.what == HO_KG_TECLADO) kb = KB_WEIGHT;
+    else if (a.what == HO_KG_TECLADO) openPad(PT_SET, load_(), cur.w, 0);
     else if (a.what == HO_REPETIR) { hold.state = HD_READY; hold.side = 0; hold.secs[0] = hold.secs[1] = 0; }
     else if (a.what == HO_APUNTAR && hold.state == HD_DONE && !calm) {
         cur.secs = hold.secs[0];
@@ -4083,7 +4509,11 @@ static void bTimed(void) {
         SetRec *s = findSet(day, R_()->name, exKey(e), setNo);
         if (s) { bool ok = deleteSet(s); if (ok) say(false, T(TX_SERIE_BORRADA)); saved(ok); }
         curSaved = false;
-    } else if (a.what == HO_SERIE) { setNo = (setNo - 1 + a.v + e->sets) % e->sets + 1; loadSet(); }
+    } else if (a.what == HO_SERIE) {
+        if (a.v > 0 && setNo == e->sets && moreSets()) { extraSet(); return; }
+        setNo = setNo > e->sets ? (a.v > 0 ? 1 : e->sets) : (setNo - 1 + a.v + e->sets) % e->sets + 1;
+        loadSet();
+    }
     else if (a.what == HO_FICHA) openGuide(TIMED);
     else if (a.what == HO_ATRAS) scr = MAP;
 }
@@ -4126,14 +4556,14 @@ static void bPerfCali(void) { // lo hecho en cada bloque, sin compararlo con las
         if (tap(14, 161, 92, 42)) go_ = page + 1 < pages ? 1 : 1 - pages;
         if (page + go_ >= 0 && page + go_ < pages) pTop = (page + go_) * ROWS;
     }
-    float x = pages > 1 ? 114 : 60, bw = pages > 1 ? 192 : 200, o = button(x, 161, bw, 42, 14, pulse(SUN, RGB(255, 240, 140)), SUN_E);
+    float x = pages > 1 ? 114 : 60, bw = pages > 1 ? 192 : 200, o = button(x, 161, bw, 42, 14, pulse(SUN, SUN_HI), SUN_E);
     keyText(F20, x + bw / 2 + o, 168 + o, HOT, T(TX_SIGUIENTE_A), "A", false);
     Hint hs[] = {{"B", T(TX_RE_CORREGIR), KEY_B}, {"SELECT", nextName(), KEY_SELECT}};
     u32 k = in.down | footer(hs, nProfiles > 1 ? 2 : 1);
     if (k & KEY_SELECT) nextPerson();
     else if (k & KEY_B) openMap();
     else if (k & KEY_START) { homeSel = 0; scr = HOME; }
-    else if ((k & KEY_A) || tap(x, 161, bw, 42)) { done_.page = 1; done_.at = sa + TN; slide = 1; }
+    else if ((k & KEY_A) || tap(x, 161, bw, 42)) doneNext();
 }
 static void bPerf(void) {
     enum { ROWS = 5 };
@@ -4179,16 +4609,17 @@ static void bPerf(void) {
         if (tap(14, 155, 92, 46)) go_ = page + 1 < pages ? 1 : 1 - pages;
         if (page + go_ >= 0 && page + go_ < pages) pTop = (page + go_) * ROWS;
     }
-    float x = pages > 1 ? 114 : 60, bw = pages > 1 ? 192 : 200, o = button(x, 155, bw, 46, 14, pulse(SUN, RGB(255, 240, 140)), SUN_E);
+    float x = pages > 1 ? 114 : 60, bw = pages > 1 ? 192 : 200, o = button(x, 155, bw, 46, 14, pulse(SUN, SUN_HI), SUN_E);
     keyText(F20, x + bw / 2 + o, 164 + o, HOT, T(TX_SIGUIENTE_A), "A", false);
     Hint hs[] = {{"B", T(TX_MAPA), KEY_B}, {"SELECT", nextName(), KEY_SELECT}};
     u32 k = in.down | footer(hs, nProfiles > 1 ? 2 : 1);
     if (k & KEY_SELECT) nextPerson();
     else if (k & KEY_B) openMap();
     else if (k & KEY_START) { homeSel = 0; scr = HOME; }
-    else if ((k & KEY_A) || tap(x, 155, bw, 46)) { done_.page = 1; done_.at = sa + TN; slide = 1; }
+    else if ((k & KEY_A) || tap(x, 155, bw, 46)) doneNext();
 }
 static void bDone(void) {
+    if (done_.page == DP_WON) { bWon(); return; }
     if (!done_.page) { if (done_.cali) bPerfCali(); else bPerf(); return; }
     card(10, 14, 298, 108, 12, 4, WHITE, CARD_E);
     text(F16, 160, 20, C, SOFT, T(TX_ESTA_SEMANA));
@@ -4210,14 +4641,14 @@ static void bDone(void) {
     const Extra *e[1];
     for (int k = weekStart(day); k < weekStart(day) + 7; k++) days += extrasOn(k, e, 1) > 0;
     if (days) textf(F13, 160, 123, C, LEAF_E, TN(TX_EX_SEMANA, days), days);
-    float a = button(20, 142, 134, 50, 14, plateC(2), plateE(2)), b = button(166, 142, 134, 50, 14, pulse(SUN, RGB(255, 240, 140)), SUN_E);
+    float a = button(20, 142, 134, 50, 14, plateC(2), plateE(2)), b = button(166, 142, 134, 50, 14, pulse(SUN, SUN_HI), SUN_E);
     keyText(F20, 87 + a, 153 + a, WHITE, T(TX_DIARIO_X), "X", true);
     keyText(F20, 233 + b, 153 + b, HOT, T(TX_LISTO_A), "A", false);
     Hint hs[] = {{"B", T(TX_RESUMEN), KEY_B}, {"SELECT", nextName(), KEY_SELECT}};
     u32 k = in.down | footer(hs, nProfiles > 1 ? 2 : 1);
     if (k & KEY_SELECT) nextPerson();
     else if ((k & KEY_X) || tap(20, 142, 134, 50)) { go(DIARY); dDay = day; dTab = 1; }
-    else if (k & KEY_B) { done_.page = 0; slide = -1; }
+    else if (k & KEY_B) { done_.page = !firstOwed && nSets && sets[nSets - 1].day == day ? DP_WON : DP_PERF; slide = -1; }
     else if ((k & (KEY_A | KEY_START)) || tap(166, 142, 134, 50)) { homeSel = 0; scr = HOME; }
 }
 static int toastSnap = -1;      // aviso que ya esta en la foto de la pantalla vieja: mientras se desliza no se dibuja otra vez
@@ -4266,7 +4697,7 @@ static void homeSnap(void) {
     in.tap = t;
     homeShot = true;
 }
-static int rank(Screen s) { static const u8 r[] = {[PROF] = 0, [WARD] = 3, [PARTY] = 3, [HOME] = 1, [PICK] = 2, [BRIEF] = 3, [COUNT] = 4, [MAP] = 5, [TRY] = 6, [SETS] = 6, [PINS] = 7, [DIARY] = 5, [WEEK] = 2, [PROG] = 2, [SYNC] = 2, [CONF] = 2, [DONE] = 8, [REST] = 7, [MACH] = 7, [RESTORE] = 3, [ERASE] = 3, [BARS] = 7, [ROUTS] = 2, [EDIT] = 3, [CATAL] = 4, [ITEM] = 5, [GUIDE] = 8, [TIMED] = 6, [BLOCK] = 6, [FORMATO] = 4, [NUMS] = 5, [VUELTA] = 6, [FORCE] = 3, [ARCADE] = 2, [GAME] = 7, [EXAM] = 3}; return r[s]; }
+static int rank(Screen s) { static const u8 r[] = {[PROF] = 0, [WARD] = 3, [PARTY] = 3, [HOME] = 1, [PICK] = 2, [BRIEF] = 3, [COUNT] = 4, [MAP] = 5, [TRY] = 6, [SETS] = 6, [PINS] = 7, [DIARY] = 5, [WEEK] = 2, [PROG] = 2, [SYNC] = 2, [CONF] = 2, [DONE] = 8, [REST] = 7, [MACH] = 7, [RESTORE] = 3, [ERASE] = 3, [BARS] = 7, [ROUTS] = 2, [EDIT] = 3, [CATAL] = 4, [ITEM] = 5, [GUIDE] = 8, [TIMED] = 6, [BLOCK] = 6, [FORMATO] = 4, [NUMS] = 5, [VUELTA] = 6, [FORCE] = 3, [ARCADE] = 2, [GAME] = 7, [EXAM] = 3, [SKIN] = 3, [PAD] = 9, [AWARDS] = 9, [NEWS] = 2}; return r[s]; }
 static void pushView(int w) {
     float e = ease(tT / (float)TN), t = tT / (float)TN;
     vx = tT ? roundf(tDir * w * (1 - e)) : 0;
@@ -4318,7 +4749,7 @@ static void feedback(const Ui *a) {
     }
     if (a->toastN != b.toastN && toastBad) s = SFX_ERROR;
     else if (b.stamp == STAMP && a->stamp != STAMP) s = SFX_NONE; // el clic ya ha sonado y el sello suena al caer
-    else if (b.cheer == CHEER && a->cheer != CHEER) s = b.scr == DONE ? SFX_NONE /* suena su musica */ : stampRec ? SFX_RECORD : SFX_EXERCISE;
+    else if (b.cheer == CHEER && a->cheer != CHEER) s = b.scr == DONE ? SFX_NONE /* suena su musica */ : stampRec ? SFX_NONE /* la medalla trae el suyo */ : SFX_EXERCISE;
     else if (a->people > b.people || (sameSet && a->saved && !b.saved)) s = SFX_ERASE;
     else if (a->who != b.who && a->scr != PROF) s = SFX_TURN;
     else if (sameSet && b.scr == PINS && pins) { s = pins < 0 ? SFX_UNDISC : a->drag >= 0 ? SFX_NONE : SFX_PICK; p = (0.72f + 0.107f * which) * (bars() == 2 && bar ? 1.12f : 1); } // el golpe suena al llegar al tope; el grande, mas grave
@@ -4367,11 +4798,8 @@ static void timedSounds(void) {
         if (sf == ALL) sfxPlay(SFX_SAVE, 1);
         if (sf == HANG + LAND * 9 / 20) sfxPlay(SFX_LAND, 1.5f);
     }
-    if (stamp == STAMP - HIT) { // el golpe: sello, sonido y, si es record, el entrenador
-        sfxPlay(stampRec ? SFX_RECORD : SFX_SAVE, 1);
-        if (stampRec) { duck = DUCK; if (scr == REST) cheer = HOP; }
-    }
-    if (scr == DONE && done_.page && !tT && sa - done_.at == LAST + HIT) sfxPlay(SFX_SAVE, 1);
+    if (stamp == STAMP - HIT) sfxPlay(SFX_SAVE, 1); // el golpe del sello
+    if (scr == DONE && done_.page == DP_WEEK && !tT && sa - done_.at == LAST + HIT) sfxPlay(SFX_SAVE, 1);
     if (scr != PINS || tT) pinStill = true;
     if (kickT) { kickT--; moving = true; }
     int n = scr != COUNT || tT || cf < 1 ? -1 : cf >= GO ? 3 : cf / TICK;
@@ -4385,7 +4813,7 @@ static bool restTick(void) { // true si hay que redibujar
     if (!rest.end || tT) return false;
     int left = restLeft();
     if (left == last) return false;
-    bool playing = scr == GAME && !gameView().party && !gameView().exam && rest.rt < nRoutines && rest.exi < routines[rest.rt].n; // tambien uno suelto, abierto desde el Arcade
+    bool playing = scr == GAME && !gameView().party && !gameView().exam && rest.rt < nRoutines && rest.exi < planOf(rest.day, rest.rt)->n; // tambien uno suelto, abierto desde el Arcade
     played = played && left <= 8 && scr == REST;
     playing = playing || played;
     if ((scr == REST || playing) && left && left <= 3 && last == left + 1) sfxPlay(SFX_COUNT, 1);
@@ -4397,7 +4825,7 @@ static bool restTick(void) { // true si hay que redibujar
     if (scr == REST) { restOver = true; return true; }
     char b[96];
     if (rest.rt == rt && rest.exi == exi) snprintf(b, sizeof b, T(TX_SE_ACABO_EL_DESCANSO_TOCA_LA), rest.set);
-    else snprintf(b, sizeof b, T(TX_SE_ACABO_EL_DESCANSO), exName(&routines[rest.rt].ex[rest.exi]));
+    else snprintf(b, sizeof b, T(TX_SE_ACABO_EL_DESCANSO), exName(&planOf(rest.day, rest.rt)->ex[rest.exi]));
     say(false, b);
     rest.end = 0;
     return true;
@@ -4460,6 +4888,7 @@ static void chooseSong(void) {
     static Song s = M_TITLE;
     if (scr == COUNT) s = cf >= 180 ? M_TRAIN : M_NONE; // silencio para la cuenta atras
     else if (scr == DONE) s = M_END;
+    else if (scr == NEWS || (scr == AWARDS && !runningSession())) s = M_AWARDS;
     else if (scr == SPLASH || (scr == PROF && s == M_TITLE)) s = M_TITLE; // sigue mientras eliges quien entrena
     else if (scr == GAME) {
         GameView v = gameView();
@@ -4479,6 +4908,16 @@ static void chooseSong(void) {
 
 // Mientras se carga ya se ve la clase vacia del titulo, y entre paso y paso se atiende HOME.
 static C3D_RenderTarget *ts, *bs;
+static int themeOnCard(void) { // antes de abrir los datos, para que la pantalla de carga ya lleve el suyo
+    char b[140], line[64], key[sizeof cfg.theme] = "";
+    int id = 1;
+    snprintf(b, sizeof b, "%s/perfiles.txt", baseDir);
+    FILE *f = fopen(b, "rb");
+    if (f) { if (!fgets(line, sizeof line, f) || sscanf(line, "activo;%d", &id) != 1) id = 1; fclose(f); }
+    if (id > 1) snprintf(b, sizeof b, "%s/perfil%d/ajustes.txt", baseDir, id); else snprintf(b, sizeof b, "%s/ajustes.txt", baseDir);
+    if ((f = fopen(b, "rb"))) { while (fgets(line, sizeof line, f)) sscanf(line, "tema=%11[a-z]", key); fclose(f); }
+    return themeIndex(key);
+}
 static bool loading(float part) { // false: hay que salir
     if (!aptMainLoop()) return false;
     gspWaitForVBlank();
@@ -4537,6 +4976,7 @@ static bool openData(char *err, size_t n) {
     buildNames();
     today = day = readToday();
     pSel = pTop = 0;
+    if (!dataLost) levelReady();
     if (!dataLost && (!copyMonthly() || copyStale())) copyWant = true; // con columnas perdidas, la copia buena no se pisa
     if (dataLost) { listCopies(RC_PERDIDAS, false); scr = RESTORE; }
     for (int i = 0; i < 2 && !err[0]; i++) if (loadNote[i][0]) { sayLater(loadNote[i]); }
@@ -4557,7 +4997,7 @@ int main(void) {
     char err[160] = "";
     bool ok = false, going = false;
     gfxInitDefault();
-    bool rom = R_SUCCEEDED(romfsInit()), c3 = C3D_Init(C3D_DEFAULT_CMDBUF_SIZE * 2), c2 = c3 && C2D_Init(16384);
+    bool rom = R_SUCCEEDED(romfsInit()), c3 = C3D_Init(C3D_DEFAULT_CMDBUF_SIZE * 2), c2 = c3 && C2D_Init(C2D_QUADS);
     ptmuInit();
     static aptHookCookie cookie;
     aptHook(&cookie, onApt, NULL);
@@ -4570,17 +5010,13 @@ int main(void) {
     }
     if (!c2 || !ts || !bs || !tbuf || !shapeInit()) why = NOMEM;
     else {
-        sheetTop = C2D_SpriteSheetLoad("romfs:/arriba.t3x");
-        sheetBot = C2D_SpriteSheetLoad("romfs:/abajo.t3x");
-        if (!rom || !sheetTop || !sheetBot) why = NOFILE;
+        if (!rom || !themeStart(themeOnCard())) why = NOFILE;
     }
     if (!why && (going = loading(0))) {
         snapOk = C3D_TexInitVRAM(&snapTex[0], 256, 512, GPU_RGBA8) && C3D_TexInitVRAM(&snapTex[1], 256, 512, GPU_RGBA8);
         isoCapaInit(ts); // sin imagen, sigue igual
-        sheet = C2D_SpriteSheetLoad("romfs:/sprites.t3x");
         if (snapOk && (snapBot = C3D_RenderTargetCreateFromTex(&snapTex[1], GPU_TEXFACE_2D, 0, -1))) snapBot->frameBuf.height = 320; // como la pantalla: asi las filas caen donde las pone takeSnap
-        if (!sheet) why = NOFILE;
-        else C3D_TexSetFilter(C2D_SpriteSheetGetImage(sheet, 0).tex, GPU_LINEAR, GPU_LINEAR); // giran y botan sin dientes
+        if (!themeSprites() || !lgInit()) why = NOFILE;
     }
     static const char *files[NF] = {"romfs:/f13.bcfnt", "romfs:/f16.bcfnt", "romfs:/f20.bcfnt", "romfs:/f28.bcfnt", "romfs:/f46.bcfnt", "romfs:/f78.bcfnt"};
     static const float lineH[NF] = {16, 20, 26, 34, 56, 96}, capH[NF] = {10, 12, 15, 21, 34, 58};
@@ -4693,6 +5129,11 @@ int main(void) {
         }
         chooseSong();
         if (scr != shown) { // pantalla nueva
+            if (!(scr == REST || scr == MAP || scr == HOME) || popBegun()) popStop();
+            if (scr == HOME && ok && !noData && !dataLost) {
+                if (firstOwed && nSets) { firstOwed = false; scr = NEWS; newEnter(); saved(logroSeen()); }
+                else { goldNow(); popFire(NULL, 0, AV_SETS, true); } // lo que se gana fuera del entreno: minijuegos, el peso del diario
+            } else if (scr == PROG) logroSync();
             month.start = 0; // lo apuntado puede haber cambiado
             sa = 0;
             if (scr != SETS && scr != REST) stamp = 0;
@@ -4730,9 +5171,10 @@ int main(void) {
             if (q != warmed || !sa) { warmed = q; at = 0; }
             if (q >= 0 && at < routines[q].n) bestSet(exKey(&routines[q].ex[at++]), -1);
         }
-        if (!tT && !stamp && !cheer && (scr != BLOCK || blockQuiet()) && (touchLater || (scr == BLOCK && !wkEdit && wkSaved < wk.round) || diaryPending() || (extrasPending() && idleT > 20) || (ruDirty && !ruLater && idleT > 30) || (restDirty && scr != REST) || ((gamesDirty() || (whoDirty() && scr != WARD)) && !gamesStuck && (scr != GAME || (gameView().step == GS_RESULT && gameView().age > 120))))) { spyOn(); saveRest(); spyOff(); } // escribir en la SD para la imagen: con todo quieto
-        bool planning = scr == ROUTS || scr == EDIT || scr == ITEM || scr == CATAL || scr == GUIDE || scr == FORMATO || scr == NUMS; // montando una rutina no se para la imagen: la copia se hace al salir
-        if (copyWant && !planning && scr != GAME && scr != PARTY && ok && !noData && !dataLost && !tT && !wipe && !runningSession() && sa > 40 && idleT > 20 && scr != SPLASH && scr != RESTORE && scr != ERASE) backup(false);
+        if (endWait && (scr != MAP || (!popOn() && !tT))) { endWait = false; if (scr == MAP && running()) { openEnd(true); draw = 3; } }
+        if (!tT && !stamp && !cheer && !popOn() && !lgBusy() && (scr != BLOCK || blockQuiet()) && (touchLater || (scr == BLOCK && !wkEdit && wkSaved < wk.round) || diaryPending() || (extrasPending() && idleT > 20) || (ruDirty && !ruLater && idleT > 30) || (restDirty && scr != REST) || (logroOwes() && scr != SETS && scr != PINS) || ((gamesDirty() || (whoDirty() && scr != WARD)) && !gamesStuck && (scr != GAME || (gameView().step == GS_RESULT && gameView().age > 120))))) { spyOn(); saveRest(); spyOff(); } // escribir en la SD para la imagen: con todo quieto
+        bool planning = scr == ROUTS || scr == EDIT || scr == ITEM || scr == CATAL || scr == GUIDE || scr == FORMATO || scr == NUMS || scr == PAD; // montando una rutina no se para la imagen: la copia se hace al salir
+        if (copyWant && !popOn() && !lgBusy() && !planning && scr != GAME && scr != PARTY && ok && !noData && !dataLost && !tT && !wipe && !runningSession() && sa > 40 && idleT > 20 && scr != SPLASH && scr != RESTORE && scr != ERASE) backup(false);
         if (laterN && toastFrames <= 0 && scr != SPLASH && !tT) { say(false, later[0]); toastFrames = 540; strcpy(later[0], later[1]); laterN--; }
         if (cheer && !tT) cheer--;
         if (woke) { // al cerrar la tapa se corta la wifi
@@ -4769,6 +5211,7 @@ int main(void) {
 
         if (tT == 2) { takeSnap(0, ts, 400); if (!homeShot) takeSnap(1, bs, 320); homeShot = false; }
         C3D_FrameBegin(0); // la espera a la pantalla ya la hace gspWaitForVBlank: dos la dejan en 30 por segundo
+        if (ok) dress(bs);
         C2D_TextBufClear(tbuf);
         // Abajo primero: ahi se leen los toques, y arriba ya sale el resultado.
         Screen was = scr;
@@ -4780,10 +5223,12 @@ int main(void) {
         if (!tT) ground(sheetBot, 213, 240);
         bodyView();
         if (ok) {
-            static void (*const f[])(void) = {bProf, bHome, bPick, bMap, bSets, bPins, bDiary, bWeek, bProg, bSync, bConf, bSplash, bDone, bBrief, bCount, bRest, bMach, bRestore, bBars, bRouts, bEdit, bItem, bCatal, bGuide, bTimed, bForce, bArcade, bGame, bExam, bWard, bParty, bErase, bBlock, bFormat, bNums, bBack, bTry};
+            static void (*const f[])(void) = {bProf, bHome, bPick, bMap, bSets, bPins, bDiary, bWeek, bProg, bSync, bConf, bSplash, bDone, bBrief, bCount, bRest, bMach, bRestore, bBars, bRouts, bEdit, bItem, bCatal, bGuide, bTimed, bForce, bArcade, bGame, bExam, bWard, bParty, bErase, bBlock, bFormat, bNums, bBack, bTry, bSkin, bPad, bAwards, bNews};
             static Ui before;
             look(&before);
-            f[scr]();
+            if (scr != SETS && scr != TIMED) jump.on = false;
+            if (endWait && scr == MAP) { if (in.down) popSkip(); in = (Input){0}; } // un toque adelanta los avisos
+            if (jump.on) { Input kept = in; in = (Input){0}; f[scr](); in = kept; bJump(); } else f[scr]();
             if (kb && (scr != before.scr || slide || setNo != before.page[3] || dDay != before.page[1])) kb = KB_NONE; // ya no seria para lo que se toco
             feedback(&before);
             pushOld(1, 320);
@@ -4797,9 +5242,11 @@ int main(void) {
         }
         if ((scr != was || slide) && snapOk && !quit) { // arriba se queda lo viejo hasta que empiece el cambio
             tDir = slide ? slide : rank(scr) >= rank(was) ? 1 : -1;
-            tTop = scr == DONE && was == DONE ? false : !((was == SETS && scr == PINS) || (was == PINS && scr == SETS)) || slide;
+            static int page_;
+            tTop = scr == DONE && was == DONE ? page_ == DP_WON || done_.page == DP_WON : !((was == SETS && scr == PINS) || (was == PINS && scr == SETS)) || slide;
             tT = 1;
             slide = 0;
+            page_ = scr == DONE ? done_.page : 0;
             if (was == HOME && scr != HOME) homeSnap(); else homeGone = -1;
             toastSnap = tTop && toastFrames > 0 && toastAge > 1 ? toastN : -1;
             draw = 3;
@@ -4817,6 +5264,7 @@ int main(void) {
         if (!tT) ground(sheetTop, 0, 26);
         bodyView();
         if (ok) top(); else text(F16, 200, 100, C, INK, err);
+        if (ok && (scr == REST || scr == MAP || scr == HOME)) popDraw(scr == REST); // la medalla y el logro, encima de todo
         pushOld(0, 400);
         tT = keep;
         vx = 0;
@@ -4854,9 +5302,9 @@ int main(void) {
     if (snapTex[0].data) C3D_TexDelete(&snapTex[0]);
     if (snapTex[1].data) C3D_TexDelete(&snapTex[1]);
     shapeExit();
-    if (sheet) C2D_SpriteSheetFree(sheet);
-    if (sheetTop) C2D_SpriteSheetFree(sheetTop);
-    if (sheetBot) C2D_SpriteSheetFree(sheetBot);
+    themeSample(-1);
+    themeFree();
+    lgFree();
     for (int i = 0; i < NF; i++) if (font[i]) C2D_FontFree(font[i]);
     if (why) { // en vez de cerrarse sin decir nada
         consoleInit(GFX_BOTTOM, NULL);

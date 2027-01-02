@@ -137,7 +137,7 @@ static void noteSign(float x, float y, float z, u32 c) { // corchea
 static void top(void) {
     char b[16];
     float ph = fmodf(ms, BEAT) / BEAT, hop = (1 - ph) * (1 - ph); // cada golpe, un bote
-    rect(0, 176, 400, 38, RGB(222, 172, 96)); rect(0, 175, 400, 2, INK);
+    rect(0, 176, 400, 38, th->gym); rect(0, 175, 400, 2, INK);
     static const struct { short x, y; } P[] = {{24, 62}, {118, 88}, {280, 62}, {372, 84}};
     for (int i = 0; i < 4; i++) noteSign(P[i].x, P[i].y - (i % 2 == (int)(ms / BEAT) % 2 ? 9 * hop : 0), 1 + (streak >= 8 ? 0.25f * hop : 0), i % 2 ? HOT : streak >= 8 ? SUN_E : LEAF);
     pushup(186, NULL, coachB, FA_CALM, 0, 1.4f * hop);

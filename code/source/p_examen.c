@@ -8,7 +8,7 @@ static const Text PART[NEP] = {TX_EX_FUERZA, TX_EX_RITMO, TX_EX_CALCULO, TX_EX_M
 #define FIXED(r, g, b) ((u32)(r) | (u32)(g) << 8 | (u32)(b) << 16 | 255u << 24)
 static const u32 COL[NEP] = {FIXED(190, 80, 48), FIXED(158, 46, 112), FIXED(24, 124, 170), FIXED(76, 58, 176), FIXED(36, 124, 72)};
 enum { GRAB = 40, PRESS = 100, LOCK = 118 }; // cuadros del resultado: la coge, cuenta los kilos y la sube
-static void floorBand(void) { rect(0, 176, 400, 38, RGB(222, 172, 96)); rect(0, 175, 400, 2, INK); }
+static void floorBand(void) { rect(0, 176, 400, 38, th->gym); rect(0, 175, 400, 2, INK); }
 static void badge(int p, float x, float y, bool done, bool now) { // una prueba: su color, y dentro su dibujo
     float r = now ? 19 + 1.2f * sinf(tick * 0.12f) : 16;
     disc(x, y + 2, r + 2, SHADOW); disc(x, y, r + 2, INK); disc(x, y, r, done || now ? COL[p] : TRACK);

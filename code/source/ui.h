@@ -4,6 +4,7 @@
 #include "core.h"
 #include "sfx.h"
 #include "textos.h"
+#include "tema.h"
 #include <3ds.h>
 #include <citro2d.h>
 #include <math.h>
@@ -15,18 +16,21 @@
 // ---------- Colores ----------
 #define RGB(r, g, b) C2D_Color32(r, g, b, 255)
 #define INK RGB(92, 40, 46)       // trazo y texto
-#define SOFT RGB(142, 94, 56)     // texto secundario
+#define SOFT (th->soft)     // texto secundario
 #define HOT RGB(214, 62, 20)      // lo que hay que mirar
 #define WHITE RGB(255, 255, 255)
-#define CARD RGB(255, 250, 230)   // papel
-#define CARD_E RGB(212, 158, 72)
-#define SHADOW RGB(148, 104, 56)
-#define SUN RGB(255, 224, 60)     // elegido
-#define SUN_E RGB(226, 124, 16)
+#define CARD (th->card)   // papel
+#define CARD_E (th->cardE)
+#define SHADOW (th->shadow)
+#define SUN (th->sun)     // elegido
+#define SUN_E (th->sunE)
+#define WARN RGB(226, 124, 16) // a medias entre el verde y el rojo: igual en todos los temas
+#define PEND (th->pend)   // lo que falta, frente al verde de hecho
+#define SUN_HI (th->sunHi)   // elegido, cuando late
 #define LEAF RGB(46, 138, 76)     // hecho, confirmar
 #define LEAF_E RGB(20, 84, 44)
-#define BOARD RGB(200, 224, 156)  // pizarra
-#define TRACK RGB(238, 216, 156)
+#define BOARD (th->board)  // pizarra
+#define TRACK (th->track)
 #define SKY RGB(88, 158, 222)
 #define CORAL RGB(240, 108, 76)
 #define STEEL RGB(196, 202, 212)  // metal
@@ -49,7 +53,9 @@ extern C2D_SpriteSheet sheet, sheetTop, sheetBot;
 enum { M_A, M_B, M_BLINK, M_CURL, M_GOOD, I_DIARY, I_WEEK, I_PROG, I_SYNC, I_OK, T_T, T_R, T_A, T_N, PLATE, STAR, M_TALK, M_POINT, M_POINTT, N_3, N_2, N_1, N_YA, I_GAME, T_I2, T_N2, T_I3, T_G2, M_DOWN, N_GO, TAG };
 void sprite(int i, float x, float y);
 bool shapeInit(void);
+bool shapeMat(const char *path);
 void shapeExit(void);
+void writeMark(float x, float y, float kx, float ky); // el lapiz y la flecha de arriba: ese numero se puede escribir
 void rect(float x, float y, float w, float h, u32 c);
 void rrect(float x, float y, float w, float h, float r, u32 c);
 void outline(float x, float y, float w, float h, float r, float t, u32 line, u32 fill);
@@ -58,6 +64,8 @@ void line(float x0, float y0, float x1, float y1, float t, u32 c);
 void oval(float cx, float cy, float rx, float ry, u32 c);
 void softBox(float x, float y, float w, float h, float r, u32 c); // repasa los lados rectos de un boton girado, para que no salgan dientes
 void tri(float x0, float y0, float x1, float y1, float x2, float y2, u32 c); // con los bordes suaves; solo colores opacos
+void flatTri(float x0, float y0, u32 c0, float x1, float y1, u32 c1, float x2, float y2, u32 c2);
+enum { C2D_QUADS = 16384 }; // las piezas que caben en un cuadro
 void tri3(float x0, float y0, u32 c0, float x1, float y1, u32 c1, float x2, float y2, u32 c2);
 
 // ---------- Animacion ----------

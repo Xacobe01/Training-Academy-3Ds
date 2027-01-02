@@ -148,12 +148,12 @@ static void puller(int s, float x) { // tira hacia atras; s 0 a la izquierda
 static void tugTop(void) {
     char b[64];
     float o = pull * 46;
-    rect(0, 176, 400, 38, RGB(222, 172, 96)); rect(0, 175, 400, 2, INK);
+    rect(0, 176, 400, 38, th->gym); rect(0, 175, 400, 2, INK);
     line(200, 178, 200, 212, 3, INK); for (int s = -1; s <= 1; s += 2) line(200 + s * 54, 180, 200 + s * 54, 210, 2.5f, WHITE);
     float y = 128 + (endT ? 0 : 0.8f * sinf(tick * 0.9f));
     bool dropped = endT && winner >= 0;
     if (dropped) y = 206;
-    line(52 + o, y, 348 + o, y, 7, INK); line(53 + o, y, 347 + o, y, 4, RGB(206, 158, 92));
+    line(52 + o, y, 348 + o, y, 7, INK); line(53 + o, y, 347 + o, y, 4, th->gymL);
     line(200 + o, y - 10, 200 + o, y + 16, 7, INK); line(200 + o, y - 8.5f, 200 + o, y + 14.5f, 4.5f, HOT);
     puller(0, 92 + o); puller(1, 308 + o);
     card(116, 33, 168, 50, 9, 3, CARD, CARD_E);
@@ -167,7 +167,7 @@ static void podium(void) {
     static const float X[3] = {146, 60, 232}, H[3] = {58, 38, 24};
     static const char *const N[3] = {"1", "2", "3"};
     char b[64];
-    rect(0, 196, 400, 18, RGB(222, 172, 96)); rect(0, 195, 400, 2, INK);
+    rect(0, 196, 400, 18, th->gym); rect(0, 195, 400, 2, INK);
     int n = nIn < 3 ? nIn : 3;
     for (int k = n - 1; k >= 0; k--) { // sube primero el tercero
         float up = back(clamp01((age - (n - 1 - k) * 26) / 18.0f)), h = H[place(k)] * up;
@@ -207,14 +207,14 @@ void pPartyTop(void) {
     } else if (st == PA_HOW) {
         const char *how = T(mode == TOWER ? TX_MJ_TORRE_VARIOS : TX_MJ_PAUSA_C_VARIOS);
         headBar(NULL, T(MODE[mode]), NULL, 0);
-        rect(0, 196, 400, 18, RGB(222, 172, 96)); rect(0, 195, 400, 2, INK);
+        rect(0, 196, 400, 18, th->gym); rect(0, 195, 400, 2, INK);
         card(12, 34, 374, 82, 10, 4, BOARD, CARD_E);
         textWrap(F20, 26, 39 - (textLines(F20, how, 348) > 3 ? 4 : 0), L, INK, how, 348, textLines(F20, how, 348) > 3 ? 20 : 23);
         for (int i = 0; i < nIn; i++) whoDraw(&pl[order[i]].who, FA_CALM, 200 + (i - (nIn - 1) / 2.0f) * (nIn > 4 ? 62 : 84), 206, 0.6f, 0);
         return;
     } else {
         headBar(NULL, T(TX_FT_FIESTA), T(MODE[mode]), 0);
-        rect(0, 176, 400, 38, RGB(222, 172, 96)); rect(0, 175, 400, 2, INK);
+        rect(0, 176, 400, 38, th->gym); rect(0, 175, 400, 2, INK);
         int n = chosen(), k = 0;
         for (int i = 0; i < MAXP; i++) if (pl[i].in) {
             float x = 200 + (k++ - (n - 1) / 2.0f) * (n > 4 ? 64 : 82);
